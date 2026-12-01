@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Legal Document Workshop — Ajeet Thakur Workspace</title>
-  <meta name="description" content="Generate print-ready legal documents, resumes, and passport photos in minutes. Agreements, Sale Deeds, Passport Photos and more from Ajeet Thakur Workspace." />
+  <meta name="description" content="Generate print-ready legal documents, resumes, and passport photos in minutes. Agreements, Sale Deeds, Indemnity Bonds, Passport Photos and more from Ajeet Thakur Workspace." />
   <meta name="theme-color" content="#4f46e5" />
 
   <!-- Modern Typography (gracefully falls back to system fonts offline) -->
@@ -269,7 +269,7 @@
     }
 
     .lede {
-      max-width: 650px;
+      max-width: 680px;
       margin: 20px auto 0;
       font-size: clamp(1rem, 1.6vw, 1.12rem);
       color: var(--ink-soft);
@@ -468,6 +468,7 @@
     .card--photo      { --accent: #db2777; --accent-soft: rgba(219, 39, 119, 0.1); --accent-grad: linear-gradient(135deg, #ec4899, #be185d); }
     .card--expert     { --accent: #7c3aed; --accent-soft: rgba(124, 58, 237, 0.1); --accent-grad: linear-gradient(135deg, #8b5cf6, #6d28d9); }
     .card--resume     { --accent: #d97706; --accent-soft: rgba(217, 119, 6, 0.11); --accent-grad: linear-gradient(135deg, #f59e0b, #d97706); }
+    .card--bond       { --accent: #0d9488; --accent-soft: rgba(13, 148, 136, 0.1); --accent-grad: linear-gradient(135deg, #14b8a6, #0d9488); }
 
     .card--featured {
       border-color: rgba(219, 39, 119, 0.28);
@@ -659,6 +660,19 @@
       background: var(--accent);
       color: #fff;
       transform: translateX(3px);
+    }
+
+    /* Make an odd-count last card span full width on wide screens */
+    @media (min-width: 961px) {
+      .cards > .card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+      .cards > .card:last-child:nth-child(odd) .card-body {
+        max-width: 640px;
+      }
+      .cards > .card:last-child:nth-child(odd) .features {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     /* ---------- How It Works Section ---------- */
@@ -935,13 +949,13 @@
     <section class="hero container">
       <span class="eyebrow">
         <span class="dot" aria-hidden="true"></span>
-        4 Print-Ready Studios · 100% Browser-Based
+        5 Print-Ready Studios · 100% Browser-Based
       </span>
 
       <h1>Legal Document <span class="grad">Workshop</span></h1>
 
       <p class="lede">
-        Generate print-ready legal agreements, sale deeds, professional resumes, and passport photo sheets in minutes —
+        Generate print-ready legal agreements, sale deeds, indemnity bonds, professional resumes, and passport photo sheets in minutes —
         cleanly formatted and running privately right inside your browser.
       </p>
 
@@ -999,10 +1013,10 @@
 
         <div class="filter-tabs" role="tablist" aria-label="Filter generators">
           <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
-            All Tools <span class="filter-count">4</span>
+            All Tools <span class="filter-count">5</span>
           </button>
           <button class="filter-btn" type="button" data-filter="legal" role="tab" aria-selected="false">
-            Legal Docs <span class="filter-count">2</span>
+            Legal Docs <span class="filter-count">3</span>
           </button>
           <button class="filter-btn" type="button" data-filter="utility" role="tab" aria-selected="false">
             Photo &amp; Resume <span class="filter-count">2</span>
@@ -1177,6 +1191,49 @@
             </span>
           </span>
         </a>
+
+        <!-- Card 5: Indemnity Bond — BRPL -->
+        <a class="card card--bond" href="version5/index.html" data-category="legal">
+          <div class="card-top">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6"/>
+                <circle cx="12" cy="12.5" r="2.5"/>
+                <path d="M10.4 14.8L9 19l3-1.6L15 19l-1.4-4.2"/>
+              </svg>
+            </span>
+            <div class="card-badges">
+              <span class="badge-status badge-status--new">New</span>
+              <span class="pill">Indemnity</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h3>Indemnity Bond — BRPL</h3>
+            <p class="card-desc">Print-ready indemnity bond for BSES Rajdhani Power Limited with CA number, address fields, and conditional sections.</p>
+          </div>
+
+          <ul class="features">
+            <li>BSES / BRPL bond format</li>
+            <li>New connection &amp; name change</li>
+            <li>Print, Word &amp; PDF export</li>
+          </ul>
+
+          <div class="card-meta-row">
+            <code class="path">version5/index.html</code>
+            <span class="output-tag">Print, Word &amp; PDF</span>
+          </div>
+
+          <span class="card-cta">
+            <span>Open Generator</span>
+            <span class="cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -1192,7 +1249,7 @@
         <div class="step-card">
           <span class="step-num">01</span>
           <h3>Pick a Studio</h3>
-          <p>Select Agreements, Sale Deed, Passport Photo Maker, or Resume Maker based on your task.</p>
+          <p>Select Agreements, Sale Deed, Passport Photo Maker, Resume Maker, or Indemnity Bond based on your task.</p>
         </div>
 
         <div class="step-card">
@@ -1249,6 +1306,7 @@
         <a href="version2/index.html">Passport Photo Maker</a>
         <a href="version3/index.html">Sale Deed — Expert</a>
         <a href="version4/index.html">Resume Maker</a>
+        <a href="version5/index.html">Indemnity Bond — BRPL</a>
       </nav>
 
       <nav class="footer-col" aria-label="Resources">
