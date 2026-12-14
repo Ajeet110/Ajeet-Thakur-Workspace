@@ -7,7 +7,7 @@
   <meta name="description" content="Sign in to access Ajeet Thakur Workspace: Legal Document Workshop (v1–v7) and Admin Analytics Panel." />
   <meta name="theme-color" content="#4f46e5" />
 
-  <!-- Inline SVG Favicon (no more favicon.ico 404 error) -->
+  <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3EAT%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,7 +66,6 @@
     .container { width: min(var(--max), 100% - 2.25rem); margin-inline: auto; }
     a { color: inherit; }
 
-    /* Buttons & Inputs */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -153,17 +152,6 @@
       animation: spin 0.75s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Setup Notice */
-    .setup-box {
-      max-width: 660px;
-      margin: 56px auto;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 32px;
-      box-shadow: var(--shadow-lg);
-    }
 
     /* Auth Gate */
     .auth-screen {
@@ -604,24 +592,6 @@
     </div>
   </div>
 
-  <!-- ==================== 0B. FIREBASE CONFIG WARNING ==================== -->
-  <div id="setupScreen" class="hidden container">
-    <div class="setup-box">
-      <span class="eyebrow">Firebase Setup Required</span>
-      <h2 style="font-family:var(--font-display); margin:12px 0 8px;">Paste your Firebase Config inside <code>index.html</code></h2>
-      <p style="color:var(--ink-soft);">
-        Abhi <code>firebaseConfig</code> mein placeholder keys (<code>YOUR_API_KEY</code>) hain. Live login, multi-user
-        Firestore database aur Admin Panel chalane ke liye apni Firebase project keys paste karein aur page reload karein.
-      </p>
-      <ol style="color:var(--ink-soft); font-size:0.92rem; padding-left:20px; line-height:1.75;">
-        <li><strong>console.firebase.google.com</strong> par project kholein.</li>
-        <li><strong>Authentication &rarr; Sign-in method</strong> mein <strong>Email/Password</strong> enable karein.</li>
-        <li><strong>Firestore Database</strong> create karein aur Firestore Rules paste karein.</li>
-        <li>Project Settings se Web App config copy karke is <code>index.html</code> ke <code>firebaseConfig</code> mein daalein.</li>
-      </ol>
-    </div>
-  </div>
-
   <!-- ==================== 1. AUTH GATE (LOGIN / SIGNUP) ==================== -->
   <section id="authScreen" class="auth-screen hidden">
     <div class="auth-shell">
@@ -989,19 +959,20 @@
     </div>
   </div>
 
-  <!-- Safety fallback if module script fails to load (e.g. file:// or blocked CDN) -->
+  <!-- Safety fallback if opened via file:// or CDN is blocked -->
   <script>
     setTimeout(function () {
       var loader = document.getElementById("loadingScreen");
       if (loader && !loader.classList.contains("hidden")) {
         document.getElementById("loaderMsg").innerHTML =
-          'Unable to load Firebase SDK.<br><small style="color:#dc2626;">Open via https:// or Live Server (not file://) and check Console (F12).</small>';
+          'Could not connect to Firebase.<br><small style="color:#dc2626;">Make sure site is opened via https:// or Live Server (not file://) and check Console (F12).</small>';
       }
-    }, 6000);
+    }, 6500);
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
     import {
       getAuth,
       onAuthStateChanged,
@@ -1027,25 +998,20 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // =========================================================================
-    // TODO: Apni Firebase Project Settings -> Web App se config yahan paste karein
-    // =========================================================================
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyAeqmNFReoj3hkQYpI3gvrGYlWZH8r_fE0",
+      authDomain: "ajeetoffice-b77e8.firebaseapp.com",
+      projectId: "ajeetoffice-b77e8",
+      storageBucket: "ajeetoffice-b77e8.firebasestorage.app",
+      messagingSenderId: "102434750693",
+      appId: "1:102434750693:web:c178f03f090988399d940c",
+      measurementId: "G-BP7Y1C1733"
     };
 
-    const isFirebaseConfigured =
-      Boolean(firebaseConfig.apiKey) &&
-      !firebaseConfig.apiKey.includes("YOUR_API_KEY");
-
-    const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
-    const auth = app ? getAuth(app) : null;
-    const db = app ? getFirestore(app) : null;
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch {}
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
     const DEFAULT_TOOLS = [
       { id: "v1", name: "Agreements Studio", path: "version1/index.html", category: "Legal Docs", desc: "Create legally formatted Agreement to Sell and Rent Agreements with live preview.", status: "active", c1: "#10b981", c2: "#059669" },
@@ -1102,6 +1068,8 @@
       if (code === "auth/email-already-in-use") return "This email is already registered. Please login instead.";
       if (code === "auth/weak-password") return "Password must be at least 6 characters.";
       if (code === "auth/invalid-email") return "Please enter a valid email address.";
+      if (code === "auth/operation-not-allowed") return "Enable Email/Password sign-in in Firebase Console -> Authentication.";
+      if (code === "auth/unauthorized-domain") return "Add this domain to Firebase Console -> Authentication -> Settings -> Authorized domains.";
       if (code === "auth/too-many-requests") return "Too many attempts. Please wait a minute and try again.";
       return err?.message || "Authentication failed.";
     }
@@ -1124,13 +1092,9 @@
     }
 
     function showOnlyScreen(id) {
-      ["loadingScreen", "setupScreen", "authScreen", "appShell"].forEach((s) => {
+      ["loadingScreen", "authScreen", "appShell"].forEach((s) => {
         document.getElementById(s).classList.toggle("hidden", s !== id);
       });
-    }
-
-    if (!isFirebaseConfigured) {
-      showOnlyScreen("setupScreen");
     }
 
     /* ---------------- Auth UI Tabs & Forms ---------------- */
@@ -1150,9 +1114,8 @@
       clearAuthAlert();
     });
 
-    document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!auth) return;
       clearAuthAlert();
       const btn = document.getElementById("loginSubmitBtn");
       btn.disabled = true;
@@ -1169,9 +1132,8 @@
       }
     });
 
-    document.getElementById("signupForm")?.addEventListener("submit", async (e) => {
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!auth) return;
       clearAuthAlert();
       const btn = document.getElementById("signupSubmitBtn");
       btn.disabled = true;
@@ -1198,8 +1160,7 @@
       }
     });
 
-    document.getElementById("forgotPassBtn")?.addEventListener("click", async () => {
-      if (!auth) return;
+    document.getElementById("forgotPassBtn").addEventListener("click", async () => {
       const email = document.getElementById("loginEmail").value.trim();
       if (!email) return showAuthAlert("Enter your email address first, then click Forgot password.");
       try {
@@ -1210,46 +1171,47 @@
       }
     });
 
-    document.getElementById("logoutBtn")?.addEventListener("click", async () => {
-      if (auth) await signOut(auth);
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
     });
 
     /* ---------------- Auth State Listener ---------------- */
-    if (isFirebaseConfigured && auth && db) {
-      onAuthStateChanged(auth, async (fbUser) => {
-        clearSubscriptions();
-        if (!fbUser) {
-          state.user = null;
-          state.profile = null;
-          showOnlyScreen("authScreen");
-          return;
+    onAuthStateChanged(auth, async (fbUser) => {
+      clearSubscriptions();
+      if (!fbUser) {
+        state.user = null;
+        state.profile = null;
+        showOnlyScreen("authScreen");
+        return;
+      }
+
+      try {
+        const userRef = doc(db, "users", fbUser.uid);
+        const snap = await getDoc(userRef);
+
+        if (!snap.exists()) {
+          await setDoc(userRef, {
+            name: fbUser.displayName || (fbUser.email ? fbUser.email.split("@")[0] : "User"),
+            email: (fbUser.email || "").toLowerCase(),
+            role: "user",
+            status: "active",
+            createdAt: serverTimestamp(),
+            lastLogin: serverTimestamp()
+          });
+        } else {
+          const data = snap.data();
+          if (data.status === "blocked") {
+            await signOut(auth);
+            showOnlyScreen("authScreen");
+            showAuthAlert("Your account has been blocked by the Admin.");
+            return;
+          }
+          await updateDoc(userRef, { lastLogin: serverTimestamp() });
         }
 
-        try {
-          const userRef = doc(db, "users", fbUser.uid);
-          const snap = await getDoc(userRef);
-
-          if (!snap.exists()) {
-            await setDoc(userRef, {
-              name: fbUser.displayName || fbUser.email.split("@")[0],
-              email: (fbUser.email || "").toLowerCase(),
-              role: "user",
-              status: "active",
-              createdAt: serverTimestamp(),
-              lastLogin: serverTimestamp()
-            });
-          } else {
-            const data = snap.data();
-            if (data.status === "blocked") {
-              await signOut(auth);
-              showOnlyScreen("authScreen");
-              showAuthAlert("Your account has been blocked by the Admin.");
-              return;
-            }
-            await updateDoc(userRef, { lastLogin: serverTimestamp() });
-          }
-
-          const unsubSelf = onSnapshot(userRef, async (docSnap) => {
+        const unsubSelf = onSnapshot(
+          userRef,
+          async (docSnap) => {
             if (!docSnap.exists()) return;
             const profile = { id: docSnap.id, ...docSnap.data() };
             if (profile.status === "blocked") {
@@ -1274,15 +1236,20 @@
               }
             }
             renderActiveView();
-          });
-          state.unsubs.push(unsubSelf);
-        } catch (err) {
-          console.error(err);
-          showOnlyScreen("authScreen");
-          showAuthAlert("Could not load profile. Check Firestore Rules.");
-        }
-      });
-    }
+          },
+          (err) => {
+            console.error("Profile listener error:", err);
+            showOnlyScreen("authScreen");
+            showAuthAlert("Firestore Error: " + (err.message || "Check Firestore Rules."));
+          }
+        );
+        state.unsubs.push(unsubSelf);
+      } catch (err) {
+        console.error("Auth init error:", err);
+        showOnlyScreen("authScreen");
+        showAuthAlert("Database Error: " + (err.message || "Make sure Firestore Database & Rules are published."));
+      }
+    });
 
     async function seedToolsIfAdmin() {
       const toolsCol = collection(db, "tools");
@@ -1294,42 +1261,58 @@
     }
 
     function setupWorkspaceListeners() {
-      const unsubTools = onSnapshot(collection(db, "tools"), (snap) => {
-        if (!snap.empty) {
-          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          list.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
-          state.tools = list;
-        } else {
-          state.tools = [...DEFAULT_TOOLS];
-        }
-        renderActiveView();
-      });
+      const unsubTools = onSnapshot(
+        collection(db, "tools"),
+        (snap) => {
+          if (!snap.empty) {
+            const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            list.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+            state.tools = list;
+          } else {
+            state.tools = [...DEFAULT_TOOLS];
+          }
+          renderActiveView();
+        },
+        (err) => console.warn("Tools read warning:", err.message)
+      );
 
       const qMyLogs = query(collection(db, "logs"), where("userId", "==", state.user.uid));
-      const unsubMyLogs = onSnapshot(qMyLogs, (snap) => {
-        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        list.sort((a, b) => (toDate(b.createdAt)?.getTime() || 0) - (toDate(a.createdAt)?.getTime() || 0));
-        state.myLogs = list;
-        renderActiveView();
-      });
+      const unsubMyLogs = onSnapshot(
+        qMyLogs,
+        (snap) => {
+          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (toDate(b.createdAt)?.getTime() || 0) - (toDate(a.createdAt)?.getTime() || 0));
+          state.myLogs = list;
+          renderActiveView();
+        },
+        (err) => console.warn("My logs warning:", err.message)
+      );
 
       state.unsubs.push(unsubTools, unsubMyLogs);
     }
 
     function setupAdminListeners() {
-      const unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
-        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        list.sort((a, b) => (toDate(b.lastLogin)?.getTime() || 0) - (toDate(a.lastLogin)?.getTime() || 0));
-        state.adminUsers = list;
-        document.getElementById("adminUserCountBadge").textContent = list.length;
-        if (state.view === "admin") renderAdmin();
-      });
+      const unsubUsers = onSnapshot(
+        collection(db, "users"),
+        (snap) => {
+          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (toDate(b.lastLogin)?.getTime() || 0) - (toDate(a.lastLogin)?.getTime() || 0));
+          state.adminUsers = list;
+          document.getElementById("adminUserCountBadge").textContent = list.length;
+          if (state.view === "admin") renderAdmin();
+        },
+        (err) => console.warn("Admin users warning:", err.message)
+      );
 
       const qLogs = query(collection(db, "logs"), orderBy("createdAt", "desc"), limit(500));
-      const unsubLogs = onSnapshot(qLogs, (snap) => {
-        state.adminLogs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        if (state.view === "admin") renderAdmin();
-      });
+      const unsubLogs = onSnapshot(
+        qLogs,
+        (snap) => {
+          state.adminLogs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          if (state.view === "admin") renderAdmin();
+        },
+        (err) => console.warn("Admin logs warning:", err.message)
+      );
 
       state.unsubs.push(unsubUsers, unsubLogs);
     }
@@ -1345,7 +1328,6 @@
       document.getElementById("adminQuickJump").classList.toggle("hidden", !isAdmin);
     }
 
-    /* ---------------- Navigation ---------------- */
     function switchView(view) {
       if (view === "admin" && state.profile?.role !== "admin") view = "workshop";
       state.view = view;
@@ -1368,12 +1350,12 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
-    document.getElementById("brandHomeLink")?.addEventListener("click", (e) => {
+    document.getElementById("brandHomeLink").addEventListener("click", (e) => {
       e.preventDefault();
       switchView("workshop");
     });
-    document.getElementById("adminQuickJumpBtn")?.addEventListener("click", () => switchView("admin"));
-    document.getElementById("backToWorkshopBtn")?.addEventListener("click", () => switchView("workshop"));
+    document.getElementById("adminQuickJumpBtn").addEventListener("click", () => switchView("admin"));
+    document.getElementById("backToWorkshopBtn").addEventListener("click", () => switchView("workshop"));
 
     /* ---------------- Workshop (v1 - v7) ---------------- */
     function renderWorkshop() {
