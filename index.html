@@ -7,6 +7,9 @@
   <meta name="description" content="Sign in to access Ajeet Thakur Workspace: Legal Document Workshop (v1–v7) and Admin Analytics Panel." />
   <meta name="theme-color" content="#4f46e5" />
 
+  <!-- Inline SVG Favicon (no more favicon.ico 404 error) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3EAT%3C/text%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -597,7 +600,7 @@
   <div id="loadingScreen" class="loader-screen">
     <div>
       <div class="spinner"></div>
-      <p style="color:var(--ink-soft); font-weight:600; margin:0;">Connecting to Ajeet Thakur Workspace...</p>
+      <p id="loaderMsg" style="color:var(--ink-soft); font-weight:600; margin:0;">Connecting to Ajeet Thakur Workspace...</p>
     </div>
   </div>
 
@@ -605,16 +608,16 @@
   <div id="setupScreen" class="hidden container">
     <div class="setup-box">
       <span class="eyebrow">Firebase Setup Required</span>
-      <h2 style="font-family:var(--font-display); margin:12px 0 8px;">Paste your Firebase Config in <code>firebase-config.js</code></h2>
+      <h2 style="font-family:var(--font-display); margin:12px 0 8px;">Paste your Firebase Config inside <code>index.html</code></h2>
       <p style="color:var(--ink-soft);">
-        Abhi <code>firebase-config.js</code> mein placeholder keys hain. Live login, multi-user Firestore database aur
-        Admin Panel chalane ke liye apni Firebase project keys paste karein aur page reload karein.
+        Abhi <code>firebaseConfig</code> mein placeholder keys (<code>YOUR_API_KEY</code>) hain. Live login, multi-user
+        Firestore database aur Admin Panel chalane ke liye apni Firebase project keys paste karein aur page reload karein.
       </p>
       <ol style="color:var(--ink-soft); font-size:0.92rem; padding-left:20px; line-height:1.75;">
-        <li><strong>console.firebase.google.com</strong> par naya project banayein.</li>
+        <li><strong>console.firebase.google.com</strong> par project kholein.</li>
         <li><strong>Authentication &rarr; Sign-in method</strong> mein <strong>Email/Password</strong> enable karein.</li>
-        <li><strong>Firestore Database</strong> create karein aur di gayi Security Rules paste karein.</li>
-        <li>Project Settings se Web App config copy karke <code>firebase-config.js</code> mein daalein.</li>
+        <li><strong>Firestore Database</strong> create karein aur Firestore Rules paste karein.</li>
+        <li>Project Settings se Web App config copy karke is <code>index.html</code> ke <code>firebaseConfig</code> mein daalein.</li>
       </ol>
     </div>
   </div>
@@ -986,9 +989,21 @@
     </div>
   </div>
 
+  <!-- Safety fallback if module script fails to load (e.g. file:// or blocked CDN) -->
+  <script>
+    setTimeout(function () {
+      var loader = document.getElementById("loadingScreen");
+      if (loader && !loader.classList.contains("hidden")) {
+        document.getElementById("loaderMsg").innerHTML =
+          'Unable to load Firebase SDK.<br><small style="color:#dc2626;">Open via https:// or Live Server (not file://) and check Console (F12).</small>';
+      }
+    }, 6000);
+  </script>
+
   <script type="module">
-    import { auth, db, isFirebaseConfigured } from "./firebase-config.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
+      getAuth,
       onAuthStateChanged,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
@@ -997,6 +1012,7 @@
       updateProfile
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
+      getFirestore,
       collection,
       doc,
       getDoc,
@@ -1010,6 +1026,26 @@
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // =========================================================================
+    // TODO: Apni Firebase Project Settings -> Web App se config yahan paste karein
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured =
+      Boolean(firebaseConfig.apiKey) &&
+      !firebaseConfig.apiKey.includes("YOUR_API_KEY");
+
+    const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
+    const auth = app ? getAuth(app) : null;
+    const db = app ? getFirestore(app) : null;
 
     const DEFAULT_TOOLS = [
       { id: "v1", name: "Agreements Studio", path: "version1/index.html", category: "Legal Docs", desc: "Create legally formatted Agreement to Sell and Rent Agreements with live preview.", status: "active", c1: "#10b981", c2: "#059669" },
@@ -1035,7 +1071,6 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    /* ---------------- Helpers ---------------- */
     function esc(str) {
       return String(str ?? "").replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
@@ -1094,7 +1129,6 @@
       });
     }
 
-    /* ---------------- Check Firebase Config ---------------- */
     if (!isFirebaseConfigured) {
       showOnlyScreen("setupScreen");
     }
@@ -1215,7 +1249,6 @@
             await updateDoc(userRef, { lastLogin: serverTimestamp() });
           }
 
-          // Live listen to own user profile (auto-logout if blocked while active)
           const unsubSelf = onSnapshot(userRef, async (docSnap) => {
             if (!docSnap.exists()) return;
             const profile = { id: docSnap.id, ...docSnap.data() };
@@ -1253,18 +1286,14 @@
 
     async function seedToolsIfAdmin() {
       const toolsCol = collection(db, "tools");
-      // Ensure v1-v7 exist in Firestore if missing
       await Promise.all(DEFAULT_TOOLS.map(async (t) => {
         const ref = doc(toolsCol, t.id);
         const s = await getDoc(ref);
-        if (!s.exists()) {
-          await setDoc(ref, t);
-        }
+        if (!s.exists()) await setDoc(ref, t);
       }));
     }
 
     function setupWorkspaceListeners() {
-      // Tools listener
       const unsubTools = onSnapshot(collection(db, "tools"), (snap) => {
         if (!snap.empty) {
           const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1276,7 +1305,6 @@
         renderActiveView();
       });
 
-      // Current user's own logs (no composite index needed)
       const qMyLogs = query(collection(db, "logs"), where("userId", "==", state.user.uid));
       const unsubMyLogs = onSnapshot(qMyLogs, (snap) => {
         const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1403,7 +1431,6 @@
         return;
       }
 
-      // Open window immediately so popup blockers don't block it, then log to Firestore
       window.open(tool.path, "_blank", "noopener");
       try {
         await addDoc(collection(db, "logs"), {
@@ -1607,7 +1634,6 @@
     document.getElementById("logVersionFilter").addEventListener("change", renderAdminLogsTable);
     document.getElementById("logSearchInput").addEventListener("input", renderAdminLogsTable);
 
-    /* ---------------- Admin Table Event Delegation ---------------- */
     document.getElementById("adminVersionsBody").addEventListener("click", async (e) => {
       const editBtn = e.target.closest("[data-edit-tool]");
       if (editBtn) {
@@ -1701,7 +1727,6 @@
       });
     });
 
-    /* ---------------- CSV Export ---------------- */
     function downloadCSV(filename, rows) {
       const csv = rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
