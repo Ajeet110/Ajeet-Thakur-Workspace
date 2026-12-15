@@ -2,7 +2,6 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<script type="module" src="../tracker.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BSES Customer Tracker</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -16,6 +15,13 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,-apple-system,'Noto Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.hidden{display:none !important}
+
+/* AUTH / LOADING GUARD */
+.guard-screen{min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center}
+.guard-card{max-width:440px;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.spinner{width:38px;height:38px;margin:0 auto 12px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* HEADER */
 .topbar{background:linear-gradient(135deg,#0b4ea2,#1d6fd6 60%,#2b8ae0);color:#fff;padding:16px 18px;
@@ -25,9 +31,14 @@ body{font-family:'Segoe UI',system-ui,-apple-system,'Noto Sans',sans-serif;backg
 .logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px;flex:none}
 .brand h1{font-size:17px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand p{margin:2px 0 0;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.today-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;flex:none}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.today-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;flex:none;color:#fff;text-decoration:none}
 
 main{max-width:1100px;margin:0 auto;padding:14px}
+
+/* MIGRATE BANNER */
+.migrate-bar{background:#fff8e6;border:1px solid #f7d58b;color:#8a5300;border-radius:14px;padding:12px 16px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
 
 /* SINGLE QUICK BUTTON */
 .quick-btn{display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:16px;text-decoration:none;
@@ -57,7 +68,8 @@ main{max-width:1100px;margin:0 auto;padding:14px}
 .search-wrap span{font-size:15px;opacity:.6}
 
 /* BUTTONS */
-.btn{border:none;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:var(--touch)}
+.btn{border:none;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:var(--touch);text-decoration:none}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn-primary{background:linear-gradient(135deg,#0b4ea2,#1d6fd6);color:#fff;box-shadow:0 6px 16px rgba(11,78,162,.3)}
 .btn-primary:active{transform:scale(.98)}
 .btn-outline{background:#fff;border:1.5px solid var(--blue);color:var(--blue)}
@@ -131,7 +143,6 @@ main{max-width:1100px;margin:0 auto;padding:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#16233a;color:#fff;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;transition:.3s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1}
 
-/* MOBILE */
 @media(max-width:640px){
   .topbar{padding:12px 14px}
   main{padding:12px}
@@ -172,58 +183,76 @@ main{max-width:1100px;margin:0 auto;padding:14px}
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <div class="logo">⚡</div>
-    <div>
-      <h1>BSES Customer Tracker</h1>
-      <p>Pending &amp; Complete applications</p>
-    </div>
+<!-- AUTH / PERMISSION GUARD SCREEN -->
+<div id="guardScreen" class="guard-screen">
+  <div class="guard-card">
+    <div class="spinner" id="guardSpinner"></div>
+    <h3 id="guardTitle" style="margin:0 0 8px;">Firebase se connect ho raha hai...</h3>
+    <p id="guardMsg" style="margin:0 0 18px;color:var(--muted);font-size:14px;">Account aur BSES live data load ho raha hai.</p>
+    <a href="../index.html" id="guardBackBtn" class="btn btn-primary hidden">← Workshop par Wapas Jaayein</a>
   </div>
-  <div class="today-chip" id="todayChip">📅</div>
-</header>
+</div>
 
-<main>
-
-  <!-- ONE BIG BUTTON -->
-  <a class="quick-btn" href="https://www.bsesdelhi.com/web/brpl/home" target="_blank" rel="noopener">
-    <span class="q-ico">⚡</span>
-    <span>
-      <b>New / Change Connection</b>
-      <small>BSES site kholo — direct application</small>
-    </span>
-    <span class="arrow">→</span>
-  </a>
-
-  <section class="stats">
-    <div class="stat"><span class="s-num" id="stTotal">0</span><span class="s-lbl">Total</span></div>
-    <div class="stat pending"><span class="s-num" id="stPending">0</span><span class="s-lbl">Pending</span></div>
-    <div class="stat done"><span class="s-num" id="stDone">0</span><span class="s-lbl">Complete</span></div>
-    <div class="stat today"><span class="s-num" id="stToday">0</span><span class="s-lbl">Aaj Added</span></div>
-  </section>
-
-  <section class="toolbar">
-    <div class="search-wrap">
-      <span>🔍</span>
-      <input id="search" placeholder="Name, mobile ya CA number...">
+<!-- MAIN APP (SHOWN AFTER AUTH + v7 PERMISSION CHECK) -->
+<div id="appWrap" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <h1>BSES Customer Tracker</h1>
+        <p id="syncUserLine">☁ Firebase Live Sync (All Users)</p>
+      </div>
     </div>
-    <button class="btn btn-primary" id="addBtn">＋ Add Customer</button>
-  </section>
-
-  <section class="tabs-row">
-    <div class="tabs">
-      <button class="tab active" data-tab="pending">⏳ Pending <span id="cntPending">0</span></button>
-      <button class="tab" data-tab="complete">✅ Complete <span id="cntComplete">0</span></button>
+    <div class="top-right">
+      <a class="today-chip" href="../index.html">← Workshop</a>
+      <div class="today-chip" id="todayChip">📅</div>
     </div>
-    <div class="pdf-btns">
-      <button class="btn btn-outline" id="pdfPending">⬇ Pending PDF</button>
-      <button class="btn btn-dark" id="pdfAll">⬇ All PDF</button>
+  </header>
+
+  <main>
+    <div id="migrateBar" class="migrate-bar hidden">
+      <span id="migrateText">Aapke browser me purana local data mila hai.</span>
+      <button type="button" class="btn btn-primary" id="migrateBtn" style="min-height:36px;padding:7px 14px;font-size:12.5px;">☁ Firebase me Upload Karo</button>
     </div>
-  </section>
 
-  <section id="list"></section>
+    <a class="quick-btn" href="https://www.bsesdelhi.com/web/brpl/home" target="_blank" rel="noopener">
+      <span class="q-ico">⚡</span>
+      <span>
+        <b>New / Change Connection</b>
+        <small>BSES site kholo — direct application</small>
+      </span>
+      <span class="arrow">→</span>
+    </a>
 
-</main>
+    <section class="stats">
+      <div class="stat"><span class="s-num" id="stTotal">0</span><span class="s-lbl">Total</span></div>
+      <div class="stat pending"><span class="s-num" id="stPending">0</span><span class="s-lbl">Pending</span></div>
+      <div class="stat done"><span class="s-num" id="stDone">0</span><span class="s-lbl">Complete</span></div>
+      <div class="stat today"><span class="s-num" id="stToday">0</span><span class="s-lbl">Aaj Added</span></div>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <span>🔍</span>
+        <input id="search" placeholder="Name, mobile ya CA number...">
+      </div>
+      <button class="btn btn-primary" id="addBtn">＋ Add Customer</button>
+    </section>
+
+    <section class="tabs-row">
+      <div class="tabs">
+        <button class="tab active" data-tab="pending">⏳ Pending <span id="cntPending">0</span></button>
+        <button class="tab" data-tab="complete">✅ Complete <span id="cntComplete">0</span></button>
+      </div>
+      <div class="pdf-btns">
+        <button class="btn btn-outline" id="pdfPending">⬇ Pending PDF</button>
+        <button class="btn btn-dark" id="pdfAll">⬇ All PDF</button>
+      </div>
+    </section>
+
+    <section id="list"></section>
+  </main>
+</div>
 
 <div class="overlay" id="overlay">
   <div class="modal">
@@ -276,7 +305,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
       </div>
       <div class="modal-foot">
         <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
-        <button type="submit" class="btn btn-primary">💾 Save</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn">💾 Save to Firebase</button>
       </div>
     </form>
   </div>
@@ -284,11 +313,36 @@ main{max-width:1100px;margin:0 auto;padding:14px}
 
 <div class="toast" id="toast"></div>
 
-<script>
-(function(){
-  'use strict';
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import {
+    getFirestore,
+    collection,
+    doc,
+    getDoc,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    onSnapshot,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-  const KEY = 'bses_tracker_v1';
+  const firebaseConfig = {
+    apiKey: "AIzaSyAeqmNFReoj3hkQYpI3gvrGYlWZH8r_fE0",
+    authDomain: "ajeetoffice-b77e8.firebaseapp.com",
+    projectId: "ajeetoffice-b77e8",
+    storageBucket: "ajeetoffice-b77e8.firebasestorage.app",
+    messagingSenderId: "102434750693",
+    appId: "1:102434750693:web:c178f03f090988399d940c",
+    measurementId: "G-BP7Y1C1733"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const OLD_LOCAL_KEY = 'bses_tracker_v1';
   const STATUSES = ['Pending','Site Visit','Documents Pending','Payment Pending','Meter Installation','Complete'];
   const OTHER_VAL = '__other__';
   const CLS = {
@@ -303,25 +357,15 @@ main{max-width:1100px;margin:0 auto;padding:14px}
   let customers = [];
   let activeTab = 'pending';
   let editingId = null;
+  let currentUser = null;
+  let currentProfile = null;
+  let unsubCustomers = null;
+  let uiBound = false;
 
   const $  = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
 
-  /* STORAGE */
-  function load(){
-    try{
-      const raw = localStorage.getItem(KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      customers = Array.isArray(parsed) ? parsed : [];
-    }catch(e){ customers = []; }
-  }
-  function save(){
-    try{ localStorage.setItem(KEY, JSON.stringify(customers)); }
-    catch(e){ toast('Save nahi hua — storage full'); }
-  }
-
   /* HELPERS */
-  function uid(){ return 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, m => (
       {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]
@@ -360,7 +404,6 @@ main{max-width:1100px;margin:0 auto;padding:14px}
   }
   function isStandardStatus(s){ return STATUSES.includes(s); }
 
-  /* TOAST */
   let toastTimer;
   function toast(msg){
     const t = $('#toast');
@@ -368,6 +411,21 @@ main{max-width:1100px;margin:0 auto;padding:14px}
     t.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+  }
+
+  async function logActivity(action){
+    if(!currentUser || !currentProfile) return;
+    try{
+      await addDoc(collection(db, 'logs'), {
+        userId: currentUser.uid,
+        userName: currentProfile.name,
+        userEmail: currentProfile.email,
+        versionId: 'v7',
+        toolName: 'BSES Customer Tracker',
+        action,
+        createdAt: serverTimestamp()
+      });
+    }catch(e){ console.warn('Log skipped:', e.message); }
   }
 
   /* STATUS OPTIONS */
@@ -390,7 +448,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
     const customBadge = !isStandardStatus(c.status) ? '<span class="type-tag" style="background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0">custom</span>' : '';
 
     return '' +
-    '<article class="card '+(isDone?'complete':'')+'" data-id="'+c.id+'">' +
+    '<article class="card '+(isDone?'complete':'')+'" data-id="'+esc(c.id)+'">' +
       '<div class="card-top">' +
         '<div>' +
           '<h3>'+ esc(c.name) +' <span class="type-tag">'+ esc(c.type || 'Connection') +'</span>'+customBadge+'</h3>' +
@@ -404,6 +462,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
       '<div class="time-row">' +
         '<span>🗓 Added: '+ fmtDate(c.createdAt) +'</span>' +
         '<span>🔄 Status: '+ timeAgo(c.statusChangedAt) +'</span>' +
+        (c.addedByName ? '<span>👤 By: '+ esc(c.addedByName) +'</span>' : '') +
         (isDone ? '<span>✅ Complete: '+ fmtDate(c.statusChangedAt) +'</span>' : '') +
       '</div>' +
       (c.note ? '<p class="note">📝 '+ esc(c.note) +'</p>' : '') +
@@ -436,7 +495,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
       const isDone = c.status === 'Complete';
       if(activeTab === 'pending' ? isDone : !isDone) return false;
       if(!q) return true;
-      return [c.name, c.mobile, c.ca, c.type, c.status]
+      return [c.name, c.mobile, c.ca, c.type, c.status, c.note, c.addedByName]
         .some(v => String(v || '').toLowerCase().includes(q));
     }).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
 
@@ -453,7 +512,6 @@ main{max-width:1100px;margin:0 auto;padding:14px}
     wrap.innerHTML = list.map(cardHTML).join('');
   }
 
-  /* TABS */
   function setTab(t){
     activeTab = t;
     $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
@@ -495,125 +553,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
     editingId = null;
   }
 
-  /* STATUS SELECT CHANGE (modal) */
-  $('#fStatus').addEventListener('change', function(){
-    const wrap = $('#customStatusWrap');
-    if(this.value === OTHER_VAL){
-      wrap.classList.add('show');
-      setTimeout(() => $('#fCustomStatus').focus(), 50);
-    } else {
-      wrap.classList.remove('show');
-      $('#fCustomStatus').value = '';
-    }
-  });
-
-  /* SAVE FORM */
-  $('#form').addEventListener('submit', function(e){
-    e.preventDefault();
-
-    const name   = $('#fName').value.trim();
-    const mobile = $('#fMobile').value.trim();
-    const ca     = $('#fCa').value.trim();
-    const type   = $('#fType').value;
-    const note   = $('#fNote').value.trim();
-    const dateVal = $('#fDate').value;
-
-    let status = $('#fStatus').value;
-    if(status === OTHER_VAL){
-      const custom = $('#fCustomStatus').value.trim();
-      if(!custom){ toast('Custom status likho ya standard select karo'); return; }
-      status = custom;
-    }
-
-    if(name.length < 2){ toast('Naam sahi se likho'); return; }
-    if(!/^[0-9]{10}$/.test(mobile)){ toast('Mobile 10 digit ka hona chahiye'); return; }
-    if(!ca){ toast('CA / Application number daalo'); return; }
-
-    let created;
-    if(dateVal){
-      created = (dateVal === toDateInput(new Date())) ? new Date() : new Date(dateVal + 'T12:00:00');
-    } else {
-      created = new Date();
-    }
-    if(isNaN(created)) created = new Date();
-
-    if(editingId){
-      const c = customers.find(x => x.id === editingId);
-      if(c){
-        const statusChanged = c.status !== status;
-        c.name = name; c.mobile = mobile; c.ca = ca;
-        c.type = type; c.note = note;
-        c.createdAt = created.toISOString();
-        if(statusChanged){
-          c.status = status;
-          c.statusChangedAt = new Date().toISOString();
-        }
-        save(); render(); closeModal();
-        toast('Customer update ho gaya ✅');
-      }
-    } else {
-      customers.push({
-        id: uid(),
-        name: name, mobile: mobile, ca: ca,
-        type: type, status: status, note: note,
-        createdAt: created.toISOString(),
-        statusChangedAt: new Date().toISOString()
-      });
-      save();
-      closeModal();
-      setTab(status === 'Complete' ? 'complete' : 'pending');
-      toast('Naya customer add ho gaya ✅');
-    }
-  });
-
-  /* CARD STATUS CHANGE (inline) */
-  $('#list').addEventListener('change', function(e){
-    if(e.target.dataset.act !== 'status') return;
-    const card = e.target.closest('.card');
-    if(!card) return;
-
-    const c = customers.find(x => x.id === card.dataset.id);
-    if(!c) return;
-
-    const val = e.target.value;
-
-    if(val === OTHER_VAL){
-      const custom = prompt('Custom status likho:', '');
-      if(custom === null || !custom.trim()){ render(); return; }
-      c.status = custom.trim();
-      c.statusChangedAt = new Date().toISOString();
-      save(); render();
-      toast('Status: ' + c.status);
-      return;
-    }
-
-    if(val === c.status) return;
-    c.status = val;
-    c.statusChangedAt = new Date().toISOString();
-    save(); render();
-    toast(val === 'Complete' ? 'Customer complete ho gaya ✅' : 'Status: ' + val);
-  });
-
-  /* CARD ACTIONS */
-  $('#list').addEventListener('click', function(e){
-    const btn = e.target.closest('[data-act]');
-    if(!btn || btn.dataset.act === 'status') return;
-
-    const card = btn.closest('.card');
-    if(!card) return;
-    const id = card.dataset.id;
-
-    if(btn.dataset.act === 'edit'){ openModal(id); }
-    if(btn.dataset.act === 'del'){
-      if(confirm('Pakka delete karna hai? Ye wapas nahi aayega.')){
-        customers = customers.filter(x => x.id !== id);
-        save(); render();
-        toast('Delete ho gaya');
-      }
-    }
-  });
-
-  /* PDF */
+  /* PDF EXPORT */
   function downloadPDF(mode){
     const list = (mode === 'pending'
       ? customers.filter(c => c.status !== 'Complete')
@@ -624,9 +564,9 @@ main{max-width:1100px;margin:0 auto;padding:14px}
     if(!window.jspdf || !window.jspdf.jsPDF){ toast('PDF library load nahi hui — internet check karo'); return; }
 
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
-    const PW = doc.internal.pageSize.getWidth();
-    const PH = doc.internal.pageSize.getHeight();
+    const docPdf = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
+    const PW = docPdf.internal.pageSize.getWidth();
+    const PH = docPdf.internal.pageSize.getHeight();
     const M  = 12;
     const TW = PW - M * 2;
 
@@ -642,29 +582,29 @@ main{max-width:1100px;margin:0 auto;padding:14px}
       { k:'note',    w:55, l:'Note' }
     ];
 
-    doc.setFillColor(11,78,162);
-    doc.rect(0, 0, PW, 26, 'F');
-    doc.setTextColor(255,255,255);
-    doc.setFont('helvetica','bold'); doc.setFontSize(16);
-    doc.text('BSES Customer Tracker', M, 12);
-    doc.setFont('helvetica','normal'); doc.setFontSize(10);
-    doc.text(mode === 'pending' ? 'Pending Customers Report' : 'All Customers Report (Pending + Complete)', M, 19.5);
-    doc.setFontSize(9);
-    doc.text('Total Records: ' + list.length, PW - M, 12, { align:'right' });
-    doc.text('Generated: ' + new Date().toLocaleString('en-IN'), PW - M, 19.5, { align:'right' });
-    doc.setTextColor(30,40,60);
+    docPdf.setFillColor(11,78,162);
+    docPdf.rect(0, 0, PW, 26, 'F');
+    docPdf.setTextColor(255,255,255);
+    docPdf.setFont('helvetica','bold'); docPdf.setFontSize(16);
+    docPdf.text('BSES Customer Tracker', M, 12);
+    docPdf.setFont('helvetica','normal'); docPdf.setFontSize(10);
+    docPdf.text(mode === 'pending' ? 'Pending Customers Report' : 'All Customers Report (Pending + Complete)', M, 19.5);
+    docPdf.setFontSize(9);
+    docPdf.text('Total Records: ' + list.length, PW - M, 12, { align:'right' });
+    docPdf.text('Generated: ' + new Date().toLocaleString('en-IN'), PW - M, 19.5, { align:'right' });
+    docPdf.setTextColor(30,40,60);
 
     let y = 34;
 
     function tableHead(){
-      doc.setFillColor(11,78,162);
-      doc.rect(M, y, TW, 8, 'F');
-      doc.setTextColor(255,255,255);
-      doc.setFont('helvetica','bold'); doc.setFontSize(8.5);
+      docPdf.setFillColor(11,78,162);
+      docPdf.rect(M, y, TW, 8, 'F');
+      docPdf.setTextColor(255,255,255);
+      docPdf.setFont('helvetica','bold'); docPdf.setFontSize(8.5);
       let x = M;
-      cols.forEach(c => { doc.text(c.l, x + 1.5, y + 5.2); x += c.w; });
+      cols.forEach(c => { docPdf.text(c.l, x + 1.5, y + 5.2); x += c.w; });
       y += 8;
-      doc.setFont('helvetica','normal'); doc.setTextColor(30,40,60); doc.setFontSize(8);
+      docPdf.setFont('helvetica','normal'); docPdf.setTextColor(30,40,60); docPdf.setFontSize(8);
     }
 
     tableHead();
@@ -684,7 +624,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
 
       const cellLines = cols.map(function(col){
         const txt = String(rowData[col.k] || '-');
-        const lines = doc.splitTextToSize(txt, col.w - 3);
+        const lines = docPdf.splitTextToSize(txt, col.w - 3);
         if(col.k === 'name' || col.k === 'note') return lines;
         return [ lines[0] ];
       });
@@ -693,47 +633,48 @@ main{max-width:1100px;margin:0 auto;padding:14px}
       const rowH = Math.max(7, maxLines * 4 + 3);
 
       if(y + rowH > PH - 14){
-        doc.addPage();
+        docPdf.addPage();
         y = 18;
         tableHead();
       }
 
       if(i % 2 === 1){
-        doc.setFillColor(244,247,252);
-        doc.rect(M, y, TW, rowH, 'F');
+        docPdf.setFillColor(244,247,252);
+        docPdf.rect(M, y, TW, rowH, 'F');
       }
 
       let x = M;
       cols.forEach(function(col, ci){
-        doc.setFontSize(8);
-        doc.text(cellLines[ci], x + 1.5, y + 4.5);
+        docPdf.setFontSize(8);
+        docPdf.text(cellLines[ci], x + 1.5, y + 4.5);
         x += col.w;
       });
 
-      doc.setDrawColor(226,232,242);
-      doc.line(M, y + rowH, M + TW, y + rowH);
-
+      docPdf.setDrawColor(226,232,242);
+      docPdf.line(M, y + rowH, M + TW, y + rowH);
       y += rowH;
     });
 
-    const pages = doc.internal.getNumberOfPages();
+    const pages = docPdf.internal.getNumberOfPages();
     for(let p = 1; p <= pages; p++){
-      doc.setPage(p);
-      doc.setFontSize(8);
-      doc.setTextColor(120,130,150);
-      doc.text('BSES Customer Tracker  •  Page ' + p + ' of ' + pages, M, PH - 6);
-      doc.text('Generated on ' + new Date().toLocaleString('en-IN'), PW - M, PH - 6, { align:'right' });
+      docPdf.setPage(p);
+      docPdf.setFontSize(8);
+      docPdf.setTextColor(120,130,150);
+      docPdf.text('BSES Customer Tracker  •  Page ' + p + ' of ' + pages, M, PH - 6);
+      docPdf.text('Generated on ' + new Date().toLocaleString('en-IN'), PW - M, PH - 6, { align:'right' });
     }
 
     const fname = (mode === 'pending' ? 'BSES-Pending-Customers-' : 'BSES-All-Customers-')
                   + new Date().toISOString().slice(0,10) + '.pdf';
-    doc.save(fname);
+    docPdf.save(fname);
+    logActivity(mode === 'pending' ? 'Exported Pending BSES PDF' : 'Exported All BSES PDF');
     toast('PDF download ho gaya ✅');
   }
 
-  /* INIT */
-  function init(){
-    load();
+  /* BIND UI EVENTS ONCE */
+  function bindUI(){
+    if(uiBound) return;
+    uiBound = true;
 
     $('#todayChip').textContent = '📅 ' + new Date().toLocaleDateString('en-IN',
       { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
@@ -741,21 +682,256 @@ main{max-width:1100px;margin:0 auto;padding:14px}
     $$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
     $('#search').addEventListener('input', render);
     $('#addBtn').addEventListener('click', () => openModal(null));
-
     $('#closeModal').addEventListener('click', closeModal);
     $('#cancelBtn').addEventListener('click', closeModal);
     $('#overlay').addEventListener('click', e => { if(e.target === $('#overlay')) closeModal(); });
-
     $('#pdfAll').addEventListener('click', () => downloadPDF('all'));
     $('#pdfPending').addEventListener('click', () => downloadPDF('pending'));
-
     document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
 
-    setTab('pending');
+    $('#fStatus').addEventListener('change', function(){
+      const wrap = $('#customStatusWrap');
+      if(this.value === OTHER_VAL){
+        wrap.classList.add('show');
+        setTimeout(() => $('#fCustomStatus').focus(), 50);
+      } else {
+        wrap.classList.remove('show');
+        $('#fCustomStatus').value = '';
+      }
+    });
+
+    /* SAVE TO FIREBASE FIRESTORE */
+    $('#form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const name   = $('#fName').value.trim();
+      const mobile = $('#fMobile').value.trim();
+      const ca     = $('#fCa').value.trim();
+      const type   = $('#fType').value;
+      const note   = $('#fNote').value.trim();
+      const dateVal = $('#fDate').value;
+
+      let status = $('#fStatus').value;
+      if(status === OTHER_VAL){
+        const custom = $('#fCustomStatus').value.trim();
+        if(!custom){ toast('Custom status likho ya standard select karo'); return; }
+        status = custom;
+      }
+
+      if(name.length < 2){ toast('Naam sahi se likho'); return; }
+      if(!/^[0-9]{10}$/.test(mobile)){ toast('Mobile 10 digit ka hona chahiye'); return; }
+      if(!ca){ toast('CA / Application number daalo'); return; }
+
+      let created;
+      if(dateVal){
+        created = (dateVal === toDateInput(new Date())) ? new Date() : new Date(dateVal + 'T12:00:00');
+      } else {
+        created = new Date();
+      }
+      if(isNaN(created)) created = new Date();
+
+      const btn = $('#saveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      try{
+        if(editingId){
+          const existing = customers.find(x => x.id === editingId);
+          const statusChanged = existing ? existing.status !== status : true;
+          const payload = {
+            name, mobile, ca, type, note,
+            createdAt: created.toISOString(),
+            updatedByName: currentProfile.name,
+            updatedAt: serverTimestamp()
+          };
+          if(statusChanged){
+            payload.status = status;
+            payload.statusChangedAt = new Date().toISOString();
+          }
+          await updateDoc(doc(db, 'bses_customers', editingId), payload);
+          closeModal();
+          toast('Customer Firebase me update ho gaya ✅');
+          logActivity('Updated BSES Customer: ' + name);
+        } else {
+          const nowIso = new Date().toISOString();
+          await addDoc(collection(db, 'bses_customers'), {
+            name, mobile, ca, type, status, note,
+            createdAt: created.toISOString(),
+            statusChangedAt: nowIso,
+            addedByUid: currentUser.uid,
+            addedByName: currentProfile.name,
+            updatedByName: currentProfile.name,
+            updatedAt: serverTimestamp()
+          });
+          closeModal();
+          setTab(status === 'Complete' ? 'complete' : 'pending');
+          toast('Customer Firebase me save ho gaya ✅');
+          logActivity('Added BSES Customer: ' + name);
+        }
+      }catch(err){
+        toast('Save nahi hua: ' + err.message);
+      }finally{
+        btn.disabled = false;
+        btn.textContent = '💾 Save to Firebase';
+      }
+    });
+
+    /* INLINE STATUS CHANGE */
+    $('#list').addEventListener('change', async function(e){
+      if(e.target.dataset.act !== 'status') return;
+      const card = e.target.closest('.card');
+      if(!card) return;
+      const c = customers.find(x => x.id === card.dataset.id);
+      if(!c) return;
+
+      let val = e.target.value;
+      if(val === OTHER_VAL){
+        const custom = prompt('Custom status likho:', '');
+        if(custom === null || !custom.trim()){ render(); return; }
+        val = custom.trim();
+      }
+      if(val === c.status) return;
+
+      try{
+        await updateDoc(doc(db, 'bses_customers', c.id), {
+          status: val,
+          statusChangedAt: new Date().toISOString(),
+          updatedByName: currentProfile.name,
+          updatedAt: serverTimestamp()
+        });
+        toast(val === 'Complete' ? 'Customer complete ho gaya ✅' : 'Status: ' + val);
+        logActivity(`Status -> ${val} (${c.name})`);
+      }catch(err){
+        toast('Update error: ' + err.message);
+        render();
+      }
+    });
+
+    /* EDIT & DELETE */
+    $('#list').addEventListener('click', async function(e){
+      const btn = e.target.closest('[data-act]');
+      if(!btn || btn.dataset.act === 'status') return;
+      const card = btn.closest('.card');
+      if(!card) return;
+      const id = card.dataset.id;
+
+      if(btn.dataset.act === 'edit'){ openModal(id); }
+      if(btn.dataset.act === 'del'){
+        if(!confirm('Pakka delete karna hai? Ye sabhi users ke liye delete ho jayega.')) return;
+        try{
+          const target = customers.find(x => x.id === id);
+          await deleteDoc(doc(db, 'bses_customers', id));
+          toast('Delete ho gaya');
+          logActivity('Deleted BSES Customer: ' + (target ? target.name : id));
+        }catch(err){
+          toast('Delete error: ' + err.message);
+        }
+      }
+    });
+
+    /* OPTIONAL ONE-TIME LOCALSTORAGE MIGRATION */
+    checkOldLocalData();
   }
 
-  init();
-})();
+  function checkOldLocalData(){
+    try{
+      const raw = localStorage.getItem(OLD_LOCAL_KEY);
+      if(!raw) return;
+      const arr = JSON.parse(raw);
+      if(!Array.isArray(arr) || !arr.length) return;
+
+      $('#migrateText').textContent = `Aapke browser me purana local BSES data (${arr.length} customers) mila hai. Cloud me upload karein taaki sabko dikhe.`;
+      $('#migrateBar').classList.remove('hidden');
+
+      $('#migrateBtn').onclick = async () => {
+        const b = $('#migrateBtn');
+        b.disabled = true;
+        b.textContent = 'Uploading...';
+        try{
+          for(const item of arr){
+            await addDoc(collection(db, 'bses_customers'), {
+              name: item.name || 'Customer',
+              mobile: item.mobile || '',
+              ca: item.ca || '',
+              type: item.type || 'New Connection',
+              status: item.status || 'Pending',
+              note: item.note || '',
+              createdAt: item.createdAt || new Date().toISOString(),
+              statusChangedAt: item.statusChangedAt || item.createdAt || new Date().toISOString(),
+              addedByUid: currentUser.uid,
+              addedByName: currentProfile.name + ' (Imported)',
+              updatedByName: currentProfile.name,
+              updatedAt: serverTimestamp()
+            });
+          }
+          localStorage.removeItem(OLD_LOCAL_KEY);
+          $('#migrateBar').classList.add('hidden');
+          toast(`${arr.length} purane customers Firebase me upload ho gaye ✅`);
+        }catch(err){
+          toast('Upload failed: ' + err.message);
+          b.disabled = false;
+          b.textContent = '☁ Firebase me Upload Karo';
+        }
+      };
+    }catch{}
+  }
+
+  /* FIREBASE AUTH + PERMISSION + LIVE SNAPSHOT */
+  onAuthStateChanged(auth, async (fbUser) => {
+    if(unsubCustomers){ unsubCustomers(); unsubCustomers = null; }
+
+    if(!fbUser){
+      window.location.replace('../index.html');
+      return;
+    }
+
+    try{
+      const snap = await getDoc(doc(db, 'users', fbUser.uid));
+      if(!snap.exists() || snap.data().status === 'blocked'){
+        window.location.replace('../index.html');
+        return;
+      }
+
+      const profile = snap.data();
+      const allowed = profile.role === 'admin'
+        ? ['v1','v2','v3','v4','v5','v6','v7']
+        : (Array.isArray(profile.allowedVersions) ? profile.allowedVersions : ['v4']);
+
+      if(!allowed.includes('v7')){
+        $('#guardSpinner').classList.add('hidden');
+        $('#guardTitle').textContent = 'Access Restricted (V7)';
+        $('#guardTitle').style.color = '#d93636';
+        $('#guardMsg').textContent = 'Aapke account ko BSES Customer Tracker (V7) ki permission nahi hai. Admin se permission maangein.';
+        $('#guardBackBtn').classList.remove('hidden');
+        return;
+      }
+
+      currentUser = fbUser;
+      currentProfile = profile;
+
+      $('#guardScreen').classList.add('hidden');
+      $('#appWrap').classList.remove('hidden');
+      $('#syncUserLine').textContent = `☁ Live Firebase Sync • Logged in: ${profile.name}`;
+
+      bindUI();
+      setTab('pending');
+
+      unsubCustomers = onSnapshot(
+        collection(db, 'bses_customers'),
+        (qSnap) => {
+          customers = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          render();
+        },
+        (err) => {
+          toast('Firebase Error: Publish updated Firestore Rules (' + err.code + ')');
+        }
+      );
+    }catch(err){
+      $('#guardSpinner').classList.add('hidden');
+      $('#guardTitle').textContent = 'Connection Error';
+      $('#guardMsg').textContent = err.message;
+      $('#guardBackBtn').classList.remove('hidden');
+    }
+  });
 </script>
 </body>
 </html>
