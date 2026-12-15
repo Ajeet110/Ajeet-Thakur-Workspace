@@ -35,13 +35,34 @@ onAuthStateChanged(auth, async (fbUser) => {
     window.location.replace("../index.html");
     return;
   }
+
   const snap = await getDoc(doc(db, "users", fbUser.uid));
   if (!snap.exists() || snap.data().status === "blocked") {
     window.location.replace("../index.html");
     return;
   }
+
+  const profile = snap.data();
+  const allowed = profile.role === "admin"
+    ? ["v1", "v2", "v3", "v4", "v5", "v6", "v7"]
+    : (Array.isArray(profile.allowedVersions) ? profile.allowedVersions : ["v4"]);
+
+  // Block direct URL access if user does not have permission for this version
+  if (versionId && !allowed.includes(versionId)) {
+    document.body.innerHTML = `
+      <div style="min-height:100vh; display:grid; place-items:center; font-family:sans-serif; background:#f5f7fc; padding:24px;">
+        <div style="max-width:440px; background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:32px; text-align:center;">
+          <h2 style="margin:0 0 10px; color:#dc2626;">Access Restricted (${versionId.toUpperCase()})</h2>
+          <p style="color:#475569; margin:0 0 20px;">You don't have permission to open this version. Contact Admin to unlock it.</p>
+          <a href="../index.html" style="display:inline-block; padding:10px 20px; background:#4f46e5; color:#fff; border-radius:10px; text-decoration:none; font-weight:600;">Go Back to Workshop</a>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
   activeUser = fbUser;
-  activeProfile = snap.data();
+  activeProfile = profile;
 
   if (versionId) {
     const tSnap = await getDoc(doc(db, "tools", versionId));
@@ -66,10 +87,22 @@ async function recordAction(action) {
   }
 }
 
+async function saveSharedData(title, details) {
+  if (!activeUser || !activeProfile) return;
+  await addDoc(collection(db, "shared_data"), {
+    title,
+    versionTag: versionId || "general",
+    details,
+    createdByUid: activeUser.uid,
+    createdByName: activeProfile.name,
+    createdAt: serverTimestamp()
+  });
+}
+
 const origPrint = window.print;
 window.print = function () {
   recordAction("Printed / Saved PDF");
   return origPrint.apply(this, arguments);
 };
 
-window.ATWTracker = { log: recordAction };
+window.ATWTracker = { log: recordAction, saveSharedData };
