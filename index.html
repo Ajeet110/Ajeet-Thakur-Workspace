@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ajeet Thakur Workspace — Legal Workshop &amp; Admin Portal</title>
-  <meta name="description" content="Sign in to access Ajeet Thakur Workspace: Legal Document Workshop (v1–v7), Shared Cloud Data, and Admin Panel." />
+  <meta name="description" content="Sign in to access Ajeet Thakur Workspace: Legal Document Workshop (v1–v8), Shared Cloud Data, and Admin Panel." />
   <meta name="theme-color" content="#4f46e5" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3EAT%3C/text%3E%3C/svg%3E" />
@@ -333,7 +333,7 @@
     .perm-check-item input { width: 17px; height: 17px; accent-color: var(--brand); cursor: pointer; }
 
     .chart-bars { display: grid; gap: 12px; }
-    .bar-row { display: grid; grid-template-columns: 210px 1fr 70px; align-items: center; gap: 14px; font-size: 0.86rem; }
+    .bar-row { display: grid; grid-template-columns: 220px 1fr 70px; align-items: center; gap: 14px; font-size: 0.86rem; }
     .bar-label { display: flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bar-track { height: 12px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); transition: width 0.4s ease; }
@@ -390,7 +390,7 @@
     @media (max-width: 720px) {
       .header-inner { flex-wrap: wrap; }
       .nav { order: 3; width: 100%; overflow-x: auto; }
-      .bar-row { grid-template-columns: 140px 1fr 48px; }
+      .bar-row { grid-template-columns: 145px 1fr 48px; }
       .user-meta { display: none; }
     }
     @media (max-width: 520px) {
@@ -424,14 +424,14 @@
           </div>
 
           <div style="margin-top: 34px;">
-            <h1>Legal Document &amp; Utility Workshop.</h1>
+            <h1>All 8 Legal &amp; Document Studios in One Place.</h1>
             <p>
-              Sign in with your account to access Resume Maker, shared cloud data, and Admin-approved
-              tools from Version 1 to Version 7 — 100% synced in Firebase.
+              Sign in with your account to access Resume Maker, BSES Tracker, PM-UDAY Data,
+              and Admin-approved tools from Version 1 to Version 8 — 100% synced in Firebase.
             </p>
             <ul class="promo-list">
               <li><span class="chk">✓</span> New users start with Resume Maker (v4)</li>
-              <li><span class="chk">✓</span> Admin controls v1–v7 access per user</li>
+              <li><span class="chk">✓</span> Admin controls v1–v8 access per user</li>
               <li><span class="chk">✓</span> Shared Cloud Data visible to all users</li>
             </ul>
           </div>
@@ -561,7 +561,7 @@
         <div class="cards-grid" id="workshopGrid"></div>
       </section>
 
-      <!-- VIEW B: SHARED CLOUD DATA (VISIBLE TO ALL USERS, INCLUDING NEW USERS) -->
+      <!-- VIEW B: SHARED CLOUD DATA -->
       <section id="viewSharedData" class="view-section hidden">
         <div class="admin-head">
           <div>
@@ -588,7 +588,8 @@
                   <option value="v4">v4 — Resume Maker</option>
                   <option value="v5">v5 — Affidavit</option>
                   <option value="v6">v6 — POA / Will</option>
-                  <option value="v7">v7 — Invoice / Receipt</option>
+                  <option value="v7">v7 — BSES Customer Tracker</option>
+                  <option value="v8">v8 — PM-UDAY Data Tracker</option>
                 </select>
               </div>
               <div>
@@ -643,7 +644,7 @@
         <div class="admin-head">
           <div>
             <h2>Admin Control Panel (Live Firebase)</h2>
-            <p>Manage user permissions (v1–v7 access), track all users, and monitor studio analytics.</p>
+            <p>Manage user permissions (v1–v8 access), track all users, and monitor studio analytics.</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn btn-secondary btn-sm" id="exportUsersBtn">Export Users CSV</button>
@@ -668,14 +669,14 @@
 
         <div class="panel">
           <div class="panel-head">
-            <h3>Version Usage Breakdown (v1 to v7)</h3>
+            <h3>Version Usage Breakdown (v1 to v8)</h3>
             <span class="pill" id="totalLogsPill">0 Recent Events</span>
           </div>
           <div class="chart-bars" id="versionChart"></div>
         </div>
 
         <div class="panel">
-          <div class="panel-head"><h3>All Versions Data &amp; Controls (v1–v7)</h3></div>
+          <div class="panel-head"><h3>All Versions Data &amp; Controls (v1–v8)</h3></div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -728,7 +729,7 @@
 
         <div class="panel">
           <div class="panel-head">
-            <h3>Live Activity Logs (v1–v7)</h3>
+            <h3>Live Activity Logs (v1–v8)</h3>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <select class="select" id="logVersionFilter" style="width:150px; padding:8px 12px;">
                 <option value="all">All Versions</option>
@@ -739,6 +740,7 @@
                 <option value="v5">v5 Only</option>
                 <option value="v6">v6 Only</option>
                 <option value="v7">v7 Only</option>
+                <option value="v8">v8 Only</option>
               </select>
               <input type="search" class="input" id="logSearchInput" style="width:210px; padding:8px 12px;" placeholder="Filter user or action..." />
             </div>
@@ -773,7 +775,6 @@
   </div>
 
   <!-- MODALS -->
-  <!-- 1. User Usage Modal -->
   <div id="userModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -801,7 +802,6 @@
     </div>
   </div>
 
-  <!-- 2. User Version Permissions Modal -->
   <div id="permModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card" style="width:min(540px, 100%);">
       <div class="modal-head">
@@ -815,7 +815,7 @@
         <input type="hidden" id="permUserId" />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-secondary btn-xs" id="permOnlyV4Btn">Only Resume (v4)</button>
-          <button type="button" class="btn btn-secondary btn-xs" id="permAllBtn">Select All (v1–v7)</button>
+          <button type="button" class="btn btn-secondary btn-xs" id="permAllBtn">Select All (v1–v8)</button>
         </div>
         <div class="perm-checks-grid" id="permChecksGrid"></div>
         <button type="submit" class="btn btn-primary btn-block" id="savePermBtn">Save User Permissions</button>
@@ -823,7 +823,6 @@
     </div>
   </div>
 
-  <!-- 3. Edit Tool Modal -->
   <div id="toolModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card" style="width:min(480px, 100%);">
       <div class="modal-head">
@@ -912,7 +911,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const ALL_VERSION_IDS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7"];
+    const ALL_VERSION_IDS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"];
     const DEFAULT_TOOLS = [
       { id: "v1", name: "Agreements Studio", path: "version1/index.html", category: "Legal Docs", desc: "Create legally formatted Agreement to Sell and Rent Agreements with live preview.", status: "active", c1: "#10b981", c2: "#059669", totalUses: 0 },
       { id: "v2", name: "Passport Photo Maker", path: "version2/index.html", category: "Photo & Career", desc: "Upload, crop, and generate print-ready A4 sheets with 4, 8, or 20+ passport photos.", status: "active", c1: "#ec4899", c2: "#db2777", totalUses: 0 },
@@ -920,7 +919,8 @@
       { id: "v4", name: "Resume Maker", path: "version4/index.html", category: "Photo & Career", desc: "Build a job-ready professional resume with editable sections and modern templates.", status: "active", c1: "#f59e0b", c2: "#d97706", totalUses: 0 },
       { id: "v5", name: "Affidavit & Notary Studio", path: "version5/index.html", category: "Legal Docs", desc: "Draft standard affidavits, declarations, and self-attestation forms cleanly.", status: "active", c1: "#0284c7", c2: "#0369a1", totalUses: 0 },
       { id: "v6", name: "Power of Attorney / Will", path: "version6/index.html", category: "Legal Docs", desc: "Structured General/Special Power of Attorney and Will drafting templates.", status: "active", c1: "#4f46e5", c2: "#4338ca", totalUses: 0 },
-      { id: "v7", name: "Invoice & Receipt Studio", path: "version7/index.html", category: "Utilities", desc: "Generate clean rent receipts, fee bills, and payment acknowledgements in seconds.", status: "active", c1: "#0d9488", c2: "#0f766e", totalUses: 0 }
+      { id: "v7", name: "BSES Customer Tracker", path: "version7/index.html", category: "Utilities", desc: "Track BSES Pending & Complete customer applications with live Firebase sync & PDF.", status: "active", c1: "#0b4ea2", c2: "#1d6fd6", totalUses: 0 },
+      { id: "v8", name: "PM-UDAY Data Tracker", path: "version8/index.html", category: "Legal Docs", desc: "Track PM-UDAY records (Name, GIC No., Survey No., Mobile, Status) with Firebase sync & PDF.", status: "active", c1: "#0f4c81", c2: "#0d9488", totalUses: 0 }
     ];
 
     let pendingSignupName = null;
@@ -1181,19 +1181,23 @@
       await Promise.all(DEFAULT_TOOLS.map(async (t) => {
         const ref = doc(toolsCol, t.id);
         const s = await getDoc(ref);
-        if (!s.exists()) await setDoc(ref, t);
+        if (!s.exists()) {
+          await setDoc(ref, t);
+        } else if (t.id === "v7" && s.data().name === "Invoice & Receipt Studio") {
+          await setDoc(ref, { name: t.name, desc: t.desc, path: t.path, category: t.category, c1: t.c1, c2: t.c2 }, { merge: true });
+        }
       }));
     }
 
     function setupWorkspaceListeners() {
       const unsubTools = onSnapshot(collection(db, "tools"), (snap) => {
-        if (!snap.empty) {
-          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          list.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
-          state.tools = list;
-        } else {
-          state.tools = [...DEFAULT_TOOLS];
-        }
+        const byId = new Map(DEFAULT_TOOLS.map((t) => [t.id, { ...t }]));
+        snap.docs.forEach((d) => {
+          const data = d.data();
+          if (d.id === "v7" && data.name === "Invoice & Receipt Studio") return;
+          byId.set(d.id, { id: d.id, ...data });
+        });
+        state.tools = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
         renderActiveView();
       });
 
@@ -1204,7 +1208,6 @@
         }
       });
 
-      // Shared data visible to EVERY user (including brand new users!)
       const qShared = query(collection(db, "shared_data"), orderBy("createdAt", "desc"), limit(150));
       const unsubShared = onSnapshot(qShared, (snap) => {
         state.sharedData = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1249,7 +1252,7 @@
       document.getElementById("headerUserName").textContent = p.name;
       document.getElementById("headerUserRole").textContent = p.role;
       document.getElementById("welcomeName").textContent = p.name.split(" ")[0];
-      document.getElementById("navAllowedCount").textContent = isAdmin ? "v1–v7" : `${allowed.length}/7`;
+      document.getElementById("navAllowedCount").textContent = isAdmin ? "v1–v8" : `${allowed.length}/${ALL_VERSION_IDS.length}`;
       document.getElementById("navAdminBtn").classList.toggle("hidden", !isAdmin);
       document.getElementById("adminQuickJump").classList.toggle("hidden", !isAdmin);
     }
@@ -1281,17 +1284,16 @@
     document.getElementById("adminQuickJumpBtn").addEventListener("click", () => switchView("admin"));
     document.getElementById("backToWorkshopBtn").addEventListener("click", () => switchView("workshop"));
 
-    /* ---------------- Workshop (Permission Filtered!) ---------------- */
+    /* ---------------- Workshop (Permission Filtered) ---------------- */
     function renderWorkshop() {
       const allowedIds = getUserAllowedVersions(state.profile);
       const permittedTools = state.tools.filter((t) => allowedIds.includes(t.id));
       const isAdmin = state.profile.role === "admin";
 
-      // Update notice & subtext
       const sub = document.getElementById("workshopSubtext");
       const notice = document.getElementById("accessNotice");
       if (isAdmin) {
-        sub.innerHTML = "Admin access enabled: all <strong>v1 to v7</strong> studios are unlocked.";
+        sub.innerHTML = "Admin access enabled: all <strong>v1 to v8</strong> studios are unlocked.";
         notice.classList.add("hidden");
       } else if (permittedTools.length < state.tools.length) {
         sub.innerHTML = `You currently have access to <strong>${permittedTools.length}</strong> studio${permittedTools.length === 1 ? "" : "s"}.`;
@@ -1299,11 +1301,10 @@
           `Showing only Admin-approved studio(s) (${permittedTools.map(t => t.id.toUpperCase()).join(", ") || "None"}). Contact Admin to unlock remaining versions.`;
         notice.classList.remove("hidden");
       } else {
-        sub.innerHTML = "All <strong>v1 to v7</strong> studios are unlocked for your account.";
+        sub.innerHTML = "All <strong>v1 to v8</strong> studios are unlocked for your account.";
         notice.classList.add("hidden");
       }
 
-      // Dynamic filter tabs based on permitted tools
       const cats = ["all", ...new Set(permittedTools.map((t) => t.category))];
       if (!cats.includes(state.category)) state.category = "all";
       document.getElementById("workshopFilters").innerHTML = cats.map((cat) => `
@@ -1399,7 +1400,7 @@
 
     document.getElementById("workshopSearch").addEventListener("input", renderWorkshop);
 
-    /* ---------------- Shared Cloud Data (Visible to All Users) ---------------- */
+    /* ---------------- Shared Cloud Data ---------------- */
     function renderSharedData() {
       const box = document.getElementById("sharedDataList");
       if (!state.sharedData.length) {
@@ -1527,14 +1528,14 @@
           <div class="kpi-sub">${activeUsers} active &bull; ${users.length - activeUsers} blocked</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Logged v1–v7 Uses</div>
+          <div class="kpi-label">Logged v1–v8 Uses</div>
           <div class="kpi-value">${logs.length}</div>
           <div class="kpi-sub">Synced from Cloud Firestore</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Active Versions</div>
           <div class="kpi-value">${activeTools} / ${tools.length}</div>
-          <div class="kpi-sub">v1 to v7 availability</div>
+          <div class="kpi-sub">v1 to v8 availability</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Top Used Studio</div>
@@ -1682,17 +1683,20 @@
         const t = state.tools.find((x) => x.id === toggleBtn.dataset.toggleTool);
         if (!t) return;
         const nextStatus = t.status === "active" ? "maintenance" : "active";
-        await updateDoc(doc(db, "tools", t.id), { status: nextStatus });
+        await setDoc(doc(db, "tools", t.id), { ...t, status: nextStatus }, { merge: true });
       }
     });
 
     document.getElementById("editToolForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("editToolId").value;
+      const existing = state.tools.find((x) => x.id === id) || {};
       const btn = document.getElementById("saveToolBtn");
       btn.disabled = true;
       try {
         await setDoc(doc(db, "tools", id), {
+          ...existing,
+          id,
           name: document.getElementById("editToolName").value.trim(),
           path: document.getElementById("editToolPath").value.trim(),
           category: document.getElementById("editToolCat").value,
@@ -1819,7 +1823,7 @@
       state.adminLogs.forEach((l) => {
         rows.push([l.versionId, l.toolName, l.userName, l.userEmail, l.action, toDate(l.createdAt)?.toISOString() || ""]);
       });
-      downloadCSV("firebase-v1-v7-logs.csv", rows);
+      downloadCSV("firebase-v1-v8-logs.csv", rows);
     });
   </script>
 </body>
