@@ -211,7 +211,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
     <section class="toolbar">
       <div class="search-wrap">
         <span>🔍</span>
-        <input id="search" placeholder="Name, GIC no, Survey no ya mobile...">
+        <input id="search" placeholder="Name, Case ID, Survey no ya mobile...">
       </div>
       <button class="btn btn-primary" id="addBtn">＋ Add PM-UDAY Data</button>
     </section>
@@ -246,8 +246,8 @@ main{max-width:1100px;margin:0 auto;padding:14px}
         </div>
         <div class="row2">
           <div class="field">
-            <label>GIC Number *</label>
-            <input id="fGic" type="text" placeholder="GIC Number daalo" autocomplete="off">
+            <label>Case ID *</label>
+            <input id="fCaseId" type="text" placeholder="Case ID daalo" autocomplete="off">
           </div>
           <div class="field">
             <label>Survey Number *</label>
@@ -415,6 +415,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
   function cardHTML(c){
     const isDone = c.status === 'Complete';
     const customBadge = !isStandardStatus(c.status) ? '<span class="type-tag" style="background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0">custom</span>' : '';
+    const caseVal = c.caseId || c.gic || '—';
 
     return '' +
     '<article class="card '+(isDone?'complete':'')+'" data-id="'+esc(c.id)+'">' +
@@ -422,7 +423,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
         '<div>' +
           '<h3>'+ esc(c.name) +' <span class="type-tag">PM-UDAY</span>'+customBadge+'</h3>' +
           '<div class="meta">' +
-            '<span>🆔 GIC: <b>'+ esc(c.gic || '—') +'</b></span>' +
+            '<span>🆔 Case ID: <b>'+ esc(caseVal) +'</b></span>' +
             '<span>📍 Survey: <b>'+ esc(c.survey || '—') +'</b></span>' +
             '<span>📱 '+ esc(c.mobile) +'</span>' +
           '</div>' +
@@ -464,7 +465,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
       const isDone = c.status === 'Complete';
       if(activeTab === 'pending' ? isDone : !isDone) return false;
       if(!q) return true;
-      return [c.name, c.gic, c.survey, c.mobile, c.status, c.note, c.addedByName]
+      return [c.name, c.caseId, c.gic, c.survey, c.mobile, c.status, c.note, c.addedByName]
         .some(v => String(v || '').toLowerCase().includes(q));
     }).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
 
@@ -474,7 +475,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
         '<div class="empty">' +
           '<div class="empty-ico">📭</div>' +
           '<h4>' + (q ? 'Kuch nahi mila' : 'Koi PM-UDAY data nahi hai') + '</h4>' +
-          '<p>' + (q ? 'Dusra naam, GIC ya Survey number try karo.' : 'Upar "Add PM-UDAY Data" dabao aur pehla record add karo.') + '</p>' +
+          '<p>' + (q ? 'Dusra naam, Case ID ya Survey number try karo.' : 'Upar "Add PM-UDAY Data" dabao aur pehla record add karo.') + '</p>' +
         '</div>';
       return;
     }
@@ -493,7 +494,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
 
     $('#modalTitle').textContent = c ? 'PM-UDAY Record Edit Karo' : 'Naya PM-UDAY Record Add Karo';
     $('#fName').value   = c ? c.name : '';
-    $('#fGic').value    = c ? (c.gic || '') : '';
+    $('#fCaseId').value = c ? (c.caseId || c.gic || '') : '';
     $('#fSurvey').value = c ? (c.survey || '') : '';
     $('#fMobile').value = c ? c.mobile : '';
     $('#fNote').value   = c ? (c.note || '') : '';
@@ -541,7 +542,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
       { k:'#',       w:8,  l:'#' },
       { k:'name',    w:38, l:'Name' },
       { k:'mobile',  w:24, l:'Mobile' },
-      { k:'gic',     w:34, l:'GIC Number' },
+      { k:'caseId',  w:34, l:'Case ID' },
       { k:'survey',  w:30, l:'Survey Number' },
       { k:'status',  w:28, l:'Status' },
       { k:'added',   w:30, l:'Added Date' },
@@ -581,7 +582,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
         '#':       String(i + 1),
         name:      c.name || '-',
         mobile:    c.mobile || '-',
-        gic:       c.gic || '-',
+        caseId:    c.caseId || c.gic || '-',
         survey:    c.survey || '-',
         status:    c.status || '-',
         added:     fmtDateTime(c.createdAt),
@@ -669,7 +670,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
     $('#form').addEventListener('submit', async function(e){
       e.preventDefault();
       const name    = $('#fName').value.trim();
-      const gic     = $('#fGic').value.trim();
+      const caseId  = $('#fCaseId').value.trim();
       const survey  = $('#fSurvey').value.trim();
       const mobile  = $('#fMobile').value.trim();
       const note    = $('#fNote').value.trim();
@@ -683,7 +684,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
       }
 
       if(name.length < 2){ toast('Name sahi se likho'); return; }
-      if(!gic){ toast('GIC Number daalo'); return; }
+      if(!caseId){ toast('Case ID daalo'); return; }
       if(!survey){ toast('Survey Number daalo'); return; }
       if(!/^[0-9]{10}$/.test(mobile)){ toast('Mobile 10 digit ka hona chahiye'); return; }
 
@@ -704,7 +705,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
           const existing = records.find(x => x.id === editingId);
           const statusChanged = existing ? existing.status !== status : true;
           const payload = {
-            name, gic, survey, mobile, note,
+            name, caseId, survey, mobile, note,
             createdAt: created.toISOString(),
             updatedByName: currentProfile.name,
             updatedAt: serverTimestamp()
@@ -720,7 +721,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
         } else {
           const nowIso = new Date().toISOString();
           await addDoc(collection(db, 'pmuday_records'), {
-            name, gic, survey, mobile, status, note,
+            name, caseId, survey, mobile, status, note,
             createdAt: created.toISOString(),
             statusChangedAt: nowIso,
             addedByUid: currentUser.uid,
