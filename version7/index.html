@@ -3,330 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>BSES Customer Tracker</title>
+<title>Customer Tracker — ELPC, DDA, IGL &amp; DJB</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230b4ea2'/%3E%3Cstop offset='1' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='800' font-size='24'%3ECT%3C/text%3E%3C/svg%3E" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-:root{
-  --bg:#eef2f9; --card:#ffffff; --ink:#16233a; --muted:#6b7a90; --line:#e2e8f2;
-  --blue:#0b4ea2; --blue2:#1d6fd6; --green:#0f9d58; --amber:#e08a00; --red:#d93636; --purple:#6b46c1;
-  --shadow:0 6px 18px rgba(16,40,80,.08);
-  --touch:44px;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
+:root{--bg:#eef2f9;--card:#fff;--ink:#142238;--muted:#64748b;--line:#e2e8f2;--green:#0f9d58;--amber:#e08a00;--red:#dc2626;--purple:#6b46c1;--accent:#0b4ea2;--accent2:#1d6fd6;--shadow:0 6px 18px rgba(16,40,80,.08);--touch:44px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,-apple-system,'Noto Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 .hidden{display:none !important}
-
-/* AUTH / LOADING GUARD */
 .guard-screen{min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center}
 .guard-card{max-width:440px;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
-.spinner{width:38px;height:38px;margin:0 auto 12px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .75s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* HEADER */
-.topbar{background:linear-gradient(135deg,#0b4ea2,#1d6fd6 60%,#2b8ae0);color:#fff;padding:16px 18px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  box-shadow:0 4px 14px rgba(11,78,162,.25);position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px;flex:none}
-.brand h1{font-size:17px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand p{margin:2px 0 0;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spinner{width:38px;height:38px;margin:0 auto 12px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.topbar{background:linear-gradient(135deg,var(--accent),var(--accent2) 65%,#0d9488);color:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(11,78,162,.24);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px;flex:none}
+.brand h1{font-size:17px;margin:0;font-weight:700}.brand p{margin:2px 0 0;font-size:12px;opacity:.88}
 .top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.today-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;flex:none;color:#fff;text-decoration:none}
-
-main{max-width:1100px;margin:0 auto;padding:14px}
-
-/* MIGRATE BANNER */
-.migrate-bar{background:#fff8e6;border:1px solid #f7d58b;color:#8a5300;border-radius:14px;padding:12px 16px;margin-bottom:14px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
-
-/* SINGLE QUICK BUTTON */
-.quick-btn{display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:16px;text-decoration:none;
-  color:#fff;font-weight:700;font-size:17px;min-height:88px;box-shadow:0 8px 22px rgba(11,78,162,.28);
-  transition:transform .15s, box-shadow .15s;background:linear-gradient(135deg,#0b4ea2,#1d6fd6 60%,#2b8ae0);
-  margin-bottom:16px;position:relative;overflow:hidden}
-.quick-btn::after{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
-.quick-btn:active{transform:scale(.99)}
-.q-ico{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:26px;flex:none;position:relative;z-index:1}
-.quick-btn > span:last-child{position:relative;z-index:1}
-.quick-btn small{display:block;font-weight:500;font-size:12.5px;opacity:.92;margin-top:3px}
-.quick-btn .arrow{margin-left:auto;font-size:22px;opacity:.85;position:relative;z-index:1}
-
-/* STATS */
+.today-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;text-decoration:none;cursor:pointer;font-family:inherit}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.selector-head{text-align:center;margin:10px 0 22px}.selector-head h2{margin:0 0 6px;font-size:24px;font-weight:800}.selector-head p{margin:0;color:var(--muted);font-size:14.5px}
+.picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pick-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px;text-align:left;cursor:pointer;font-family:inherit;color:inherit;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;transition:.18s}
+.pick-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(15,35,70,.14);border-color:var(--mc,#0b4ea2)}
+.pick-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pick-ico{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:26px;color:#fff;background:linear-gradient(135deg,var(--mc,#0b4ea2),var(--mc2,#1d6fd6))}
+.pick-tag{font-size:11px;font-weight:800;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:#f1f5f9;color:var(--mc,#0b4ea2)}
+.pick-card h3{margin:0;font-size:20px;font-weight:800}.pick-card p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.pick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px;border-top:1px dashed var(--line)}
+.ps-box{background:#f8fafd;border-radius:10px;padding:8px 10px;text-align:center}.ps-box b{display:block;font-size:18px;font-weight:800}.ps-box span{font-size:11px;color:var(--muted);font-weight:600}
+.pick-cta{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--mc,#0b4ea2)}
+.switch-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.switch-pills{display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:5px;border-radius:13px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.sw-pill{border:none;background:transparent;padding:8px 14px;border-radius:9px;font-family:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.sw-pill.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.migrate-bar{background:#fff8e6;border:1px solid #f7d58b;color:#8a5300;border-radius:14px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+.quick-btn{display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:16px;text-decoration:none;color:#fff;font-weight:700;font-size:17px;min-height:86px;box-shadow:0 8px 22px rgba(11,78,162,.26);background:linear-gradient(135deg,var(--accent),var(--accent2) 65%,#0d9488);margin-bottom:16px}
+.q-ico{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:26px;flex:none}
+.quick-btn small{display:block;font-weight:500;font-size:12.5px;opacity:.92;margin-top:3px;word-break:break-all}.quick-btn .arrow{margin-left:auto;font-size:22px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow);border-left:4px solid var(--blue)}
-.stat.pending{border-left-color:var(--amber)}
-.stat.done{border-left-color:var(--green)}
-.stat.today{border-left-color:var(--purple)}
-.s-num{display:block;font-size:24px;font-weight:800;line-height:1}
-.s-lbl{font-size:11.5px;color:var(--muted);margin-top:5px;display:block;font-weight:600}
-
-/* TOOLBAR */
+.stat{background:#fff;border-radius:14px;padding:13px 14px;box-shadow:var(--shadow);border-left:4px solid var(--accent)}.stat.pending{border-left-color:var(--amber)}.stat.done{border-left-color:var(--green)}.stat.today{border-left-color:var(--purple)}
+.s-num{display:block;font-size:24px;font-weight:800;line-height:1}.s-lbl{font-size:11.5px;color:var(--muted);margin-top:5px;display:block;font-weight:600}
 .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 .search-wrap{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;box-shadow:var(--shadow);min-height:var(--touch)}
 .search-wrap input{flex:1;border:none;outline:none;padding:12px 0;font-size:15px;background:transparent;font-family:inherit;color:var(--ink);min-width:0}
-.search-wrap span{font-size:15px;opacity:.6}
-
-/* BUTTONS */
-.btn{border:none;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:var(--touch);text-decoration:none}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.btn-primary{background:linear-gradient(135deg,#0b4ea2,#1d6fd6);color:#fff;box-shadow:0 6px 16px rgba(11,78,162,.3)}
-.btn-primary:active{transform:scale(.98)}
-.btn-outline{background:#fff;border:1.5px solid var(--blue);color:var(--blue)}
-.btn-dark{background:#16233a;color:#fff}
-.btn-ghost{background:#f1f5f9;color:#475569}
-
-/* TABS */
+.btn{border:none;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:var(--touch);text-decoration:none}
+.btn:disabled{opacity:.6}.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}.btn-outline{background:#fff;border:1.5px solid var(--accent2);color:var(--accent)}.btn-dark{background:#142238;color:#fff}.btn-ghost{background:#f1f5f9;color:#475569}
 .tabs-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:var(--shadow);flex:1;min-width:0}
-.tab{border:none;background:transparent;padding:10px 12px;border-radius:9px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--muted);font-family:inherit;display:flex;gap:6px;align-items:center;transition:.15s;flex:1;justify-content:center;min-height:38px}
-.tab.active{background:linear-gradient(135deg,#0b4ea2,#1d6fd6);color:#fff}
-.tab span{background:rgba(0,0,0,.08);padding:1px 7px;border-radius:999px;font-size:11px}
-.tab.active span{background:rgba(255,255,255,.25)}
+.tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:var(--shadow);flex:1}
+.tab{border:none;background:transparent;padding:10px 12px;border-radius:9px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--muted);font-family:inherit;display:flex;gap:6px;align-items:center;flex:1;justify-content:center}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}.tab span{background:rgba(0,0,0,.08);padding:1px 7px;border-radius:999px;font-size:11px}.tab.active span{background:rgba(255,255,255,.25)}
 .pdf-btns{display:flex;gap:8px;flex-wrap:wrap}
-
-/* CARDS */
-.card{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--line);border-left:5px solid var(--amber);margin-bottom:12px}
-.card.complete{border-left-color:var(--green)}
-.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.card h3{margin:0;font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.35}
-.type-tag{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef4ff;color:#1d4ed8;text-transform:uppercase;letter-spacing:.3px}
-.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;font-size:13px;color:var(--muted)}
-.meta span{display:flex;align-items:center;gap:5px;word-break:break-all}
-.status-badge{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;flex:none}
-.s-pending{background:#fff4e0;color:#b26a00}
-.s-visit{background:#e8f1ff;color:#1d4ed8}
-.s-doc{background:#f3e8ff;color:#6b46c1}
-.s-pay{background:#ffe9e9;color:#c62828}
-.s-meter{background:#e0f7f4;color:#0f766e}
-.s-done{background:#e6f7ec;color:#0f9d58}
-.s-custom{background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0}
+.card{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--line);border-left:5px solid var(--amber);margin-bottom:12px}.card.complete{border-left-color:var(--green)}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.card h3{margin:0;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.type-tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef4ff;color:#1d4ed8}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}.meta span{display:inline-flex;align-items:center;gap:5px;word-break:break-all;background:#f8fafc;padding:4px 9px;border-radius:8px;border:1px solid var(--line)}
+.status-badge{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.s-pending{background:#fff4e0;color:#b26a00}.s-blue{background:#e8f1ff;color:#1d4ed8}.s-purple{background:#f3e8ff;color:#6b46c1}.s-red{background:#ffe9e9;color:#c62828}.s-teal{background:#e0f7f4;color:#0f766e}.s-done{background:#e6f7ec;color:#0f9d58}.s-custom{background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0}
 .time-row{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
-.time-row span{display:flex;align-items:center;gap:5px}
-.note{margin:10px 0 0;font-size:13px;color:#3d4a5e;background:#f8fafc;padding:9px 11px;border-radius:9px;line-height:1.5;word-break:break-word}
-.card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.status-select{flex:1;min-width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;font-family:inherit;background:#fbfcfe;cursor:pointer;outline:none;color:var(--ink);min-height:var(--touch)}
-.status-select:focus{border-color:var(--blue2);background:#fff}
-.btn-mini{border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;color:#475569;transition:.15s;min-height:var(--touch)}
-.btn-mini:active{transform:scale(.97)}
-.btn-mini.danger:active{background:#ffecec;border-color:var(--red);color:var(--red)}
-
-/* EMPTY */
-.empty{text-align:center;padding:48px 20px;background:#fff;border-radius:14px;border:1px dashed var(--line);box-shadow:var(--shadow)}
-.empty-ico{font-size:44px;margin-bottom:10px}
-.empty h4{margin:0 0 6px;font-size:16px}
-.empty p{margin:0;font-size:13.5px;color:var(--muted)}
-
-/* MODAL */
-.overlay{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;z-index:100;backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:14px}
-.overlay.show{display:flex}
-.modal{background:#fff;border-radius:18px;width:100%;max-width:520px;max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .2s ease;display:flex;flex-direction:column}
-@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:2;flex:none}
-.modal-head h2{margin:0;font-size:16.5px}
-.close-x{border:none;background:#f1f5f9;width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer;color:#475569;flex:none;min-height:36px}
+.note{margin:10px 0 0;font-size:13px;color:#3d4a5e;background:#f8fafc;padding:9px 11px;border-radius:9px;word-break:break-word}
+.card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.status-select{flex:1;min-width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;font-family:inherit;background:#fbfcfe;min-height:var(--touch)}
+.btn-mini{border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;color:#475569;min-height:var(--touch)}
+.empty{text-align:center;padding:48px 20px;background:#fff;border-radius:14px;border:1px dashed var(--line)}.empty-ico{font-size:44px;margin-bottom:10px}.empty h4{margin:0 0 6px}.empty p{margin:0;font-size:13.5px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;z-index:100;backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:520px;max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff}.modal-head h2{margin:0;font-size:16.5px}
+.close-x{border:none;background:#f1f5f9;width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer}
 .modal-body{padding:16px 18px;display:grid;gap:14px;overflow-y:auto}
 .field label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;outline:none;background:#fbfcfe;color:var(--ink);resize:vertical;min-height:var(--touch)}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(29,111,214,.12);background:#fff}
-.field textarea{min-height:70px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;outline:none;background:#fbfcfe;min-height:var(--touch)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.modal-foot{padding:12px 18px 16px;display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);flex:none}
-.modal-foot .btn{flex:1}
-
-/* CUSTOM STATUS INPUT */
-.custom-status-wrap{display:none;margin-top:8px;animation:slideDown .2s ease}
-.custom-status-wrap.show{display:block}
-@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
-
-/* TOAST */
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#16233a;color:#fff;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;transition:.3s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}
-.toast.show{transform:translate(-50%,0);opacity:1}
-
-@media(max-width:640px){
-  .topbar{padding:12px 14px}
-  main{padding:12px}
-  .brand h1{font-size:15.5px}
-  .brand p{font-size:11px}
-  .today-chip{font-size:11px;padding:5px 10px}
-  .quick-btn{padding:16px 18px;min-height:78px;font-size:15.5px}
-  .q-ico{width:46px;height:46px;font-size:22px}
-  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
-  .stat{padding:11px 12px}
-  .s-num{font-size:21px}
-  .s-lbl{font-size:10.5px}
-  .toolbar{gap:8px}
-  .search-wrap{min-height:44px}
-  .btn{min-height:44px;font-size:13.5px;padding:11px 14px}
-  .tabs-row{gap:8px}
-  .tab{padding:9px 10px;font-size:12.5px;min-height:36px}
-  .pdf-btns{width:100%}
-  .pdf-btns .btn{flex:1;font-size:13px}
-  .card{padding:13px 14px}
-  .card h3{font-size:14.5px}
-  .status-badge{font-size:11px;padding:4px 9px}
-  .meta{font-size:12.5px;gap:10px}
-  .time-row{font-size:12px;gap:10px}
-  .row2{grid-template-columns:1fr;gap:12px}
-  .overlay{padding:0}
-  .modal{border-radius:0;max-height:100vh;height:100vh;max-width:100%}
-  .modal-head{padding:14px 16px}
-  .modal-body{padding:14px 16px;gap:12px}
-  .modal-foot{padding:10px 16px 14px}
-  .close-x{width:40px;height:40px}
-}
-@media(max-width:400px){
-  .status-select{min-width:110px;font-size:13px;padding:9px 10px}
-  .btn-mini{padding:9px 11px;font-size:12.5px}
-}
+.modal-foot{padding:12px 18px 16px;display:flex;gap:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line)}.modal-foot .btn{flex:1}
+.custom-status-wrap{display:none;margin-top:8px}.custom-status-wrap.show{display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#142238;color:#fff;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:680px){.picker-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.pdf-btns{width:100%}.pdf-btns .btn{flex:1}.row2{grid-template-columns:1fr}.overlay{padding:0}.modal{border-radius:0;max-height:100vh;height:100vh;max-width:100%}}
 </style>
 </head>
 <body>
 
-<!-- AUTH / PERMISSION GUARD SCREEN -->
 <div id="guardScreen" class="guard-screen">
   <div class="guard-card">
     <div class="spinner" id="guardSpinner"></div>
     <h3 id="guardTitle" style="margin:0 0 8px;">Firebase se connect ho raha hai...</h3>
-    <p id="guardMsg" style="margin:0 0 18px;color:var(--muted);font-size:14px;">Account aur BSES live data load ho raha hai.</p>
+    <p id="guardMsg" style="margin:0 0 18px;color:var(--muted);font-size:14px;">Customer Tracker live data load ho raha hai.</p>
     <a href="../index.html" id="guardBackBtn" class="btn btn-primary hidden">← Workshop par Wapas Jaayein</a>
   </div>
 </div>
 
-<!-- MAIN APP (SHOWN AFTER AUTH + v7 PERMISSION CHECK) -->
 <div id="appWrap" class="hidden">
   <header class="topbar">
     <div class="brand">
-      <div class="logo">⚡</div>
-      <div>
-        <h1>BSES Customer Tracker</h1>
-        <p id="syncUserLine">☁ Firebase Live Sync (All Users)</p>
-      </div>
+      <div class="logo" id="topIcon">📋</div>
+      <div><h1 id="topTitle">Customer Tracker</h1><p id="syncUserLine">☁ Firebase Live Sync (All Users)</p></div>
     </div>
     <div class="top-right">
+      <button type="button" class="today-chip hidden" id="backToCardsBtn">⊞ All 4 Options</button>
       <a class="today-chip" href="../index.html">← Workshop</a>
       <div class="today-chip" id="todayChip">📅</div>
     </div>
   </header>
 
   <main>
-    <div id="migrateBar" class="migrate-bar hidden">
-      <span id="migrateText">Aapke browser me purana local data mila hai.</span>
-      <button type="button" class="btn btn-primary" id="migrateBtn" style="min-height:36px;padding:7px 14px;font-size:12.5px;">☁ Firebase me Upload Karo</button>
-    </div>
-
-    <a class="quick-btn" href="https://www.bsesdelhi.com/web/brpl/home" target="_blank" rel="noopener">
-      <span class="q-ico">⚡</span>
-      <span>
-        <b>New / Change Connection</b>
-        <small>BSES site kholo — direct application</small>
-      </span>
-      <span class="arrow">→</span>
-    </a>
-
-    <section class="stats">
-      <div class="stat"><span class="s-num" id="stTotal">0</span><span class="s-lbl">Total</span></div>
-      <div class="stat pending"><span class="s-num" id="stPending">0</span><span class="s-lbl">Pending</span></div>
-      <div class="stat done"><span class="s-num" id="stDone">0</span><span class="s-lbl">Complete</span></div>
-      <div class="stat today"><span class="s-num" id="stToday">0</span><span class="s-lbl">Aaj Added</span></div>
+    <section id="homeSelector">
+      <div class="selector-head"><h2>Customer Tracker — Select Category</h2><p>ELPC, DDA, IGL ya DJB — jis service ka data kholna ho us par click karein</p></div>
+      <div id="migrateBar" class="migrate-bar hidden"><span id="migrateText"></span><button type="button" class="btn btn-primary" id="migrateBtn" style="min-height:36px;padding:7px 14px;font-size:12.5px;">☁ Upload to Firebase</button></div>
+      <div class="picker-grid" id="cardsPicker"></div>
     </section>
 
-    <section class="toolbar">
-      <div class="search-wrap">
-        <span>🔍</span>
-        <input id="search" placeholder="Name, mobile ya CA number...">
-      </div>
-      <button class="btn btn-primary" id="addBtn">＋ Add Customer</button>
+    <section id="moduleWorkspace" class="hidden">
+      <div class="switch-bar"><div class="switch-pills" id="modSwitchBar"></div></div>
+      <a class="quick-btn" id="quickBtn" href="#" target="_blank" rel="noopener">
+        <span class="q-ico" id="quickIco">⚡</span>
+        <span><b id="quickTitle">Portal Kholo</b><small id="quickSub">Official portal</small></span>
+        <span class="arrow">→</span>
+      </a>
+      <section class="stats">
+        <div class="stat"><span class="s-num" id="stTotal">0</span><span class="s-lbl">Total</span></div>
+        <div class="stat pending"><span class="s-num" id="stPending">0</span><span class="s-lbl">Pending</span></div>
+        <div class="stat done"><span class="s-num" id="stDone">0</span><span class="s-lbl">Complete</span></div>
+        <div class="stat today"><span class="s-num" id="stToday">0</span><span class="s-lbl">Aaj Added</span></div>
+      </section>
+      <section class="toolbar">
+        <div class="search-wrap"><span>🔍</span><input id="search" placeholder="Search..."></div>
+        <button class="btn btn-primary" id="addBtn">＋ Add Customer</button>
+      </section>
+      <section class="tabs-row">
+        <div class="tabs"><button class="tab active" data-tab="pending">⏳ Pending <span id="cntPending">0</span></button><button class="tab" data-tab="complete">✅ Complete <span id="cntComplete">0</span></button></div>
+        <div class="pdf-btns"><button class="btn btn-outline" id="pdfPending">⬇ Pending PDF</button><button class="btn btn-dark" id="pdfAll">⬇ All PDF</button></div>
+      </section>
+      <section id="list"></section>
     </section>
-
-    <section class="tabs-row">
-      <div class="tabs">
-        <button class="tab active" data-tab="pending">⏳ Pending <span id="cntPending">0</span></button>
-        <button class="tab" data-tab="complete">✅ Complete <span id="cntComplete">0</span></button>
-      </div>
-      <div class="pdf-btns">
-        <button class="btn btn-outline" id="pdfPending">⬇ Pending PDF</button>
-        <button class="btn btn-dark" id="pdfAll">⬇ All PDF</button>
-      </div>
-    </section>
-
-    <section id="list"></section>
   </main>
 </div>
 
 <div class="overlay" id="overlay">
   <div class="modal">
-    <div class="modal-head">
-      <h2 id="modalTitle">Naya Customer Add Karo</h2>
-      <button class="close-x" id="closeModal" type="button">✕</button>
-    </div>
+    <div class="modal-head"><h2 id="modalTitle">Add Record</h2><button class="close-x" id="closeModal" type="button">✕</button></div>
     <form id="form">
       <div class="modal-body">
-        <div class="field">
-          <label>Customer ka Naam *</label>
-          <input id="fName" type="text" placeholder="Jaise: Ramesh Kumar" autocomplete="off">
-        </div>
+        <div class="field"><label>Name *</label><input id="fName" type="text" placeholder="Customer ka naam..." autocomplete="off"></div>
+        <div id="dynamicFields"></div>
         <div class="row2">
-          <div class="field">
-            <label>Mobile Number *</label>
-            <input id="fMobile" type="tel" maxlength="10" placeholder="10 digit number" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label>CA / Application No. *</label>
-            <input id="fCa" type="text" placeholder="CA ya Application number" autocomplete="off">
-          </div>
+          <div class="field"><label>Mobile Number *</label><input id="fMobile" type="tel" maxlength="10" placeholder="10 digit number" inputmode="numeric"></div>
+          <div class="field"><label>Status</label><select id="fStatus"></select><div class="custom-status-wrap" id="customStatusWrap"><input id="fCustomStatus" type="text" placeholder="Apna status likho..." autocomplete="off"></div></div>
         </div>
-        <div class="row2">
-          <div class="field">
-            <label>Connection Type</label>
-            <select id="fType">
-              <option value="New Connection">New Connection</option>
-              <option value="Change Connection">Change Connection</option>
-              <option value="Load Extension">Load Extension</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Status</label>
-            <select id="fStatus"></select>
-            <div class="custom-status-wrap" id="customStatusWrap">
-              <input id="fCustomStatus" type="text" placeholder="Apna status likho... (jaise: KYC Pending)" autocomplete="off">
-            </div>
-          </div>
-        </div>
-        <div class="field">
-          <label>Date (kab add hua)</label>
-          <input id="fDate" type="date">
-        </div>
-        <div class="field">
-          <label>Note (optional)</label>
-          <textarea id="fNote" rows="2" placeholder="Koi bhi extra jaankari..."></textarea>
-        </div>
+        <div class="field"><label>Date (kab add hua)</label><input id="fDate" type="date"></div>
+        <div class="field"><label>Note (optional)</label><textarea id="fNote" rows="2" placeholder="Extra jaankari..."></textarea></div>
       </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
-        <button type="submit" class="btn btn-primary" id="saveBtn">💾 Save to Firebase</button>
-      </div>
+      <div class="modal-foot"><button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button><button type="submit" class="btn btn-primary" id="saveBtn">💾 Save to Firebase</button></div>
     </form>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import {
-    getFirestore,
-    collection,
-    doc,
-    getDoc,
-    addDoc,
-    updateDoc,
-    deleteDoc,
-    onSnapshot,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAeqmNFReoj3hkQYpI3gvrGYlWZH8r_fE0",
@@ -342,594 +173,305 @@ main{max-width:1100px;margin:0 auto;padding:14px}
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  const OLD_LOCAL_KEY = 'bses_tracker_v1';
-  const STATUSES = ['Pending','Site Visit','Documents Pending','Payment Pending','Meter Installation','Complete'];
-  const OTHER_VAL = '__other__';
-  const CLS = {
-    'Pending':'s-pending',
-    'Site Visit':'s-visit',
-    'Documents Pending':'s-doc',
-    'Payment Pending':'s-pay',
-    'Meter Installation':'s-meter',
-    'Complete':'s-done'
+  const MODULES = {
+    elpc: {
+      id:"elpc", short:"ELPC", title:"ELPC (BSES) Tracker", subtitle:"BSES Electricity New / Change Connection & CA Applications",
+      icon:"⚡", col:"bses_customers", c1:"#0b4ea2", c2:"#1d6fd6",
+      portalUrl:"https://www.bsesdelhi.com/web/brpl/home", portalTitle:"New / Change Connection (BSES)", portalSub:"https://www.bsesdelhi.com/web/brpl/home",
+      searchPlaceholder:"Name, mobile ya CA number...", addBtnLabel:"＋ Add ELPC Customer",
+      statuses:["Pending","Site Visit","Documents Pending","Payment Pending","Meter Installation","Complete"],
+      hasType:true, types:["New Connection","Change Connection","Load Extension","Other"],
+      primaryField:{ key:"ca", label:"CA / Application No. *", placeholder:"CA ya Application number" }, secondaryField:null,
+      pdfTitle:"ELPC (BSES) Customer Tracker", pdfFilePrefix:"ELPC-BSES-"
+    },
+    dda: {
+      id:"dda", short:"DDA", title:"DDA (PM-UDAY) Tracker", subtitle:"Case ID, Survey Number & PM-UDAY Applications",
+      icon:"🏛️", col:"pmuday_records", c1:"#0f4c81", c2:"#0d9488",
+      portalUrl:"https://pmuday.ncog.gov.in/login", portalTitle:"PM-UDAY Portal Login Kholo", portalSub:"https://pmuday.ncog.gov.in/login",
+      searchPlaceholder:"Name, Case ID, Survey no ya mobile...", addBtnLabel:"＋ Add DDA / PM-UDAY",
+      statuses:["Pending","Survey Pending","Documents Pending","GIS / Verification","Payment Pending","Complete"],
+      hasType:false,
+      primaryField:{ key:"caseId", altKey:"gic", label:"Case ID *", placeholder:"Case ID daalo" },
+      secondaryField:{ key:"survey", label:"Survey Number *", placeholder:"Survey Number daalo" },
+      pdfTitle:"DDA (PM-UDAY) Data Tracker", pdfFilePrefix:"DDA-PMUDAY-"
+    },
+    igl: {
+      id:"igl", short:"IGL", title:"IGL (PNG Gas) Tracker", subtitle:"Indraprastha Gas BP / Application & Meter Installation",
+      icon:"🔥", col:"igl_records", c1:"#c2410c", c2:"#ea580c",
+      portalUrl:"https://www.iglonline.net/", portalTitle:"IGL Official Portal Kholo", portalSub:"https://www.iglonline.net",
+      searchPlaceholder:"Name, BP / App number ya mobile...", addBtnLabel:"＋ Add IGL Customer",
+      statuses:["Pending","Registration Done","Survey / Feasibility","Documents Pending","Payment Pending","Pipe / Meter Work","Complete"],
+      hasType:true, types:["New PNG Connection","Name Transfer","Meter Shifting","Load Change","Other"],
+      primaryField:{ key:"bpNo", label:"BP / Application No. *", placeholder:"BP ya Request Number daalo" }, secondaryField:null,
+      pdfTitle:"IGL Gas Customer Tracker", pdfFilePrefix:"IGL-Gas-"
+    },
+    djb: {
+      id:"djb", short:"DJB", title:"DJB (Jal Board) Tracker", subtitle:"Delhi Jal Board NRA Number & Water / Sewer Connections",
+      icon:"💧", col:"djb_records", c1:"#0369a1", c2:"#06b6d4",
+      portalUrl:"https://djb.gov.in/", portalTitle:"DJB Official Portal Kholo", portalSub:"https://djb.gov.in",
+      searchPlaceholder:"Name, NRA number ya mobile...", addBtnLabel:"＋ Add DJB Customer",
+      statuses:["Pending","Site Inspection","Documents Pending","Demand Note / Payment","Connection / Meter Work","Complete"],
+      hasType:true, types:["New Water Connection","Mutation / Name Change","Sewer Connection","Meter / Bill Issue","Other"],
+      primaryField:{ key:"nraNo", label:"NRA Number *", placeholder:"NRA Number daalo" }, secondaryField:null,
+      pdfTitle:"DJB Customer Tracker", pdfFilePrefix:"DJB-JalBoard-"
+    }
   };
 
-  let customers = [];
-  let activeTab = 'pending';
-  let editingId = null;
-  let currentUser = null;
-  let currentProfile = null;
-  let unsubCustomers = null;
-  let uiBound = false;
+  const MODULE_ORDER = ["elpc","dda","igl","djb"], OTHER_VAL = "__other__", OLD_BSES_LOCAL_KEY = "bses_tracker_v1";
+  const dataStore = { elpc:[], dda:[], igl:[], djb:[] };
+  let activeModule = null, activeTab = "pending", editingId = null, currentUser = null, currentProfile = null, unsubs = [], uiBound = false;
 
-  const $  = s => document.querySelector(s);
-  const $$ = s => Array.from(document.querySelectorAll(s));
-
-  /* HELPERS */
-  function esc(s){
-    return String(s == null ? '' : s).replace(/[&<>"']/g, m => (
-      {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]
-    ));
-  }
-  function fmtDate(iso){
-    const d = new Date(iso);
-    if(isNaN(d)) return '—';
-    return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
-  }
-  function fmtDateTime(iso){
-    const d = new Date(iso);
-    if(isNaN(d)) return '—';
-    return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) + ', ' +
-           d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-  }
-  function timeAgo(iso){
-    const d = new Date(iso);
-    if(isNaN(d)) return '—';
-    const diff = Date.now() - d.getTime();
-    if(diff < 60000) return 'abhi abhi';
-    const min = Math.floor(diff/60000);
-    if(min < 60) return min + ' min pehle';
-    const hr = Math.floor(min/60);
-    if(hr < 24) return hr + ' ghante pehle';
-    const day = Math.floor(hr/24);
-    if(day === 1) return 'kal';
-    if(day < 30) return day + ' din pehle';
-    const mo = Math.floor(day/30);
-    if(mo < 12) return mo + ' mahine pehle';
-    return Math.floor(mo/12) + ' saal pehle';
-  }
-  function toDateInput(d){
-    const p = n => String(n).padStart(2,'0');
-    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
-  }
-  function isStandardStatus(s){ return STATUSES.includes(s); }
+  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}); };
+  const fmtDateTime = iso => { const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) + ", " + d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}); };
+  const toDateInput = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const timeAgo = iso => {
+    const d = new Date(iso); if (isNaN(d)) return "—";
+    const diff = Date.now() - d.getTime(); if (diff < 60000) return "abhi abhi";
+    const m = Math.floor(diff/60000); if (m < 60) return m + " min pehle";
+    const h = Math.floor(m/60); if (h < 24) return h + " ghante pehle";
+    const day = Math.floor(h/24); if (day === 1) return "kal";
+    if (day < 30) return day + " din pehle";
+    const mo = Math.floor(day/30); return mo < 12 ? mo + " mahine pehle" : Math.floor(mo/12) + " saal pehle";
+  };
 
   let toastTimer;
-  function toast(msg){
-    const t = $('#toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600); }
+  async function logActivity(action, mod) {
+    if (!currentUser || !currentProfile) return;
+    try { await addDoc(collection(db,"logs"), { userId: currentUser.uid, userName: currentProfile.name, userEmail: currentProfile.email, versionId: "v7", toolName: mod ? `Customer Tracker (${mod.short})` : "Customer Tracker", action, createdAt: serverTimestamp() }); } catch {}
   }
 
-  async function logActivity(action){
-    if(!currentUser || !currentProfile) return;
-    try{
-      await addDoc(collection(db, 'logs'), {
-        userId: currentUser.uid,
-        userName: currentProfile.name,
-        userEmail: currentProfile.email,
-        versionId: 'v7',
-        toolName: 'BSES Customer Tracker',
-        action,
-        createdAt: serverTimestamp()
-      });
-    }catch(e){ console.warn('Log skipped:', e.message); }
+  function statusClass(s) {
+    if (s === "Complete") return "s-done"; if (s === "Pending") return "s-pending";
+    if (/visit|survey|inspection|registration/i.test(s)) return "s-blue";
+    if (/document/i.test(s)) return "s-purple";
+    if (/payment|demand/i.test(s)) return "s-red";
+    if (/meter|pipe|gis|connection/i.test(s)) return "s-teal";
+    return "s-custom";
+  }
+  const getPrimaryVal = (c, mod) => c[mod.primaryField.key] || (mod.primaryField.altKey ? c[mod.primaryField.altKey] : "") || "—";
+
+  function renderPicker() {
+    $("#cardsPicker").innerHTML = MODULE_ORDER.map(id => {
+      const m = MODULES[id], list = dataStore[id] || [], total = list.length, done = list.filter(x => x.status === "Complete").length;
+      return `<button type="button" class="pick-card" data-open-mod="${m.id}" style="--mc:${m.c1};--mc2:${m.c2};"><div class="pick-top"><span class="pick-ico">${m.icon}</span><span class="pick-tag">${m.short}</span></div><div><h3>${esc(m.title)}</h3><p>${esc(m.subtitle)}</p></div><div class="pick-stats"><div class="ps-box"><b>${total}</b><span>Total</span></div><div class="ps-box"><b style="color:var(--amber)">${total-done}</b><span>Pending</span></div><div class="ps-box"><b style="color:var(--green)">${done}</b><span>Complete</span></div></div><div class="pick-cta"><span>Open ${esc(m.short)} Data</span><span>→</span></div></button>`;
+    }).join("");
   }
 
-  /* STATUS OPTIONS */
-  function buildCardStatusOptions(currentStatus){
-    const all = Array.from(new Set([...STATUSES, currentStatus].filter(Boolean)));
-    let html = all.map(s => '<option value="'+esc(s)+'"'+(s===currentStatus?' selected':'')+'>'+esc(s)+'</option>').join('');
-    html += '<option value="'+OTHER_VAL+'">✏ Other (manual likho)</option>';
-    return html;
-  }
-  function buildModalStatusOptions(selected){
-    let html = STATUSES.map(s => '<option value="'+s+'"'+(s===selected?' selected':'')+'>'+s+'</option>').join('');
-    html += '<option value="'+OTHER_VAL+'">✏ Other (manual)</option>';
-    return html;
-  }
-  function statusClass(status){ return CLS[status] || 's-custom'; }
-
-  /* CARD HTML */
-  function cardHTML(c){
-    const isDone = c.status === 'Complete';
-    const customBadge = !isStandardStatus(c.status) ? '<span class="type-tag" style="background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0">custom</span>' : '';
-
-    return '' +
-    '<article class="card '+(isDone?'complete':'')+'" data-id="'+esc(c.id)+'">' +
-      '<div class="card-top">' +
-        '<div>' +
-          '<h3>'+ esc(c.name) +' <span class="type-tag">'+ esc(c.type || 'Connection') +'</span>'+customBadge+'</h3>' +
-          '<div class="meta">' +
-            '<span>📱 '+ esc(c.mobile) +'</span>' +
-            '<span>🔢 '+ esc(c.ca || '—') +'</span>' +
-          '</div>' +
-        '</div>' +
-        '<span class="status-badge '+ statusClass(c.status) +'">'+ esc(c.status) +'</span>' +
-      '</div>' +
-      '<div class="time-row">' +
-        '<span>🗓 Added: '+ fmtDate(c.createdAt) +'</span>' +
-        '<span>🔄 Status: '+ timeAgo(c.statusChangedAt) +'</span>' +
-        (c.addedByName ? '<span>👤 By: '+ esc(c.addedByName) +'</span>' : '') +
-        (isDone ? '<span>✅ Complete: '+ fmtDate(c.statusChangedAt) +'</span>' : '') +
-      '</div>' +
-      (c.note ? '<p class="note">📝 '+ esc(c.note) +'</p>' : '') +
-      '<div class="card-actions">' +
-        '<select class="status-select" data-act="status">'+ buildCardStatusOptions(c.status) +'</select>' +
-        '<button class="btn-mini" data-act="edit" type="button">✏ Edit</button>' +
-        '<button class="btn-mini danger" data-act="del" type="button">🗑 Delete</button>' +
-      '</div>' +
-    '</article>';
+  function openModule(modId) {
+    if (!modId || !MODULES[modId]) {
+      activeModule = null; document.documentElement.style.setProperty("--accent","#0b4ea2"); document.documentElement.style.setProperty("--accent2","#1d6fd6");
+      $("#topIcon").textContent = "📋"; $("#topTitle").textContent = "Customer Tracker";
+      $("#backToCardsBtn").classList.add("hidden"); $("#homeSelector").classList.remove("hidden"); $("#moduleWorkspace").classList.add("hidden");
+      renderPicker(); return;
+    }
+    activeModule = modId; const mod = MODULES[modId];
+    document.documentElement.style.setProperty("--accent", mod.c1); document.documentElement.style.setProperty("--accent2", mod.c2);
+    $("#topIcon").textContent = mod.icon; $("#topTitle").textContent = mod.title;
+    $("#backToCardsBtn").classList.remove("hidden"); $("#homeSelector").classList.add("hidden"); $("#moduleWorkspace").classList.remove("hidden");
+    $("#modSwitchBar").innerHTML = MODULE_ORDER.map(id => `<button type="button" class="sw-pill ${id===modId?"active":""}" data-open-mod="${id}">${MODULES[id].icon} ${MODULES[id].short}</button>`).join("");
+    $("#quickBtn").href = mod.portalUrl; $("#quickIco").textContent = mod.icon; $("#quickTitle").textContent = mod.portalTitle; $("#quickSub").textContent = mod.portalSub;
+    $("#search").value = ""; $("#search").placeholder = mod.searchPlaceholder; $("#addBtn").textContent = mod.addBtnLabel;
+    setTab("pending");
   }
 
-  /* RENDER */
-  function render(){
-    const total   = customers.length;
-    const done    = customers.filter(c => c.status === 'Complete').length;
-    const pending = total - done;
-    const todayStr = new Date().toDateString();
-    const todayCount = customers.filter(c => new Date(c.createdAt).toDateString() === todayStr).length;
+  function cardHTML(c, mod) {
+    const isDone = c.status === "Complete", isCustom = !mod.statuses.includes(c.status);
+    const customBadge = isCustom ? `<span class="type-tag" style="background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0">custom</span>` : "";
+    let meta = `<span>📱 ${esc(c.mobile)}</span><span>🔢 ${esc(mod.primaryField.label.replace(" *",""))}: <b>${esc(getPrimaryVal(c,mod))}</b></span>`;
+    if (mod.secondaryField) meta += `<span>📍 ${esc(mod.secondaryField.label.replace(" *",""))}: <b>${esc(c[mod.secondaryField.key]||"—")}</b></span>`;
+    const tag = mod.hasType ? (c.type || mod.short) : mod.short;
+    const opts = Array.from(new Set([...mod.statuses, c.status].filter(Boolean))).map(s => `<option value="${esc(s)}" ${s===c.status?"selected":""}>${esc(s)}</option>`).join("") + `<option value="${OTHER_VAL}">✏ Other (manual likho)</option>`;
+    return `<article class="card ${isDone?"complete":""}" data-id="${esc(c.id)}"><div class="card-top"><div><h3>${esc(c.name)} <span class="type-tag">${esc(tag)}</span>${customBadge}</h3><div class="meta">${meta}</div></div><span class="status-badge ${statusClass(c.status)}">${esc(c.status)}</span></div><div class="time-row"><span>🗓 Added: ${fmtDate(c.createdAt)}</span><span>🔄 Status: ${timeAgo(c.statusChangedAt)}</span>${c.addedByName?`<span>👤 By: ${esc(c.addedByName)}</span>`:""}${isDone?`<span>✅ Complete: ${fmtDate(c.statusChangedAt)}</span>`:""}</div>${c.note?`<p class="note">📝 ${esc(c.note)}</p>`:""}<div class="card-actions"><select class="status-select" data-act="status">${opts}</select><button class="btn-mini" data-act="edit" type="button">✏ Edit</button><button class="btn-mini danger" data-act="del" type="button">🗑 Delete</button></div></article>`;
+  }
 
-    $('#stTotal').textContent   = total;
-    $('#stPending').textContent = pending;
-    $('#stDone').textContent    = done;
-    $('#stToday').textContent   = todayCount;
-    $('#cntPending').textContent  = pending;
-    $('#cntComplete').textContent = done;
-
-    const q = ($('#search').value || '').trim().toLowerCase();
-
-    const list = customers.filter(c => {
-      const isDone = c.status === 'Complete';
-      if(activeTab === 'pending' ? isDone : !isDone) return false;
-      if(!q) return true;
-      return [c.name, c.mobile, c.ca, c.type, c.status, c.note, c.addedByName]
-        .some(v => String(v || '').toLowerCase().includes(q));
+  function renderWorkspace() {
+    if (!activeModule) return;
+    const mod = MODULES[activeModule], items = dataStore[activeModule] || [];
+    const total = items.length, done = items.filter(c => c.status === "Complete").length;
+    $("#stTotal").textContent = total; $("#stPending").textContent = total - done; $("#stDone").textContent = done;
+    $("#stToday").textContent = items.filter(c => new Date(c.createdAt).toDateString() === new Date().toDateString()).length;
+    $("#cntPending").textContent = total - done; $("#cntComplete").textContent = done;
+    const q = ($("#search").value || "").trim().toLowerCase();
+    const list = items.filter(c => {
+      const isDone = c.status === "Complete";
+      if (activeTab === "pending" ? isDone : !isDone) return false;
+      if (!q) return true;
+      return [c.name,c.mobile,c.type,c.status,c.note,c.addedByName,c.ca,c.caseId,c.gic,c.survey,c.bpNo,c.nraNo].some(v => String(v||"").toLowerCase().includes(q));
     }).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-    const wrap = $('#list');
-    if(!list.length){
-      wrap.innerHTML =
-        '<div class="empty">' +
-          '<div class="empty-ico">📭</div>' +
-          '<h4>' + (q ? 'Kuch nahi mila' : 'Koi customer nahi hai') + '</h4>' +
-          '<p>' + (q ? 'Dusra naam ya number try karo.' : 'Upar "Add Customer" dabao aur pehla customer add karo.') + '</p>' +
-        '</div>';
-      return;
-    }
-    wrap.innerHTML = list.map(cardHTML).join('');
+    $("#list").innerHTML = list.length ? list.map(c => cardHTML(c,mod)).join("") : `<div class="empty"><div class="empty-ico">📭</div><h4>${q?"Kuch nahi mila":`Koi ${esc(mod.short)} record nahi hai`}</h4><p>${q?"Dusra naam ya number try karo.":`Upar "${esc(mod.addBtnLabel)}" dabao aur pehla record add karo.`}</p></div>`;
   }
 
-  function setTab(t){
-    activeTab = t;
-    $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-    render();
-  }
+  function setTab(t) { activeTab = t; $$(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t)); renderWorkspace(); }
 
-  /* MODAL */
-  function openModal(id){
+  function openModal(id) {
+    if (!activeModule) return;
+    const mod = MODULES[activeModule], c = id ? (dataStore[activeModule]||[]).find(x => x.id === id) : null;
     editingId = id || null;
-    const c = id ? customers.find(x => x.id === id) : null;
-
-    $('#modalTitle').textContent = c ? 'Customer Edit Karo' : 'Naya Customer Add Karo';
-    $('#fName').value   = c ? c.name : '';
-    $('#fMobile').value = c ? c.mobile : '';
-    $('#fCa').value     = c ? (c.ca || '') : '';
-    $('#fType').value   = c ? (c.type || 'New Connection') : 'New Connection';
-    $('#fNote').value   = c ? (c.note || '') : '';
-    $('#fDate').value   = toDateInput(c ? new Date(c.createdAt) : new Date());
-
-    const statusSel = $('#fStatus');
-    const customWrap = $('#customStatusWrap');
-    const customInput = $('#fCustomStatus');
-
-    if(c && !isStandardStatus(c.status)){
-      statusSel.innerHTML = buildModalStatusOptions(OTHER_VAL);
-      customWrap.classList.add('show');
-      customInput.value = c.status;
-    } else {
-      statusSel.innerHTML = buildModalStatusOptions(c ? c.status : 'Pending');
-      customWrap.classList.remove('show');
-      customInput.value = '';
-    }
-
-    $('#overlay').classList.add('show');
-    setTimeout(() => $('#fName').focus(), 80);
+    $("#modalTitle").textContent = c ? `${mod.short} Record Edit Karo` : `Naya ${mod.short} Record Add Karo`;
+    $("#fName").value = c ? (c.name||"") : ""; $("#fMobile").value = c ? (c.mobile||"") : "";
+    $("#fNote").value = c ? (c.note||"") : ""; $("#fDate").value = toDateInput(c ? new Date(c.createdAt) : new Date());
+    const p = mod.primaryField, pVal = c ? (c[p.key] || (p.altKey ? c[p.altKey] : "") || "") : "";
+    let dyn = `<div class="row2"><div class="field"><label>${esc(p.label)}</label><input id="fField1" type="text" value="${esc(pVal)}" placeholder="${esc(p.placeholder)}" autocomplete="off"></div>`;
+    if (mod.secondaryField) dyn += `<div class="field"><label>${esc(mod.secondaryField.label)}</label><input id="fField2" type="text" value="${esc(c?(c[mod.secondaryField.key]||""):"")}" placeholder="${esc(mod.secondaryField.placeholder)}" autocomplete="off"></div>`;
+    else if (mod.hasType) { const tv = c?(c.type||mod.types[0]):mod.types[0]; dyn += `<div class="field"><label>Connection / Service Type</label><select id="fType">${mod.types.map(t=>`<option value="${esc(t)}" ${t===tv?"selected":""}>${esc(t)}</option>`).join("")}</select></div>`; }
+    $("#dynamicFields").innerHTML = dyn + `</div>`;
+    const isStd = !c || mod.statuses.includes(c.status), sel = isStd ? (c ? c.status : "Pending") : OTHER_VAL;
+    $("#fStatus").innerHTML = mod.statuses.map(s=>`<option value="${esc(s)}" ${s===sel?"selected":""}>${esc(s)}</option>`).join("") + `<option value="${OTHER_VAL}" ${sel===OTHER_VAL?"selected":""}>✏ Other (manual)</option>`;
+    $("#customStatusWrap").classList.toggle("show", !isStd); $("#fCustomStatus").value = !isStd ? c.status : "";
+    $("#overlay").classList.add("show"); setTimeout(() => $("#fName").focus(), 80);
   }
-  function closeModal(){
-    $('#overlay').classList.remove('show');
-    editingId = null;
-  }
+  function closeModal() { $("#overlay").classList.remove("show"); editingId = null; }
 
-  /* PDF EXPORT */
-  function downloadPDF(mode){
-    const list = (mode === 'pending'
-      ? customers.filter(c => c.status !== 'Complete')
-      : customers.slice()
-    ).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-    if(!list.length){ toast('Is section me koi data nahi hai'); return; }
-    if(!window.jspdf || !window.jspdf.jsPDF){ toast('PDF library load nahi hui — internet check karo'); return; }
-
-    const { jsPDF } = window.jspdf;
-    const docPdf = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
-    const PW = docPdf.internal.pageSize.getWidth();
-    const PH = docPdf.internal.pageSize.getHeight();
-    const M  = 12;
-    const TW = PW - M * 2;
-
-    const cols = [
-      { k:'#',       w:8,  l:'#' },
-      { k:'name',    w:40, l:'Name' },
-      { k:'mobile',  w:24, l:'Mobile' },
-      { k:'ca',      w:32, l:'CA / App No' },
-      { k:'type',    w:24, l:'Type' },
-      { k:'status',  w:26, l:'Status' },
-      { k:'added',   w:32, l:'Added Date' },
-      { k:'changed', w:32, l:'Last Status Change' },
-      { k:'note',    w:55, l:'Note' }
-    ];
-
-    docPdf.setFillColor(11,78,162);
-    docPdf.rect(0, 0, PW, 26, 'F');
-    docPdf.setTextColor(255,255,255);
-    docPdf.setFont('helvetica','bold'); docPdf.setFontSize(16);
-    docPdf.text('BSES Customer Tracker', M, 12);
-    docPdf.setFont('helvetica','normal'); docPdf.setFontSize(10);
-    docPdf.text(mode === 'pending' ? 'Pending Customers Report' : 'All Customers Report (Pending + Complete)', M, 19.5);
-    docPdf.setFontSize(9);
-    docPdf.text('Total Records: ' + list.length, PW - M, 12, { align:'right' });
-    docPdf.text('Generated: ' + new Date().toLocaleString('en-IN'), PW - M, 19.5, { align:'right' });
-    docPdf.setTextColor(30,40,60);
-
+  function downloadPDF(mode) {
+    if (!activeModule) return;
+    const mod = MODULES[activeModule], items = dataStore[activeModule] || [];
+    const list = (mode === "pending" ? items.filter(c => c.status !== "Complete") : items.slice()).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    if (!list.length) return toast("Is section me koi data nahi hai");
+    if (!window.jspdf || !window.jspdf.jsPDF) return toast("PDF library load nahi hui");
+    const { jsPDF } = window.jspdf, docPdf = new jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
+    const PW = docPdf.internal.pageSize.getWidth(), PH = docPdf.internal.pageSize.getHeight(), M = 12, TW = PW - M*2, pLabel = mod.primaryField.label.replace(" *","");
+    const cols = mod.secondaryField
+      ? [{k:"#",w:8,l:"#"},{k:"name",w:38,l:"Name"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:34,l:pLabel},{k:"f2",w:30,l:mod.secondaryField.label.replace(" *","")},{k:"status",w:28,l:"Status"},{k:"added",w:30,l:"Added Date"},{k:"changed",w:34,l:"Last Change"},{k:"note",w:47,l:"Note"}]
+      : [{k:"#",w:8,l:"#"},{k:"name",w:40,l:"Name"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:32,l:pLabel},{k:"type",w:24,l:"Type"},{k:"status",w:26,l:"Status"},{k:"added",w:32,l:"Added Date"},{k:"changed",w:32,l:"Last Change"},{k:"note",w:55,l:"Note"}];
+    docPdf.setFillColor(11,78,162); docPdf.rect(0,0,PW,26,"F"); docPdf.setTextColor(255,255,255); docPdf.setFont("helvetica","bold"); docPdf.setFontSize(16); docPdf.text(mod.pdfTitle, M, 12);
+    docPdf.setFont("helvetica","normal"); docPdf.setFontSize(10); docPdf.text(mode==="pending"?"Pending Report":"All Records Report", M, 19.5);
+    docPdf.setFontSize(9); docPdf.text("Total: "+list.length, PW-M, 12, {align:"right"}); docPdf.text(new Date().toLocaleString("en-IN"), PW-M, 19.5, {align:"right"});
     let y = 34;
-
-    function tableHead(){
-      docPdf.setFillColor(11,78,162);
-      docPdf.rect(M, y, TW, 8, 'F');
-      docPdf.setTextColor(255,255,255);
-      docPdf.setFont('helvetica','bold'); docPdf.setFontSize(8.5);
-      let x = M;
-      cols.forEach(c => { docPdf.text(c.l, x + 1.5, y + 5.2); x += c.w; });
-      y += 8;
-      docPdf.setFont('helvetica','normal'); docPdf.setTextColor(30,40,60); docPdf.setFontSize(8);
-    }
-
-    tableHead();
-
-    list.forEach(function(c, i){
-      const rowData = {
-        '#':       String(i + 1),
-        name:      c.name || '-',
-        mobile:    c.mobile || '-',
-        ca:        c.ca || '-',
-        type:      c.type || '-',
-        status:    c.status || '-',
-        added:     fmtDateTime(c.createdAt),
-        changed:   fmtDateTime(c.statusChangedAt) + '  (' + timeAgo(c.statusChangedAt) + ')',
-        note:      c.note || '-'
-      };
-
-      const cellLines = cols.map(function(col){
-        const txt = String(rowData[col.k] || '-');
-        const lines = docPdf.splitTextToSize(txt, col.w - 3);
-        if(col.k === 'name' || col.k === 'note') return lines;
-        return [ lines[0] ];
-      });
-
-      const maxLines = Math.max.apply(null, cellLines.map(l => l.length).concat([1]));
-      const rowH = Math.max(7, maxLines * 4 + 3);
-
-      if(y + rowH > PH - 14){
-        docPdf.addPage();
-        y = 18;
-        tableHead();
-      }
-
-      if(i % 2 === 1){
-        docPdf.setFillColor(244,247,252);
-        docPdf.rect(M, y, TW, rowH, 'F');
-      }
-
-      let x = M;
-      cols.forEach(function(col, ci){
-        docPdf.setFontSize(8);
-        docPdf.text(cellLines[ci], x + 1.5, y + 4.5);
-        x += col.w;
-      });
-
-      docPdf.setDrawColor(226,232,242);
-      docPdf.line(M, y + rowH, M + TW, y + rowH);
-      y += rowH;
+    const head = () => { docPdf.setFillColor(11,78,162); docPdf.rect(M,y,TW,8,"F"); docPdf.setTextColor(255,255,255); docPdf.setFont("helvetica","bold"); docPdf.setFontSize(8.5); let x=M; cols.forEach(c=>{docPdf.text(c.l,x+1.5,y+5.2);x+=c.w;}); y+=8; docPdf.setFont("helvetica","normal"); docPdf.setTextColor(30,40,60); docPdf.setFontSize(8); };
+    head();
+    list.forEach((c,i) => {
+      const row = { "#":String(i+1), name:c.name||"-", mobile:c.mobile||"-", f1:getPrimaryVal(c,mod), f2:mod.secondaryField?(c[mod.secondaryField.key]||"-"):"-", type:c.type||"-", status:c.status||"-", added:fmtDateTime(c.createdAt), changed:fmtDateTime(c.statusChangedAt)+" ("+timeAgo(c.statusChangedAt)+")", note:c.note||"-" };
+      const lines = cols.map(col => { const l = docPdf.splitTextToSize(String(row[col.k]||"-"), col.w-3); return (col.k==="name"||col.k==="note")?l:[l[0]]; });
+      const rowH = Math.max(7, Math.max(...lines.map(l=>l.length),1)*4+3);
+      if (y+rowH > PH-14) { docPdf.addPage(); y=18; head(); }
+      if (i%2===1) { docPdf.setFillColor(244,247,252); docPdf.rect(M,y,TW,rowH,"F"); }
+      let x=M; cols.forEach((col,ci) => { docPdf.text(lines[ci], x+1.5, y+4.5); x+=col.w; });
+      docPdf.setDrawColor(226,232,242); docPdf.line(M,y+rowH,M+TW,y+rowH); y+=rowH;
     });
-
-    const pages = docPdf.internal.getNumberOfPages();
-    for(let p = 1; p <= pages; p++){
-      docPdf.setPage(p);
-      docPdf.setFontSize(8);
-      docPdf.setTextColor(120,130,150);
-      docPdf.text('BSES Customer Tracker  •  Page ' + p + ' of ' + pages, M, PH - 6);
-      docPdf.text('Generated on ' + new Date().toLocaleString('en-IN'), PW - M, PH - 6, { align:'right' });
-    }
-
-    const fname = (mode === 'pending' ? 'BSES-Pending-Customers-' : 'BSES-All-Customers-')
-                  + new Date().toISOString().slice(0,10) + '.pdf';
-    docPdf.save(fname);
-    logActivity(mode === 'pending' ? 'Exported Pending BSES PDF' : 'Exported All BSES PDF');
-    toast('PDF download ho gaya ✅');
+    docPdf.save(`${mod.pdfFilePrefix}${mode==="pending"?"Pending-":"All-"}${new Date().toISOString().slice(0,10)}.pdf`);
+    logActivity(`Exported ${mode} PDF`, mod); toast("PDF download ho gaya ✅");
   }
 
-  /* BIND UI EVENTS ONCE */
-  function bindUI(){
-    if(uiBound) return;
-    uiBound = true;
+  function bindUI() {
+    if (uiBound) return; uiBound = true;
+    $("#todayChip").textContent = "📅 " + new Date().toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+    $("#backToCardsBtn").addEventListener("click", () => openModule(null));
+    $("#cardsPicker").addEventListener("click", e => { const b = e.target.closest("[data-open-mod]"); if (b) openModule(b.dataset.openMod); });
+    $("#modSwitchBar").addEventListener("click", e => { const b = e.target.closest("[data-open-mod]"); if (b) openModule(b.dataset.openMod); });
+    $$(".tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    $("#search").addEventListener("input", renderWorkspace);
+    $("#addBtn").addEventListener("click", () => openModal(null));
+    $("#closeModal").addEventListener("click", closeModal); $("#cancelBtn").addEventListener("click", closeModal);
+    $("#overlay").addEventListener("click", e => { if (e.target === $("#overlay")) closeModal(); });
+    $("#pdfAll").addEventListener("click", () => downloadPDF("all")); $("#pdfPending").addEventListener("click", () => downloadPDF("pending"));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    $("#fStatus").addEventListener("change", function () { const o = this.value === OTHER_VAL; $("#customStatusWrap").classList.toggle("show",o); if (o) setTimeout(()=>$("#fCustomStatus").focus(),50); else $("#fCustomStatus").value=""; });
 
-    $('#todayChip').textContent = '📅 ' + new Date().toLocaleDateString('en-IN',
-      { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+    $("#form").addEventListener("submit", async function (e) {
+      e.preventDefault(); if (!activeModule) return;
+      const mod = MODULES[activeModule], name = $("#fName").value.trim(), mobile = $("#fMobile").value.trim();
+      const f1 = ($("#fField1")?.value||"").trim(), f2 = ($("#fField2")?.value||"").trim(), typeVal = $("#fType")?$("#fType").value:"", note = $("#fNote").value.trim(), dateVal = $("#fDate").value;
+      let status = $("#fStatus").value;
+      if (status === OTHER_VAL) { status = $("#fCustomStatus").value.trim(); if (!status) return toast("Custom status likho"); }
+      if (name.length < 2) return toast("Name sahi se likho");
+      if (!f1) return toast(`${mod.primaryField.label.replace(" *","")} daalo`);
+      if (mod.secondaryField && !f2) return toast(`${mod.secondaryField.label.replace(" *","")} daalo`);
+      if (!/^[0-9]{10}$/.test(mobile)) return toast("Mobile 10 digit ka hona chahiye");
+      let created = dateVal ? (dateVal === toDateInput(new Date()) ? new Date() : new Date(dateVal+"T12:00:00")) : new Date();
+      if (isNaN(created)) created = new Date();
 
-    $$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
-    $('#search').addEventListener('input', render);
-    $('#addBtn').addEventListener('click', () => openModal(null));
-    $('#closeModal').addEventListener('click', closeModal);
-    $('#cancelBtn').addEventListener('click', closeModal);
-    $('#overlay').addEventListener('click', e => { if(e.target === $('#overlay')) closeModal(); });
-    $('#pdfAll').addEventListener('click', () => downloadPDF('all'));
-    $('#pdfPending').addEventListener('click', () => downloadPDF('pending'));
-    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
-
-    $('#fStatus').addEventListener('change', function(){
-      const wrap = $('#customStatusWrap');
-      if(this.value === OTHER_VAL){
-        wrap.classList.add('show');
-        setTimeout(() => $('#fCustomStatus').focus(), 50);
-      } else {
-        wrap.classList.remove('show');
-        $('#fCustomStatus').value = '';
-      }
-    });
-
-    /* SAVE TO FIREBASE FIRESTORE */
-    $('#form').addEventListener('submit', async function(e){
-      e.preventDefault();
-      const name   = $('#fName').value.trim();
-      const mobile = $('#fMobile').value.trim();
-      const ca     = $('#fCa').value.trim();
-      const type   = $('#fType').value;
-      const note   = $('#fNote').value.trim();
-      const dateVal = $('#fDate').value;
-
-      let status = $('#fStatus').value;
-      if(status === OTHER_VAL){
-        const custom = $('#fCustomStatus').value.trim();
-        if(!custom){ toast('Custom status likho ya standard select karo'); return; }
-        status = custom;
-      }
-
-      if(name.length < 2){ toast('Naam sahi se likho'); return; }
-      if(!/^[0-9]{10}$/.test(mobile)){ toast('Mobile 10 digit ka hona chahiye'); return; }
-      if(!ca){ toast('CA / Application number daalo'); return; }
-
-      let created;
-      if(dateVal){
-        created = (dateVal === toDateInput(new Date())) ? new Date() : new Date(dateVal + 'T12:00:00');
-      } else {
-        created = new Date();
-      }
-      if(isNaN(created)) created = new Date();
-
-      const btn = $('#saveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
-
-      try{
-        if(editingId){
-          const existing = customers.find(x => x.id === editingId);
-          const statusChanged = existing ? existing.status !== status : true;
-          const payload = {
-            name, mobile, ca, type, note,
-            createdAt: created.toISOString(),
-            updatedByName: currentProfile.name,
-            updatedAt: serverTimestamp()
-          };
-          if(statusChanged){
-            payload.status = status;
-            payload.statusChangedAt = new Date().toISOString();
-          }
-          await updateDoc(doc(db, 'bses_customers', editingId), payload);
-          closeModal();
-          toast('Customer Firebase me update ho gaya ✅');
-          logActivity('Updated BSES Customer: ' + name);
+      const btn = $("#saveBtn"); btn.disabled = true; btn.textContent = "Saving...";
+      const payload = { name, mobile, note, createdAt: created.toISOString(), updatedByName: currentProfile.name, updatedAt: serverTimestamp() };
+      payload[mod.primaryField.key] = f1; if (mod.secondaryField) payload[mod.secondaryField.key] = f2; if (mod.hasType) payload.type = typeVal;
+      try {
+        if (editingId) {
+          const ex = (dataStore[activeModule]||[]).find(x => x.id === editingId);
+          if (!ex || ex.status !== status) { payload.status = status; payload.statusChangedAt = new Date().toISOString(); }
+          await updateDoc(doc(db, mod.col, editingId), payload);
+          closeModal(); toast(`${mod.short} update ho gaya ✅`); logActivity(`Updated ${mod.short}: ${name}`, mod);
         } else {
-          const nowIso = new Date().toISOString();
-          await addDoc(collection(db, 'bses_customers'), {
-            name, mobile, ca, type, status, note,
-            createdAt: created.toISOString(),
-            statusChangedAt: nowIso,
-            addedByUid: currentUser.uid,
-            addedByName: currentProfile.name,
-            updatedByName: currentProfile.name,
-            updatedAt: serverTimestamp()
-          });
-          closeModal();
-          setTab(status === 'Complete' ? 'complete' : 'pending');
-          toast('Customer Firebase me save ho gaya ✅');
-          logActivity('Added BSES Customer: ' + name);
+          payload.status = status; payload.statusChangedAt = new Date().toISOString(); payload.addedByUid = currentUser.uid; payload.addedByName = currentProfile.name;
+          await addDoc(collection(db, mod.col), payload);
+          closeModal(); setTab(status === "Complete" ? "complete" : "pending");
+          toast(`${mod.short} Firebase me save ho gaya ✅`); logActivity(`Added ${mod.short}: ${name}`, mod);
         }
-      }catch(err){
-        toast('Save nahi hua: ' + err.message);
-      }finally{
-        btn.disabled = false;
-        btn.textContent = '💾 Save to Firebase';
-      }
+      } catch (err) { toast("Save error: " + err.message); }
+      finally { btn.disabled = false; btn.textContent = "💾 Save to Firebase"; }
     });
 
-    /* INLINE STATUS CHANGE */
-    $('#list').addEventListener('change', async function(e){
-      if(e.target.dataset.act !== 'status') return;
-      const card = e.target.closest('.card');
-      if(!card) return;
-      const c = customers.find(x => x.id === card.dataset.id);
-      if(!c) return;
-
+    $("#list").addEventListener("change", async function (e) {
+      if (e.target.dataset.act !== "status" || !activeModule) return;
+      const mod = MODULES[activeModule], c = (dataStore[activeModule]||[]).find(x => x.id === e.target.closest(".card")?.dataset.id);
+      if (!c) return;
       let val = e.target.value;
-      if(val === OTHER_VAL){
-        const custom = prompt('Custom status likho:', '');
-        if(custom === null || !custom.trim()){ render(); return; }
-        val = custom.trim();
-      }
-      if(val === c.status) return;
+      if (val === OTHER_VAL) { const custom = prompt("Custom status likho:",""); if (!custom || !custom.trim()) return renderWorkspace(); val = custom.trim(); }
+      if (val === c.status) return;
+      try {
+        await updateDoc(doc(db, mod.col, c.id), { status: val, statusChangedAt: new Date().toISOString(), updatedByName: currentProfile.name, updatedAt: serverTimestamp() });
+        toast(val === "Complete" ? "Complete ho gaya ✅" : "Status: " + val); logActivity(`${mod.short} Status -> ${val} (${c.name})`, mod);
+      } catch (err) { toast("Update error: " + err.message); renderWorkspace(); }
+    });
 
-      try{
-        await updateDoc(doc(db, 'bses_customers', c.id), {
-          status: val,
-          statusChangedAt: new Date().toISOString(),
-          updatedByName: currentProfile.name,
-          updatedAt: serverTimestamp()
-        });
-        toast(val === 'Complete' ? 'Customer complete ho gaya ✅' : 'Status: ' + val);
-        logActivity(`Status -> ${val} (${c.name})`);
-      }catch(err){
-        toast('Update error: ' + err.message);
-        render();
+    $("#list").addEventListener("click", async function (e) {
+      const btn = e.target.closest("[data-act]"); if (!btn || btn.dataset.act === "status" || !activeModule) return;
+      const mod = MODULES[activeModule], id = btn.closest(".card")?.dataset.id; if (!id) return;
+      if (btn.dataset.act === "edit") openModal(id);
+      if (btn.dataset.act === "del") {
+        if (!confirm(`Pakka delete karna hai? Ye sabhi users ke liye ${mod.short} se delete ho jayega.`)) return;
+        try {
+          const target = (dataStore[activeModule]||[]).find(x => x.id === id);
+          await deleteDoc(doc(db, mod.col, id)); toast("Delete ho gaya"); logActivity(`Deleted ${mod.short}: ${target?target.name:id}`, mod);
+        } catch (err) { toast("Delete error: " + err.message); }
       }
     });
 
-    /* EDIT & DELETE */
-    $('#list').addEventListener('click', async function(e){
-      const btn = e.target.closest('[data-act]');
-      if(!btn || btn.dataset.act === 'status') return;
-      const card = btn.closest('.card');
-      if(!card) return;
-      const id = card.dataset.id;
-
-      if(btn.dataset.act === 'edit'){ openModal(id); }
-      if(btn.dataset.act === 'del'){
-        if(!confirm('Pakka delete karna hai? Ye sabhi users ke liye delete ho jayega.')) return;
-        try{
-          const target = customers.find(x => x.id === id);
-          await deleteDoc(doc(db, 'bses_customers', id));
-          toast('Delete ho gaya');
-          logActivity('Deleted BSES Customer: ' + (target ? target.name : id));
-        }catch(err){
-          toast('Delete error: ' + err.message);
-        }
+    try {
+      const raw = localStorage.getItem(OLD_BSES_LOCAL_KEY), arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr) && arr.length) {
+        $("#migrateText").textContent = `Purana local BSES data (${arr.length} records) mila hai. Cloud par upload karein.`;
+        $("#migrateBar").classList.remove("hidden");
+        $("#migrateBtn").onclick = async () => {
+          $("#migrateBtn").disabled = true; $("#migrateBtn").textContent = "Uploading...";
+          try {
+            for (const x of arr) {
+              await addDoc(collection(db,"bses_customers"), { name:x.name||"Customer", mobile:x.mobile||"", ca:x.ca||"", type:x.type||"New Connection", status:x.status||"Pending", note:x.note||"", createdAt:x.createdAt||new Date().toISOString(), statusChangedAt:x.statusChangedAt||x.createdAt||new Date().toISOString(), addedByUid:currentUser.uid, addedByName:currentProfile.name+" (Imported)", updatedByName:currentProfile.name, updatedAt:serverTimestamp() });
+            }
+            localStorage.removeItem(OLD_BSES_LOCAL_KEY); $("#migrateBar").classList.add("hidden"); toast(`${arr.length} records upload ho gaye ✅`);
+          } catch (err) { toast("Upload failed: " + err.message); $("#migrateBtn").disabled = false; }
+        };
       }
-    });
-
-    /* OPTIONAL ONE-TIME LOCALSTORAGE MIGRATION */
-    checkOldLocalData();
+    } catch {}
   }
 
-  function checkOldLocalData(){
-    try{
-      const raw = localStorage.getItem(OLD_LOCAL_KEY);
-      if(!raw) return;
-      const arr = JSON.parse(raw);
-      if(!Array.isArray(arr) || !arr.length) return;
-
-      $('#migrateText').textContent = `Aapke browser me purana local BSES data (${arr.length} customers) mila hai. Cloud me upload karein taaki sabko dikhe.`;
-      $('#migrateBar').classList.remove('hidden');
-
-      $('#migrateBtn').onclick = async () => {
-        const b = $('#migrateBtn');
-        b.disabled = true;
-        b.textContent = 'Uploading...';
-        try{
-          for(const item of arr){
-            await addDoc(collection(db, 'bses_customers'), {
-              name: item.name || 'Customer',
-              mobile: item.mobile || '',
-              ca: item.ca || '',
-              type: item.type || 'New Connection',
-              status: item.status || 'Pending',
-              note: item.note || '',
-              createdAt: item.createdAt || new Date().toISOString(),
-              statusChangedAt: item.statusChangedAt || item.createdAt || new Date().toISOString(),
-              addedByUid: currentUser.uid,
-              addedByName: currentProfile.name + ' (Imported)',
-              updatedByName: currentProfile.name,
-              updatedAt: serverTimestamp()
-            });
-          }
-          localStorage.removeItem(OLD_LOCAL_KEY);
-          $('#migrateBar').classList.add('hidden');
-          toast(`${arr.length} purane customers Firebase me upload ho gaye ✅`);
-        }catch(err){
-          toast('Upload failed: ' + err.message);
-          b.disabled = false;
-          b.textContent = '☁ Firebase me Upload Karo';
-        }
-      };
-    }catch{}
-  }
-
-  /* FIREBASE AUTH + PERMISSION + LIVE SNAPSHOT */
-  onAuthStateChanged(auth, async (fbUser) => {
-    if(unsubCustomers){ unsubCustomers(); unsubCustomers = null; }
-
-    if(!fbUser){
-      window.location.replace('../index.html');
-      return;
-    }
-
-    try{
-      const snap = await getDoc(doc(db, 'users', fbUser.uid));
-      if(!snap.exists() || snap.data().status === 'blocked'){
-        window.location.replace('../index.html');
-        return;
-      }
-
+  onAuthStateChanged(auth, async fbUser => {
+    unsubs.forEach(fn => { try{ fn(); }catch{} }); unsubs = [];
+    if (!fbUser) { window.location.replace("../index.html"); return; }
+    try {
+      const snap = await getDoc(doc(db, "users", fbUser.uid));
+      if (!snap.exists() || snap.data().status === "blocked") { window.location.replace("../index.html"); return; }
       const profile = snap.data();
-      const allowed = profile.role === 'admin'
-        ? ['v1','v2','v3','v4','v5','v6','v7']
-        : (Array.isArray(profile.allowedVersions) ? profile.allowedVersions : ['v4']);
-
-      if(!allowed.includes('v7')){
-        $('#guardSpinner').classList.add('hidden');
-        $('#guardTitle').textContent = 'Access Restricted (V7)';
-        $('#guardTitle').style.color = '#d93636';
-        $('#guardMsg').textContent = 'Aapke account ko BSES Customer Tracker (V7) ki permission nahi hai. Admin se permission maangein.';
-        $('#guardBackBtn').classList.remove('hidden');
-        return;
+      const allowed = profile.role === "admin" ? ["v1","v2","v3","v4","v5","v6","v7"] : (Array.isArray(profile.allowedVersions) ? profile.allowedVersions : ["v4"]);
+      if (!allowed.includes("v7")) {
+        $("#guardSpinner").classList.add("hidden"); $("#guardTitle").textContent = "Access Restricted (V7)"; $("#guardTitle").style.color = "#dc2626";
+        $("#guardMsg").textContent = "Aapke account ko Customer Tracker (V7) ki permission nahi hai. Admin se permission maangein."; $("#guardBackBtn").classList.remove("hidden"); return;
       }
-
-      currentUser = fbUser;
-      currentProfile = profile;
-
-      $('#guardScreen').classList.add('hidden');
-      $('#appWrap').classList.remove('hidden');
-      $('#syncUserLine').textContent = `☁ Live Firebase Sync • Logged in: ${profile.name}`;
-
-      bindUI();
-      setTab('pending');
-
-      unsubCustomers = onSnapshot(
-        collection(db, 'bses_customers'),
-        (qSnap) => {
-          customers = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-          render();
-        },
-        (err) => {
-          toast('Firebase Error: Publish updated Firestore Rules (' + err.code + ')');
-        }
-      );
-    }catch(err){
-      $('#guardSpinner').classList.add('hidden');
-      $('#guardTitle').textContent = 'Connection Error';
-      $('#guardMsg').textContent = err.message;
-      $('#guardBackBtn').classList.remove('hidden');
+      currentUser = fbUser; currentProfile = profile;
+      $("#guardScreen").classList.add("hidden"); $("#appWrap").classList.remove("hidden");
+      $("#syncUserLine").textContent = `☁ Live Firebase Sync • Logged in: ${profile.name}`;
+      bindUI(); openModule(null);
+      MODULE_ORDER.forEach(modId => {
+        const mod = MODULES[modId];
+        unsubs.push(onSnapshot(collection(db, mod.col), qSnap => {
+          dataStore[modId] = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (activeModule === modId) renderWorkspace();
+          else if (!activeModule) renderPicker();
+        }, err => toast(`${mod.short} Rule Error: ${err.code}`)));
+      });
+    } catch (err) {
+      $("#guardSpinner").classList.add("hidden"); $("#guardTitle").textContent = "Connection Error"; $("#guardMsg").textContent = err.message; $("#guardBackBtn").classList.remove("hidden");
     }
   });
 </script>
