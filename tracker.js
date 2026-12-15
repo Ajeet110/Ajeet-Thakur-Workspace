@@ -23,7 +23,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const match = window.location.pathname.match(/version([1-7])/i);
+const match = window.location.pathname.match(/version([1-8])/i);
 const versionId = match ? "v" + match[1] : null;
 
 let activeUser = null;
@@ -44,10 +44,9 @@ onAuthStateChanged(auth, async (fbUser) => {
 
   const profile = snap.data();
   const allowed = profile.role === "admin"
-    ? ["v1", "v2", "v3", "v4", "v5", "v6", "v7"]
+    ? ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"]
     : (Array.isArray(profile.allowedVersions) ? profile.allowedVersions : ["v4"]);
 
-  // Block direct URL access if user does not have permission for this version
   if (versionId && !allowed.includes(versionId)) {
     document.body.innerHTML = `
       <div style="min-height:100vh; display:grid; place-items:center; font-family:sans-serif; background:#f5f7fc; padding:24px;">
