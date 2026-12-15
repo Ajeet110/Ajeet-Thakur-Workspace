@@ -23,7 +23,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const match = window.location.pathname.match(/version([1-8])/i);
+const match = window.location.pathname.match(/version([1-7])/i);
 const versionId = match ? "v" + match[1] : null;
 
 let activeUser = null;
@@ -44,16 +44,16 @@ onAuthStateChanged(auth, async (fbUser) => {
 
   const profile = snap.data();
   const allowed = profile.role === "admin"
-    ? ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"]
+    ? ["v1", "v2", "v3", "v4", "v5", "v6", "v7"]
     : (Array.isArray(profile.allowedVersions) ? profile.allowedVersions : ["v4"]);
 
   if (versionId && !allowed.includes(versionId)) {
     document.body.innerHTML = `
-      <div style="min-height:100vh; display:grid; place-items:center; font-family:sans-serif; background:#f5f7fc; padding:24px;">
-        <div style="max-width:440px; background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:32px; text-align:center;">
-          <h2 style="margin:0 0 10px; color:#dc2626;">Access Restricted (${versionId.toUpperCase()})</h2>
-          <p style="color:#475569; margin:0 0 20px;">You don't have permission to open this version. Contact Admin to unlock it.</p>
-          <a href="../index.html" style="display:inline-block; padding:10px 20px; background:#4f46e5; color:#fff; border-radius:10px; text-decoration:none; font-weight:600;">Go Back to Workshop</a>
+      <div style="min-height:100vh;display:grid;place-items:center;font-family:sans-serif;background:#f5f7fc;padding:24px;">
+        <div style="max-width:440px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:32px;text-align:center;">
+          <h2 style="margin:0 0 10px;color:#dc2626;">Access Restricted (${versionId.toUpperCase()})</h2>
+          <p style="color:#475569;margin:0 0 20px;">You don't have permission to open this version. Contact Admin.</p>
+          <a href="../index.html" style="display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:10px;text-decoration:none;font-weight:600;">Go Back to Workshop</a>
         </div>
       </div>
     `;
