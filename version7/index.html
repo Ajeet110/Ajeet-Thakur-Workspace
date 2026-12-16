@@ -53,19 +53,25 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}.tab span{background:rgba(0,0,0,.08);padding:1px 7px;border-radius:999px;font-size:11px}.tab.active span{background:rgba(255,255,255,.25)}
 .pdf-btns{display:flex;gap:8px;flex-wrap:wrap}
 .card{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--line);border-left:5px solid var(--amber);margin-bottom:12px}.card.complete{border-left-color:var(--green)}
-.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.card h3{margin:0;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.card h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name-btn{border:none;background:none;padding:0;font-family:inherit;font-size:16px;font-weight:800;color:var(--accent);cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:rgba(11,78,162,.35);text-underline-offset:3px}
+.name-btn:hover{color:var(--accent2);text-decoration-color:var(--accent2)}
 .type-tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef4ff;color:#1d4ed8}
-.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}.meta span{display:inline-flex;align-items:center;gap:5px;word-break:break-all;background:#f8fafc;padding:4px 9px;border-radius:8px;border:1px solid var(--line)}
+.doc-count-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;cursor:pointer}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}.meta span{display:inline-flex;align-items:center;gap:5px;word-break:break-all;background:#f8fafc;padding:4px 9px;border-radius:8px;border:1px solid var(--line)}
 .status-badge{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
 .s-pending{background:#fff4e0;color:#b26a00}.s-blue{background:#e8f1ff;color:#1d4ed8}.s-purple{background:#f3e8ff;color:#6b46c1}.s-red{background:#ffe9e9;color:#c62828}.s-teal{background:#e0f7f4;color:#0f766e}.s-done{background:#e6f7ec;color:#0f9d58}.s-custom{background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0}
 .time-row{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
 .note{margin:10px 0 0;font-size:13px;color:#3d4a5e;background:#f8fafc;padding:9px 11px;border-radius:9px;word-break:break-word}
-.card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.status-select{flex:1;min-width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;font-family:inherit;background:#fbfcfe;min-height:var(--touch)}
+.card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.status-select{flex:1;min-width:130px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;font-family:inherit;background:#fbfcfe;min-height:var(--touch)}
 .btn-mini{border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;color:#475569;min-height:var(--touch)}
+.btn-mini.info{background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8}
+.btn-mini.danger:active{background:#ffecec;border-color:var(--red);color:var(--red)}
 .empty{text-align:center;padding:48px 20px;background:#fff;border-radius:14px;border:1px dashed var(--line)}.empty-ico{font-size:44px;margin-bottom:10px}.empty h4{margin:0 0 6px}.empty p{margin:0;font-size:13.5px;color:var(--muted)}
 .overlay{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;z-index:100;backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}
-.modal{background:#fff;border-radius:18px;width:100%;max-width:520px;max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
-.modal-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff}.modal-head h2{margin:0;font-size:16.5px}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.modal.wide{max-width:740px}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:2}.modal-head h2{margin:0;font-size:16.5px}
 .close-x{border:none;background:#f1f5f9;width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer}
 .modal-body{padding:16px 18px;display:grid;gap:14px;overflow-y:auto}
 .field label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:6px}
@@ -73,8 +79,23 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .modal-foot{padding:12px 18px 16px;display:flex;gap:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line)}.modal-foot .btn{flex:1}
 .custom-status-wrap{display:none;margin-top:8px}.custom-status-wrap.show{display:block}
+/* DETAIL & DOCS */
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#f8fafd;border:1px solid var(--line);border-radius:14px;padding:14px}
+.detail-item{font-size:13px}.detail-item small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:2px}.detail-item b{word-break:break-word}
+.detail-full{grid-column:1 / -1}
+.doc-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfcfe}
+.doc-box h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.preset-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.preset-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--ink)}
+.preset-chip:hover,.preset-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.doc-list{display:grid;gap:10px;margin-top:12px}
+.doc-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;flex-wrap:wrap}
+.doc-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.doc-thumb{width:46px;height:46px;border-radius:9px;object-fit:cover;border:1px solid var(--line);flex:none;cursor:pointer;background:#f1f5f9;display:grid;place-items:center;font-size:20px}
+.doc-meta{min-width:0}.doc-meta strong{display:block;font-size:13.5px;word-break:break-word}.doc-meta small{display:block;font-size:11.5px;color:var(--muted);word-break:break-all}
+.doc-actions{display:flex;gap:6px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#142238;color:#fff;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:200;pointer-events:none;max-width:90vw;text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}
-@media(max-width:680px){.picker-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.pdf-btns{width:100%}.pdf-btns .btn{flex:1}.row2{grid-template-columns:1fr}.overlay{padding:0}.modal{border-radius:0;max-height:100vh;height:100vh;max-width:100%}}
+@media(max-width:680px){.picker-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.pdf-btns{width:100%}.pdf-btns .btn{flex:1}.row2,.detail-grid{grid-template-columns:1fr}.overlay{padding:0}.modal,.modal.wide{border-radius:0;max-height:100vh;height:100vh;max-width:100%}}
 </style>
 </head>
 <body>
@@ -134,30 +155,99 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   </main>
 </div>
 
+<!-- ADD / EDIT CUSTOMER MODAL (NO MANDATORY FIELDS) -->
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="modal-head"><h2 id="modalTitle">Add Record</h2><button class="close-x" id="closeModal" type="button">✕</button></div>
     <form id="form">
       <div class="modal-body">
-        <div class="field"><label>Name *</label><input id="fName" type="text" placeholder="Customer ka naam..." autocomplete="off"></div>
+        <div class="field"><label>Customer Name (optional)</label><input id="fName" type="text" placeholder="Customer ka naam..." autocomplete="off"></div>
         <div id="dynamicFields"></div>
         <div class="row2">
-          <div class="field"><label>Mobile Number *</label><input id="fMobile" type="tel" maxlength="10" placeholder="10 digit number" inputmode="numeric"></div>
+          <div class="field"><label>Mobile Number (optional)</label><input id="fMobile" type="tel" maxlength="15" placeholder="Mobile number" inputmode="numeric"></div>
           <div class="field"><label>Status</label><select id="fStatus"></select><div class="custom-status-wrap" id="customStatusWrap"><input id="fCustomStatus" type="text" placeholder="Apna status likho..." autocomplete="off"></div></div>
         </div>
-        <div class="field"><label>Date (kab add hua)</label><input id="fDate" type="date"></div>
-        <div class="field"><label>Note (optional)</label><textarea id="fNote" rows="2" placeholder="Extra jaankari..."></textarea></div>
+        <div class="field"><label>Address (optional)</label><textarea id="fAddress" rows="2" placeholder="Ghar / Plot / Colony ka poora address..."></textarea></div>
+        <div class="row2">
+          <div class="field"><label>Date (kab add hua)</label><input id="fDate" type="date"></div>
+          <div class="field"><label>Note (optional)</label><input id="fNote" type="text" placeholder="Extra jaankari..."></div>
+        </div>
       </div>
       <div class="modal-foot"><button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button><button type="submit" class="btn btn-primary" id="saveBtn">💾 Save to Firebase</button></div>
     </form>
   </div>
 </div>
+
+<!-- CUSTOMER FULL PROFILE & DOCUMENTS MODAL -->
+<div class="overlay" id="detailOverlay">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div>
+        <h2 id="detailName">Customer Details</h2>
+        <small id="detailSub" style="color:var(--muted);font-size:12px;"></small>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn-mini info" id="detailEditBtn" style="min-height:36px;padding:6px 12px;">✏ Edit Info</button>
+        <button class="close-x" id="closeDetailModal" type="button">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid" id="detailInfoGrid"></div>
+
+      <div class="doc-box">
+        <h3>
+          <span>📂 Customer Documents (Upload &amp; Download)</span>
+          <small id="docCountBadge" style="font-size:12px;color:var(--muted);font-weight:600;">0 files</small>
+        </h3>
+        <div class="preset-chips" id="presetChips">
+          <button type="button" class="preset-chip" data-doc-preset="Adhar">Aadhaar</button>
+          <button type="button" class="preset-chip" data-doc-preset="Passport Photo">Passport Photo</button>
+          <button type="button" class="preset-chip" data-doc-preset="Complete Chain">Complete Chain</button>
+          <button type="button" class="preset-chip" data-doc-preset="Sign">Sign</button>
+          <button type="button" class="preset-chip" data-doc-preset="Electric Bill">Electric Bill</button>
+          <button type="button" class="preset-chip" data-doc-preset="PAN Card">PAN Card</button>
+        </div>
+
+        <form id="docUploadForm" style="display:grid;gap:10px;">
+          <div class="row2">
+            <div class="field">
+              <label>Document Name (e.g. Adhar, Sign, Electric Bill)</label>
+              <input id="docNameInput" type="text" placeholder="Document ka naam likho..." required>
+            </div>
+            <div class="field">
+              <label>Select File (Photo / PDF / Word)</label>
+              <input id="docFileInput" type="file" accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="padding:8px;" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="docUploadBtn">⬆ Upload Document to Firebase</button>
+        </form>
+
+        <div class="doc-list" id="detailDocsList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL PHOTO PREVIEW MODAL -->
+<div class="overlay" id="previewOverlay">
+  <div class="modal" style="max-width:720px;">
+    <div class="modal-head">
+      <h2 id="previewTitle">Preview</h2>
+      <button class="close-x" id="closePreviewModal" type="button">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <img id="previewImg" alt="Document preview" style="max-width:100%;max-height:72vh;border-radius:12px;margin:auto;display:block;" />
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
   import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAeqmNFReoj3hkQYpI3gvrGYlWZH8r_fE0",
@@ -172,60 +262,64 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+  const storage = getStorage(app);
 
   const MODULES = {
     elpc: {
       id:"elpc", short:"ELPC", title:"ELPC (BSES) Tracker", subtitle:"BSES Electricity New / Change Connection & CA Applications",
       icon:"⚡", col:"bses_customers", c1:"#0b4ea2", c2:"#1d6fd6",
       portalUrl:"https://www.bsesdelhi.com/web/brpl/home", portalTitle:"New / Change Connection (BSES)", portalSub:"https://www.bsesdelhi.com/web/brpl/home",
-      searchPlaceholder:"Name, mobile ya CA number...", addBtnLabel:"＋ Add ELPC Customer",
+      searchPlaceholder:"Name, mobile, address ya CA number...", addBtnLabel:"＋ Add ELPC Customer",
       statuses:["Pending","Site Visit","Documents Pending","Payment Pending","Meter Installation","Complete"],
       hasType:true, types:["New Connection","Change Connection","Load Extension","Other"],
-      primaryField:{ key:"ca", label:"CA / Application No. *", placeholder:"CA ya Application number" }, secondaryField:null,
+      primaryField:{ key:"ca", label:"CA / Application No.", placeholder:"CA ya Application number" }, secondaryField:null,
       pdfTitle:"ELPC (BSES) Customer Tracker", pdfFilePrefix:"ELPC-BSES-"
     },
     dda: {
       id:"dda", short:"DDA", title:"DDA (PM-UDAY) Tracker", subtitle:"Case ID, Survey Number & PM-UDAY Applications",
       icon:"🏛️", col:"pmuday_records", c1:"#0f4c81", c2:"#0d9488",
       portalUrl:"https://pmuday.ncog.gov.in/login", portalTitle:"PM-UDAY Portal Login Kholo", portalSub:"https://pmuday.ncog.gov.in/login",
-      searchPlaceholder:"Name, Case ID, Survey no ya mobile...", addBtnLabel:"＋ Add DDA / PM-UDAY",
+      searchPlaceholder:"Name, Case ID, Survey no, address ya mobile...", addBtnLabel:"＋ Add DDA / PM-UDAY",
       statuses:["Pending","Survey Pending","Documents Pending","GIS / Verification","Payment Pending","Complete"],
       hasType:false,
-      primaryField:{ key:"caseId", altKey:"gic", label:"Case ID *", placeholder:"Case ID daalo" },
-      secondaryField:{ key:"survey", label:"Survey Number *", placeholder:"Survey Number daalo" },
+      primaryField:{ key:"caseId", altKey:"gic", label:"Case ID", placeholder:"Case ID daalo" },
+      secondaryField:{ key:"survey", label:"Survey Number", placeholder:"Survey Number daalo" },
       pdfTitle:"DDA (PM-UDAY) Data Tracker", pdfFilePrefix:"DDA-PMUDAY-"
     },
     igl: {
       id:"igl", short:"IGL", title:"IGL (PNG Gas) Tracker", subtitle:"Indraprastha Gas BP / Application & Meter Installation",
       icon:"🔥", col:"igl_records", c1:"#c2410c", c2:"#ea580c",
       portalUrl:"https://www.iglonline.net/", portalTitle:"IGL Official Portal Kholo", portalSub:"https://www.iglonline.net",
-      searchPlaceholder:"Name, BP / App number ya mobile...", addBtnLabel:"＋ Add IGL Customer",
+      searchPlaceholder:"Name, BP / App number, address ya mobile...", addBtnLabel:"＋ Add IGL Customer",
       statuses:["Pending","Registration Done","Survey / Feasibility","Documents Pending","Payment Pending","Pipe / Meter Work","Complete"],
       hasType:true, types:["New PNG Connection","Name Transfer","Meter Shifting","Load Change","Other"],
-      primaryField:{ key:"bpNo", label:"BP / Application No. *", placeholder:"BP ya Request Number daalo" }, secondaryField:null,
+      primaryField:{ key:"bpNo", label:"BP / Application No.", placeholder:"BP ya Request Number daalo" }, secondaryField:null,
       pdfTitle:"IGL Gas Customer Tracker", pdfFilePrefix:"IGL-Gas-"
     },
     djb: {
       id:"djb", short:"DJB", title:"DJB (Jal Board) Tracker", subtitle:"Delhi Jal Board NRA Number & Water / Sewer Connections",
       icon:"💧", col:"djb_records", c1:"#0369a1", c2:"#06b6d4",
       portalUrl:"https://djb.gov.in/", portalTitle:"DJB Official Portal Kholo", portalSub:"https://djb.gov.in",
-      searchPlaceholder:"Name, NRA number ya mobile...", addBtnLabel:"＋ Add DJB Customer",
+      searchPlaceholder:"Name, NRA number, address ya mobile...", addBtnLabel:"＋ Add DJB Customer",
       statuses:["Pending","Site Inspection","Documents Pending","Demand Note / Payment","Connection / Meter Work","Complete"],
       hasType:true, types:["New Water Connection","Mutation / Name Change","Sewer Connection","Meter / Bill Issue","Other"],
-      primaryField:{ key:"nraNo", label:"NRA Number *", placeholder:"NRA Number daalo" }, secondaryField:null,
+      primaryField:{ key:"nraNo", label:"NRA Number", placeholder:"NRA Number daalo" }, secondaryField:null,
       pdfTitle:"DJB Customer Tracker", pdfFilePrefix:"DJB-JalBoard-"
     }
   };
 
   const MODULE_ORDER = ["elpc","dda","igl","djb"], OTHER_VAL = "__other__", OLD_BSES_LOCAL_KEY = "bses_tracker_v1";
   const dataStore = { elpc:[], dda:[], igl:[], djb:[] };
-  let activeModule = null, activeTab = "pending", editingId = null, currentUser = null, currentProfile = null, unsubs = [], uiBound = false;
+  let allDocs = [];
+  let activeModule = null, activeTab = "pending", editingId = null, detailId = null;
+  let currentUser = null, currentProfile = null, unsubs = [], uiBound = false;
 
   const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
   const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}); };
   const fmtDateTime = iso => { const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) + ", " + d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}); };
   const toDateInput = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const slugify = s => String(s || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "file";
   const timeAgo = iso => {
     const d = new Date(iso); if (isNaN(d)) return "—";
     const diff = Date.now() - d.getTime(); if (diff < 60000) return "abhi abhi";
@@ -237,7 +331,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   };
 
   let toastTimer;
-  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600); }
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3000); }
   async function logActivity(action, mod) {
     if (!currentUser || !currentProfile) return;
     try { await addDoc(collection(db,"logs"), { userId: currentUser.uid, userName: currentProfile.name, userEmail: currentProfile.email, versionId: "v7", toolName: mod ? `Customer Tracker (${mod.short})` : "Customer Tracker", action, createdAt: serverTimestamp() }); } catch {}
@@ -280,11 +374,43 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   function cardHTML(c, mod) {
     const isDone = c.status === "Complete", isCustom = !mod.statuses.includes(c.status);
     const customBadge = isCustom ? `<span class="type-tag" style="background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0">custom</span>` : "";
-    let meta = `<span>📱 ${esc(c.mobile)}</span><span>🔢 ${esc(mod.primaryField.label.replace(" *",""))}: <b>${esc(getPrimaryVal(c,mod))}</b></span>`;
-    if (mod.secondaryField) meta += `<span>📍 ${esc(mod.secondaryField.label.replace(" *",""))}: <b>${esc(c[mod.secondaryField.key]||"—")}</b></span>`;
+    const docCount = allDocs.filter(d => d.customerId === c.id).length;
+    const displayName = c.name || "Unnamed Customer";
+
+    let meta = `<span>📱 ${esc(c.mobile || "—")}</span><span>🔢 ${esc(mod.primaryField.label)}: <b>${esc(getPrimaryVal(c,mod))}</b></span>`;
+    if (mod.secondaryField) meta += `<span>📍 ${esc(mod.secondaryField.label)}: <b>${esc(c[mod.secondaryField.key]||"—")}</b></span>`;
+    if (c.address) meta += `<span>🏠 ${esc(c.address)}</span>`;
+
     const tag = mod.hasType ? (c.type || mod.short) : mod.short;
     const opts = Array.from(new Set([...mod.statuses, c.status].filter(Boolean))).map(s => `<option value="${esc(s)}" ${s===c.status?"selected":""}>${esc(s)}</option>`).join("") + `<option value="${OTHER_VAL}">✏ Other (manual likho)</option>`;
-    return `<article class="card ${isDone?"complete":""}" data-id="${esc(c.id)}"><div class="card-top"><div><h3>${esc(c.name)} <span class="type-tag">${esc(tag)}</span>${customBadge}</h3><div class="meta">${meta}</div></div><span class="status-badge ${statusClass(c.status)}">${esc(c.status)}</span></div><div class="time-row"><span>🗓 Added: ${fmtDate(c.createdAt)}</span><span>🔄 Status: ${timeAgo(c.statusChangedAt)}</span>${c.addedByName?`<span>👤 By: ${esc(c.addedByName)}</span>`:""}${isDone?`<span>✅ Complete: ${fmtDate(c.statusChangedAt)}</span>`:""}</div>${c.note?`<p class="note">📝 ${esc(c.note)}</p>`:""}<div class="card-actions"><select class="status-select" data-act="status">${opts}</select><button class="btn-mini" data-act="edit" type="button">✏ Edit</button><button class="btn-mini danger" data-act="del" type="button">🗑 Delete</button></div></article>`;
+
+    return `<article class="card ${isDone?"complete":""}" data-id="${esc(c.id)}">
+      <div class="card-top">
+        <div>
+          <h3>
+            <button type="button" class="name-btn" data-act="detail" title="Click karke complete details &amp; documents dekhein">${esc(displayName)}</button>
+            <span class="type-tag">${esc(tag)}</span>
+            ${customBadge}
+            <button type="button" class="doc-count-tag" data-act="detail">📂 ${docCount} Docs</button>
+          </h3>
+          <div class="meta">${meta}</div>
+        </div>
+        <span class="status-badge ${statusClass(c.status)}">${esc(c.status)}</span>
+      </div>
+      <div class="time-row">
+        <span>🗓 Added: ${fmtDate(c.createdAt)}</span>
+        <span>🔄 Status: ${timeAgo(c.statusChangedAt)}</span>
+        ${c.addedByName?`<span>👤 By: ${esc(c.addedByName)}</span>`:""}
+        ${isDone?`<span>✅ Complete: ${fmtDate(c.statusChangedAt)}</span>`:""}
+      </div>
+      ${c.note?`<p class="note">📝 ${esc(c.note)}</p>`:""}
+      <div class="card-actions">
+        <select class="status-select" data-act="status">${opts}</select>
+        <button class="btn-mini info" data-act="detail" type="button">📂 Details / Docs</button>
+        <button class="btn-mini" data-act="edit" type="button">✏ Edit</button>
+        <button class="btn-mini danger" data-act="del" type="button">🗑 Delete</button>
+      </div>
+    </article>`;
   }
 
   function renderWorkspace() {
@@ -299,31 +425,191 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       const isDone = c.status === "Complete";
       if (activeTab === "pending" ? isDone : !isDone) return false;
       if (!q) return true;
-      return [c.name,c.mobile,c.type,c.status,c.note,c.addedByName,c.ca,c.caseId,c.gic,c.survey,c.bpNo,c.nraNo].some(v => String(v||"").toLowerCase().includes(q));
+      return [c.name,c.mobile,c.address,c.type,c.status,c.note,c.addedByName,c.ca,c.caseId,c.gic,c.survey,c.bpNo,c.nraNo].some(v => String(v||"").toLowerCase().includes(q));
     }).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
     $("#list").innerHTML = list.length ? list.map(c => cardHTML(c,mod)).join("") : `<div class="empty"><div class="empty-ico">📭</div><h4>${q?"Kuch nahi mila":`Koi ${esc(mod.short)} record nahi hai`}</h4><p>${q?"Dusra naam ya number try karo.":`Upar "${esc(mod.addBtnLabel)}" dabao aur pehla record add karo.`}</p></div>`;
   }
 
   function setTab(t) { activeTab = t; $$(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t)); renderWorkspace(); }
 
+  /* =========================================================================
+     ADD / EDIT MODAL (ZERO MANDATORY FIELDS)
+  ========================================================================= */
   function openModal(id) {
     if (!activeModule) return;
     const mod = MODULES[activeModule], c = id ? (dataStore[activeModule]||[]).find(x => x.id === id) : null;
     editingId = id || null;
     $("#modalTitle").textContent = c ? `${mod.short} Record Edit Karo` : `Naya ${mod.short} Record Add Karo`;
-    $("#fName").value = c ? (c.name||"") : ""; $("#fMobile").value = c ? (c.mobile||"") : "";
-    $("#fNote").value = c ? (c.note||"") : ""; $("#fDate").value = toDateInput(c ? new Date(c.createdAt) : new Date());
+    $("#fName").value = c ? (c.name||"") : "";
+    $("#fMobile").value = c ? (c.mobile||"") : "";
+    $("#fAddress").value = c ? (c.address||"") : "";
+    $("#fNote").value = c ? (c.note||"") : "";
+    $("#fDate").value = toDateInput(c ? new Date(c.createdAt) : new Date());
+
     const p = mod.primaryField, pVal = c ? (c[p.key] || (p.altKey ? c[p.altKey] : "") || "") : "";
-    let dyn = `<div class="row2"><div class="field"><label>${esc(p.label)}</label><input id="fField1" type="text" value="${esc(pVal)}" placeholder="${esc(p.placeholder)}" autocomplete="off"></div>`;
-    if (mod.secondaryField) dyn += `<div class="field"><label>${esc(mod.secondaryField.label)}</label><input id="fField2" type="text" value="${esc(c?(c[mod.secondaryField.key]||""):"")}" placeholder="${esc(mod.secondaryField.placeholder)}" autocomplete="off"></div>`;
+    let dyn = `<div class="row2"><div class="field"><label>${esc(p.label)} (optional)</label><input id="fField1" type="text" value="${esc(pVal)}" placeholder="${esc(p.placeholder)}" autocomplete="off"></div>`;
+    if (mod.secondaryField) dyn += `<div class="field"><label>${esc(mod.secondaryField.label)} (optional)</label><input id="fField2" type="text" value="${esc(c?(c[mod.secondaryField.key]||""):"")}" placeholder="${esc(mod.secondaryField.placeholder)}" autocomplete="off"></div>`;
     else if (mod.hasType) { const tv = c?(c.type||mod.types[0]):mod.types[0]; dyn += `<div class="field"><label>Connection / Service Type</label><select id="fType">${mod.types.map(t=>`<option value="${esc(t)}" ${t===tv?"selected":""}>${esc(t)}</option>`).join("")}</select></div>`; }
     $("#dynamicFields").innerHTML = dyn + `</div>`;
+
     const isStd = !c || mod.statuses.includes(c.status), sel = isStd ? (c ? c.status : "Pending") : OTHER_VAL;
     $("#fStatus").innerHTML = mod.statuses.map(s=>`<option value="${esc(s)}" ${s===sel?"selected":""}>${esc(s)}</option>`).join("") + `<option value="${OTHER_VAL}" ${sel===OTHER_VAL?"selected":""}>✏ Other (manual)</option>`;
     $("#customStatusWrap").classList.toggle("show", !isStd); $("#fCustomStatus").value = !isStd ? c.status : "";
     $("#overlay").classList.add("show"); setTimeout(() => $("#fName").focus(), 80);
   }
   function closeModal() { $("#overlay").classList.remove("show"); editingId = null; }
+
+  /* =========================================================================
+     CUSTOMER COMPLETE DETAILS & DOCUMENTS MODAL
+  ========================================================================= */
+  function openDetailModal(id) {
+    if (!activeModule) return;
+    const mod = MODULES[activeModule];
+    const c = (dataStore[activeModule] || []).find(x => x.id === id);
+    if (!c) return;
+    detailId = id;
+
+    $("#detailName").textContent = c.name || "Unnamed Customer";
+    $("#detailSub").textContent = `${mod.title} • Added ${fmtDate(c.createdAt)}`;
+
+    let infoHtml = `
+      <div class="detail-item"><small>Customer Name</small><b>${esc(c.name || "Unnamed Customer")}</b></div>
+      <div class="detail-item"><small>Status</small><b>${esc(c.status || "Pending")}</b></div>
+      <div class="detail-item"><small>Mobile Number</small><b>${esc(c.mobile || "—")}</b></div>
+      <div class="detail-item"><small>${esc(mod.primaryField.label)}</small><b>${esc(getPrimaryVal(c, mod))}</b></div>
+    `;
+    if (mod.secondaryField) {
+      infoHtml += `<div class="detail-item"><small>${esc(mod.secondaryField.label)}</small><b>${esc(c[mod.secondaryField.key] || "—")}</b></div>`;
+    } else if (mod.hasType) {
+      infoHtml += `<div class="detail-item"><small>Service Type</small><b>${esc(c.type || "—")}</b></div>`;
+    }
+    infoHtml += `
+      <div class="detail-item"><small>Added By</small><b>${esc(c.addedByName || "—")}</b></div>
+      <div class="detail-item detail-full"><small>Address</small><b>${esc(c.address || "Address abhi add nahi hua (Edit Info se add karein)")}</b></div>
+      ${c.note ? `<div class="detail-item detail-full"><small>Note</small><b>${esc(c.note)}</b></div>` : ""}
+    `;
+    $("#detailInfoGrid").innerHTML = infoHtml;
+    renderDetailDocs(c);
+    $("#detailOverlay").classList.add("show");
+  }
+
+  function closeDetailModal() { $("#detailOverlay").classList.remove("show"); detailId = null; }
+
+  function docIcon(d) {
+    if ((d.mimeType || "").startsWith("image/") || ["jpg","jpeg","png","webp"].includes(d.ext)) {
+      if (d.dataUrl) return `<img class="doc-thumb" src="${d.dataUrl}" data-preview-doc="${esc(d.id)}" alt="doc"/>`;
+      if (d.downloadUrl) return `<img class="doc-thumb" src="${esc(d.downloadUrl)}" data-preview-doc="${esc(d.id)}" alt="doc"/>`;
+      return `<div class="doc-thumb">🖼️</div>`;
+    }
+    if (d.ext === "pdf" || (d.mimeType || "").includes("pdf")) return `<div class="doc-thumb">📕</div>`;
+    if (["doc","docx"].includes(d.ext) || (d.mimeType || "").includes("word")) return `<div class="doc-thumb">📘</div>`;
+    return `<div class="doc-thumb">📄</div>`;
+  }
+
+  function renderDetailDocs(c) {
+    const docs = allDocs.filter(d => d.customerId === c.id)
+      .sort((a, b) => new Date(b.uploadedAt || 0) - new Date(a.uploadedAt || 0));
+    $("#docCountBadge").textContent = `${docs.length} file${docs.length === 1 ? "" : "s"}`;
+
+    if (!docs.length) {
+      $("#detailDocsList").innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;padding:18px;background:#fff;border:1px dashed var(--line);border-radius:10px;">Abhi koi document upload nahi hua hai. Upar se Aadhaar, Photo, Complete Chain, Sign ya Electric Bill upload karein.</div>`;
+      return;
+    }
+
+    $("#detailDocsList").innerHTML = docs.map(d => {
+      const custName = c.name || "customer";
+      const dlName = `${slugify(custName)}-${slugify(d.docName)}.${d.ext || "file"}`;
+      const kb = d.sizeBytes ? Math.round(d.sizeBytes / 1024) + " KB" : "";
+      return `
+        <div class="doc-item">
+          <div class="doc-left">
+            ${docIcon(d)}
+            <div class="doc-meta">
+              <strong>${esc(d.docName)}</strong>
+              <small>${esc(dlName)} ${kb ? "• " + kb : ""} • ${fmtDateTime(d.uploadedAt)}</small>
+            </div>
+          </div>
+          <div class="doc-actions">
+            <button type="button" class="btn-mini info" data-dl-doc="${esc(d.id)}" style="min-height:36px;padding:6px 11px;font-size:12px;">⬇ Download</button>
+            <button type="button" class="btn-mini danger" data-del-doc="${esc(d.id)}" style="min-height:36px;padding:6px 10px;font-size:12px;">🗑</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  /* =========================================================================
+     IMAGE COMPRESSION + SMART UPLOAD (FIRESTORE <= 680KB, STORAGE FALLBACK)
+  ========================================================================= */
+  function readAsDataURL(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = () => rej(new Error("File read failed"));
+      r.readAsDataURL(file);
+    });
+  }
+
+  function compressImageIfNeeded(file) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const MAX = 1500;
+        let w = img.width, h = img.height;
+        if (w > MAX || h > MAX) {
+          if (w > h) { h = Math.round(h * (MAX / w)); w = MAX; }
+          else { w = Math.round(w * (MAX / h)); h = MAX; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        res(canvas.toDataURL("image/jpeg", 0.80));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Image process failed")); };
+      img.src = url;
+    });
+  }
+
+  function detectExt(file) {
+    const rawExt = (file.name.split(".").pop() || "").toLowerCase();
+    if (["pdf","doc","docx","jpg","jpeg","png","webp"].includes(rawExt)) return rawExt;
+    const t = file.type || "";
+    if (t.includes("pdf")) return "pdf";
+    if (t.includes("wordprocessingml")) return "docx";
+    if (t.includes("msword")) return "doc";
+    if (t.includes("png")) return "png";
+    if (t.includes("webp")) return "webp";
+    if (t.startsWith("image/")) return "jpg";
+    return rawExt || "bin";
+  }
+
+  async function downloadCustomerDoc(docItem) {
+    const c = (dataStore[activeModule] || []).find(x => x.id === docItem.customerId) || { name: "customer" };
+    const filename = `${slugify(c.name || "customer")}-${slugify(docItem.docName)}.${docItem.ext || "file"}`;
+    try {
+      const src = docItem.dataUrl || docItem.downloadUrl;
+      if (!src) return toast("File data missing");
+      const resp = await fetch(src);
+      const blob = await resp.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      toast(`Downloading ${filename} ✅`);
+    } catch {
+      if (docItem.downloadUrl) window.open(docItem.downloadUrl, "_blank", "noopener");
+      else toast("Download error");
+    }
+  }
 
   function downloadPDF(mode) {
     if (!activeModule) return;
@@ -332,10 +618,10 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     if (!list.length) return toast("Is section me koi data nahi hai");
     if (!window.jspdf || !window.jspdf.jsPDF) return toast("PDF library load nahi hui");
     const { jsPDF } = window.jspdf, docPdf = new jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
-    const PW = docPdf.internal.pageSize.getWidth(), PH = docPdf.internal.pageSize.getHeight(), M = 12, TW = PW - M*2, pLabel = mod.primaryField.label.replace(" *","");
+    const PW = docPdf.internal.pageSize.getWidth(), PH = docPdf.internal.pageSize.getHeight(), M = 12, TW = PW - M*2, pLabel = mod.primaryField.label;
     const cols = mod.secondaryField
-      ? [{k:"#",w:8,l:"#"},{k:"name",w:38,l:"Name"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:34,l:pLabel},{k:"f2",w:30,l:mod.secondaryField.label.replace(" *","")},{k:"status",w:28,l:"Status"},{k:"added",w:30,l:"Added Date"},{k:"changed",w:34,l:"Last Change"},{k:"note",w:47,l:"Note"}]
-      : [{k:"#",w:8,l:"#"},{k:"name",w:40,l:"Name"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:32,l:pLabel},{k:"type",w:24,l:"Type"},{k:"status",w:26,l:"Status"},{k:"added",w:32,l:"Added Date"},{k:"changed",w:32,l:"Last Change"},{k:"note",w:55,l:"Note"}];
+      ? [{k:"#",w:8,l:"#"},{k:"name",w:38,l:"Name"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:34,l:pLabel},{k:"f2",w:30,l:mod.secondaryField.label},{k:"status",w:28,l:"Status"},{k:"added",w:30,l:"Added Date"},{k:"changed",w:34,l:"Last Change"},{k:"note",w:47,l:"Address / Note"}]
+      : [{k:"#",w:8,l:"#"},{k:"name",w:40,l:"Name"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:32,l:pLabel},{k:"type",w:24,l:"Type"},{k:"status",w:26,l:"Status"},{k:"added",w:32,l:"Added Date"},{k:"changed",w:32,l:"Last Change"},{k:"note",w:55,l:"Address / Note"}];
     docPdf.setFillColor(11,78,162); docPdf.rect(0,0,PW,26,"F"); docPdf.setTextColor(255,255,255); docPdf.setFont("helvetica","bold"); docPdf.setFontSize(16); docPdf.text(mod.pdfTitle, M, 12);
     docPdf.setFont("helvetica","normal"); docPdf.setFontSize(10); docPdf.text(mode==="pending"?"Pending Report":"All Records Report", M, 19.5);
     docPdf.setFontSize(9); docPdf.text("Total: "+list.length, PW-M, 12, {align:"right"}); docPdf.text(new Date().toLocaleString("en-IN"), PW-M, 19.5, {align:"right"});
@@ -343,7 +629,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     const head = () => { docPdf.setFillColor(11,78,162); docPdf.rect(M,y,TW,8,"F"); docPdf.setTextColor(255,255,255); docPdf.setFont("helvetica","bold"); docPdf.setFontSize(8.5); let x=M; cols.forEach(c=>{docPdf.text(c.l,x+1.5,y+5.2);x+=c.w;}); y+=8; docPdf.setFont("helvetica","normal"); docPdf.setTextColor(30,40,60); docPdf.setFontSize(8); };
     head();
     list.forEach((c,i) => {
-      const row = { "#":String(i+1), name:c.name||"-", mobile:c.mobile||"-", f1:getPrimaryVal(c,mod), f2:mod.secondaryField?(c[mod.secondaryField.key]||"-"):"-", type:c.type||"-", status:c.status||"-", added:fmtDateTime(c.createdAt), changed:fmtDateTime(c.statusChangedAt)+" ("+timeAgo(c.statusChangedAt)+")", note:c.note||"-" };
+      const addrNote = [c.address ? "Addr: "+c.address : "", c.note || ""].filter(Boolean).join(" | ") || "-";
+      const row = { "#":String(i+1), name:c.name||"-", mobile:c.mobile||"-", f1:getPrimaryVal(c,mod), f2:mod.secondaryField?(c[mod.secondaryField.key]||"-"):"-", type:c.type||"-", status:c.status||"-", added:fmtDateTime(c.createdAt), changed:fmtDateTime(c.statusChangedAt)+" ("+timeAgo(c.statusChangedAt)+")", note:addrNote };
       const lines = cols.map(col => { const l = docPdf.splitTextToSize(String(row[col.k]||"-"), col.w-3); return (col.k==="name"||col.k==="note")?l:[l[0]]; });
       const rowH = Math.max(7, Math.max(...lines.map(l=>l.length),1)*4+3);
       if (y+rowH > PH-14) { docPdf.addPage(); y=18; head(); }
@@ -366,25 +653,123 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     $("#addBtn").addEventListener("click", () => openModal(null));
     $("#closeModal").addEventListener("click", closeModal); $("#cancelBtn").addEventListener("click", closeModal);
     $("#overlay").addEventListener("click", e => { if (e.target === $("#overlay")) closeModal(); });
+    $("#closeDetailModal").addEventListener("click", closeDetailModal);
+    $("#detailOverlay").addEventListener("click", e => { if (e.target === $("#detailOverlay")) closeDetailModal(); });
+    $("#closePreviewModal").addEventListener("click", () => $("#previewOverlay").classList.add("hidden") || $("#previewOverlay").classList.remove("show"));
+    $("#previewOverlay").addEventListener("click", e => { if (e.target === $("#previewOverlay")) $("#previewOverlay").classList.remove("show"); });
+    $("#detailEditBtn").addEventListener("click", () => { const id = detailId; closeDetailModal(); if (id) openModal(id); });
     $("#pdfAll").addEventListener("click", () => downloadPDF("all")); $("#pdfPending").addEventListener("click", () => downloadPDF("pending"));
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); closeDetailModal(); $("#previewOverlay").classList.remove("show"); } });
     $("#fStatus").addEventListener("change", function () { const o = this.value === OTHER_VAL; $("#customStatusWrap").classList.toggle("show",o); if (o) setTimeout(()=>$("#fCustomStatus").focus(),50); else $("#fCustomStatus").value=""; });
 
+    /* Preset Document Name Chips */
+    $("#presetChips").addEventListener("click", e => {
+      const chip = e.target.closest("[data-doc-preset]");
+      if (!chip) return;
+      $$(".preset-chip").forEach(x => x.classList.remove("active"));
+      chip.classList.add("active");
+      $("#docNameInput").value = chip.dataset.docPreset;
+    });
+
+    /* Upload Document to Firebase */
+    $("#docUploadForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!detailId || !activeModule) return;
+      const mod = MODULES[activeModule];
+      const docName = $("#docNameInput").value.trim();
+      const file = $("#docFileInput").files[0];
+      if (!docName || !file) return toast("Document name aur file dono chuno");
+
+      const btn = $("#docUploadBtn");
+      btn.disabled = true; btn.textContent = "Uploading...";
+      try {
+        let ext = detectExt(file);
+        let mimeType = file.type || "";
+        let dataUrl = null;
+        let downloadUrl = null;
+        let sizeBytes = file.size;
+
+        if (mimeType.startsWith("image/") && file.size > 450 * 1024) {
+          dataUrl = await compressImageIfNeeded(file);
+          ext = "jpg";
+          mimeType = "image/jpeg";
+          sizeBytes = Math.round((dataUrl.length * 3) / 4);
+        } else {
+          dataUrl = await readAsDataURL(file);
+        }
+
+        if (dataUrl && dataUrl.length <= 920000) {
+          await addDoc(collection(db, "customer_documents"), {
+            customerId: detailId, moduleId: activeModule, docName, fileName: file.name,
+            ext, mimeType, sizeBytes, storageType: "firestore", dataUrl,
+            uploadedByUid: currentUser.uid, uploadedByName: currentProfile.name,
+            uploadedAt: new Date().toISOString(), serverAt: serverTimestamp()
+          });
+        } else {
+          // Larger files (>680KB) use Firebase Storage
+          const path = `customer_docs/${activeModule}/${detailId}/${Date.now()}_${slugify(docName)}.${ext}`;
+          const ref = sRef(storage, path);
+          await uploadBytes(ref, file);
+          downloadUrl = await getDownloadURL(ref);
+          await addDoc(collection(db, "customer_documents"), {
+            customerId: detailId, moduleId: activeModule, docName, fileName: file.name,
+            ext, mimeType, sizeBytes: file.size, storageType: "storage", downloadUrl,
+            uploadedByUid: currentUser.uid, uploadedByName: currentProfile.name,
+            uploadedAt: new Date().toISOString(), serverAt: serverTimestamp()
+          });
+        }
+
+        $("#docUploadForm").reset();
+        $$(".preset-chip").forEach(x => x.classList.remove("active"));
+        toast(`${docName} upload ho gaya ✅`);
+        logActivity(`Uploaded doc (${docName})`, mod);
+      } catch (err) {
+        toast(file.size > 700000 ? "File 680KB se badi hai — chhoti PDF/Photo daalein ya Firebase Storage enable karein." : ("Upload error: " + err.message));
+      } finally {
+        btn.disabled = false; btn.textContent = "⬆ Upload Document to Firebase";
+      }
+    });
+
+    /* Download / Delete / Preview inside Detail Modal */
+    $("#detailDocsList").addEventListener("click", async e => {
+      const dlBtn = e.target.closest("[data-dl-doc]");
+      if (dlBtn) {
+        const d = allDocs.find(x => x.id === dlBtn.dataset.dlDoc);
+        if (d) downloadCustomerDoc(d);
+        return;
+      }
+      const delBtn = e.target.closest("[data-del-doc]");
+      if (delBtn) {
+        if (!confirm("Ye document delete karna hai?")) return;
+        try { await deleteDoc(doc(db, "customer_documents", delBtn.dataset.delDoc)); toast("Document delete ho gaya"); }
+        catch (err) { toast("Delete error: " + err.message); }
+        return;
+      }
+      const pvImg = e.target.closest("[data-preview-doc]");
+      if (pvImg) {
+        const d = allDocs.find(x => x.id === pvImg.dataset.previewDoc);
+        if (!d) return;
+        $("#previewTitle").textContent = d.docName;
+        $("#previewImg").src = d.dataUrl || d.downloadUrl;
+        $("#previewOverlay").classList.add("show");
+      }
+    });
+
+    /* SAVE CUSTOMER (NO MANDATORY FIELDS) */
     $("#form").addEventListener("submit", async function (e) {
       e.preventDefault(); if (!activeModule) return;
-      const mod = MODULES[activeModule], name = $("#fName").value.trim(), mobile = $("#fMobile").value.trim();
+      const mod = MODULES[activeModule];
+      const name = $("#fName").value.trim() || "Unnamed Customer";
+      const mobile = $("#fMobile").value.trim();
+      const address = $("#fAddress").value.trim();
       const f1 = ($("#fField1")?.value||"").trim(), f2 = ($("#fField2")?.value||"").trim(), typeVal = $("#fType")?$("#fType").value:"", note = $("#fNote").value.trim(), dateVal = $("#fDate").value;
       let status = $("#fStatus").value;
-      if (status === OTHER_VAL) { status = $("#fCustomStatus").value.trim(); if (!status) return toast("Custom status likho"); }
-      if (name.length < 2) return toast("Name sahi se likho");
-      if (!f1) return toast(`${mod.primaryField.label.replace(" *","")} daalo`);
-      if (mod.secondaryField && !f2) return toast(`${mod.secondaryField.label.replace(" *","")} daalo`);
-      if (!/^[0-9]{10}$/.test(mobile)) return toast("Mobile 10 digit ka hona chahiye");
+      if (status === OTHER_VAL) { status = $("#fCustomStatus").value.trim() || "Pending"; }
       let created = dateVal ? (dateVal === toDateInput(new Date()) ? new Date() : new Date(dateVal+"T12:00:00")) : new Date();
       if (isNaN(created)) created = new Date();
 
       const btn = $("#saveBtn"); btn.disabled = true; btn.textContent = "Saving...";
-      const payload = { name, mobile, note, createdAt: created.toISOString(), updatedByName: currentProfile.name, updatedAt: serverTimestamp() };
+      const payload = { name, mobile, address, note, createdAt: created.toISOString(), updatedByName: currentProfile.name, updatedAt: serverTimestamp() };
       payload[mod.primaryField.key] = f1; if (mod.secondaryField) payload[mod.secondaryField.key] = f2; if (mod.hasType) payload.type = typeVal;
       try {
         if (editingId) {
@@ -418,12 +803,17 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     $("#list").addEventListener("click", async function (e) {
       const btn = e.target.closest("[data-act]"); if (!btn || btn.dataset.act === "status" || !activeModule) return;
       const mod = MODULES[activeModule], id = btn.closest(".card")?.dataset.id; if (!id) return;
+      if (btn.dataset.act === "detail") openDetailModal(id);
       if (btn.dataset.act === "edit") openModal(id);
       if (btn.dataset.act === "del") {
-        if (!confirm(`Pakka delete karna hai? Ye sabhi users ke liye ${mod.short} se delete ho jayega.`)) return;
+        if (!confirm(`Pakka delete karna hai? Ye sabhi users ke liye ${mod.short} aur iske documents delete ho jayenge.`)) return;
         try {
           const target = (dataStore[activeModule]||[]).find(x => x.id === id);
-          await deleteDoc(doc(db, mod.col, id)); toast("Delete ho gaya"); logActivity(`Deleted ${mod.short}: ${target?target.name:id}`, mod);
+          await deleteDoc(doc(db, mod.col, id));
+          // Clean up customer documents
+          const docsToDelete = allDocs.filter(d => d.customerId === id);
+          await Promise.all(docsToDelete.map(d => deleteDoc(doc(db, "customer_documents", d.id)).catch(()=>{})));
+          toast("Delete ho gaya"); logActivity(`Deleted ${mod.short}: ${target?target.name:id}`, mod);
         } catch (err) { toast("Delete error: " + err.message); }
       }
     });
@@ -437,7 +827,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
           $("#migrateBtn").disabled = true; $("#migrateBtn").textContent = "Uploading...";
           try {
             for (const x of arr) {
-              await addDoc(collection(db,"bses_customers"), { name:x.name||"Customer", mobile:x.mobile||"", ca:x.ca||"", type:x.type||"New Connection", status:x.status||"Pending", note:x.note||"", createdAt:x.createdAt||new Date().toISOString(), statusChangedAt:x.statusChangedAt||x.createdAt||new Date().toISOString(), addedByUid:currentUser.uid, addedByName:currentProfile.name+" (Imported)", updatedByName:currentProfile.name, updatedAt:serverTimestamp() });
+              await addDoc(collection(db,"bses_customers"), { name:x.name||"Customer", mobile:x.mobile||"", address:x.address||"", ca:x.ca||"", type:x.type||"New Connection", status:x.status||"Pending", note:x.note||"", createdAt:x.createdAt||new Date().toISOString(), statusChangedAt:x.statusChangedAt||x.createdAt||new Date().toISOString(), addedByUid:currentUser.uid, addedByName:currentProfile.name+" (Imported)", updatedByName:currentProfile.name, updatedAt:serverTimestamp() });
             }
             localStorage.removeItem(OLD_BSES_LOCAL_KEY); $("#migrateBar").classList.add("hidden"); toast(`${arr.length} records upload ho gaye ✅`);
           } catch (err) { toast("Upload failed: " + err.message); $("#migrateBtn").disabled = false; }
@@ -462,14 +852,33 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       $("#guardScreen").classList.add("hidden"); $("#appWrap").classList.remove("hidden");
       $("#syncUserLine").textContent = `☁ Live Firebase Sync • Logged in: ${profile.name}`;
       bindUI(); openModule(null);
+
       MODULE_ORDER.forEach(modId => {
         const mod = MODULES[modId];
         unsubs.push(onSnapshot(collection(db, mod.col), qSnap => {
           dataStore[modId] = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (activeModule === modId) renderWorkspace();
-          else if (!activeModule) renderPicker();
+          if (activeModule === modId) {
+            renderWorkspace();
+            if (detailId) {
+              const cur = dataStore[modId].find(x => x.id === detailId);
+              if (cur) openDetailModal(detailId);
+            }
+          } else if (!activeModule) {
+            renderPicker();
+          }
         }, err => toast(`${mod.short} Rule Error: ${err.code}`)));
       });
+
+      unsubs.push(onSnapshot(collection(db, "customer_documents"), qSnap => {
+        allDocs = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (activeModule) {
+          renderWorkspace();
+          if (detailId) {
+            const cur = (dataStore[activeModule] || []).find(x => x.id === detailId);
+            if (cur) renderDetailDocs(cur);
+          }
+        }
+      }, err => toast("customer_documents Rule Error: Publish Step 1 Rules")));
     } catch (err) {
       $("#guardSpinner").classList.add("hidden"); $("#guardTitle").textContent = "Connection Error"; $("#guardMsg").textContent = err.message; $("#guardBackBtn").classList.remove("hidden");
     }
