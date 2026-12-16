@@ -79,7 +79,6 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .modal-foot{padding:12px 18px 16px;display:flex;gap:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line)}.modal-foot .btn{flex:1}
 .custom-status-wrap{display:none;margin-top:8px}.custom-status-wrap.show{display:block}
-/* DETAIL & DOCS */
 .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#f8fafd;border:1px solid var(--line);border-radius:14px;padding:14px}
 .detail-item{font-size:13px}.detail-item small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:2px}.detail-item b{word-break:break-word}
 .detail-full{grid-column:1 / -1}
@@ -155,7 +154,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   </main>
 </div>
 
-<!-- ADD / EDIT CUSTOMER MODAL (NO MANDATORY FIELDS) -->
+<!-- ADD / EDIT MODAL -->
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="modal-head"><h2 id="modalTitle">Add Record</h2><button class="close-x" id="closeModal" type="button">✕</button></div>
@@ -178,7 +177,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   </div>
 </div>
 
-<!-- CUSTOMER FULL PROFILE & DOCUMENTS MODAL -->
+<!-- CUSTOMER DETAIL & DOCUMENTS MODAL -->
 <div class="overlay" id="detailOverlay">
   <div class="modal wide">
     <div class="modal-head">
@@ -196,7 +195,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 
       <div class="doc-box">
         <h3>
-          <span>📂 Customer Documents (Upload &amp; Download)</span>
+          <span>📂 Customer Documents (Max 10 MB)</span>
           <small id="docCountBadge" style="font-size:12px;color:var(--muted);font-weight:600;">0 files</small>
         </h3>
         <div class="preset-chips" id="presetChips">
@@ -211,15 +210,15 @@ main{max-width:1100px;margin:0 auto;padding:16px}
         <form id="docUploadForm" style="display:grid;gap:10px;">
           <div class="row2">
             <div class="field">
-              <label>Document Name (e.g. Adhar, Sign, Electric Bill)</label>
+              <label>Document Name (e.g. Adhar, Sign, Complete Chain)</label>
               <input id="docNameInput" type="text" placeholder="Document ka naam likho..." required>
             </div>
             <div class="field">
-              <label>Select File (Photo / PDF / Word)</label>
+              <label>Select File (Photo / PDF / Word — Max 10 MB)</label>
               <input id="docFileInput" type="file" accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="padding:8px;" required>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary" id="docUploadBtn">⬆ Upload Document to Firebase</button>
+          <button type="submit" class="btn btn-primary" id="docUploadBtn">⬆ Upload Document (Max 10 MB)</button>
         </form>
 
         <div class="doc-list" id="detailDocsList"></div>
@@ -228,7 +227,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   </div>
 </div>
 
-<!-- FULL PHOTO PREVIEW MODAL -->
+<!-- PHOTO PREVIEW MODAL -->
 <div class="overlay" id="previewOverlay">
   <div class="modal" style="max-width:720px;">
     <div class="modal-head">
@@ -246,8 +245,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-  import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+  import { getFirestore, collection, doc, getDoc, getDocs, query, where, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAeqmNFReoj3hkQYpI3gvrGYlWZH8r_fE0",
@@ -262,7 +260,9 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
-  const storage = getStorage(app);
+
+  const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB Hard Limit
+  const CHUNK_CHARS = 650000;              // ~650KB string per Firestore doc (safe under 1MB limit)
 
   const MODULES = {
     elpc: {
@@ -320,6 +320,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   const fmtDateTime = iso => { const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) + ", " + d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}); };
   const toDateInput = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   const slugify = s => String(s || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "file";
+  const fmtSize = b => !b ? "" : (b >= 1024 * 1024 ? (b / (1024 * 1024)).toFixed(2) + " MB" : Math.round(b / 1024) + " KB");
   const timeAgo = iso => {
     const d = new Date(iso); if (isNaN(d)) return "—";
     const diff = Date.now() - d.getTime(); if (diff < 60000) return "abhi abhi";
@@ -331,7 +332,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   };
 
   let toastTimer;
-  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3000); }
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3200); }
   async function logActivity(action, mod) {
     if (!currentUser || !currentProfile) return;
     try { await addDoc(collection(db,"logs"), { userId: currentUser.uid, userName: currentProfile.name, userEmail: currentProfile.email, versionId: "v7", toolName: mod ? `Customer Tracker (${mod.short})` : "Customer Tracker", action, createdAt: serverTimestamp() }); } catch {}
@@ -432,9 +433,6 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 
   function setTab(t) { activeTab = t; $$(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t)); renderWorkspace(); }
 
-  /* =========================================================================
-     ADD / EDIT MODAL (ZERO MANDATORY FIELDS)
-  ========================================================================= */
   function openModal(id) {
     if (!activeModule) return;
     const mod = MODULES[activeModule], c = id ? (dataStore[activeModule]||[]).find(x => x.id === id) : null;
@@ -459,16 +457,11 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   }
   function closeModal() { $("#overlay").classList.remove("show"); editingId = null; }
 
-  /* =========================================================================
-     CUSTOMER COMPLETE DETAILS & DOCUMENTS MODAL
-  ========================================================================= */
   function openDetailModal(id) {
     if (!activeModule) return;
-    const mod = MODULES[activeModule];
-    const c = (dataStore[activeModule] || []).find(x => x.id === id);
+    const mod = MODULES[activeModule], c = (dataStore[activeModule] || []).find(x => x.id === id);
     if (!c) return;
     detailId = id;
-
     $("#detailName").textContent = c.name || "Unnamed Customer";
     $("#detailSub").textContent = `${mod.title} • Added ${fmtDate(c.createdAt)}`;
 
@@ -478,11 +471,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       <div class="detail-item"><small>Mobile Number</small><b>${esc(c.mobile || "—")}</b></div>
       <div class="detail-item"><small>${esc(mod.primaryField.label)}</small><b>${esc(getPrimaryVal(c, mod))}</b></div>
     `;
-    if (mod.secondaryField) {
-      infoHtml += `<div class="detail-item"><small>${esc(mod.secondaryField.label)}</small><b>${esc(c[mod.secondaryField.key] || "—")}</b></div>`;
-    } else if (mod.hasType) {
-      infoHtml += `<div class="detail-item"><small>Service Type</small><b>${esc(c.type || "—")}</b></div>`;
-    }
+    if (mod.secondaryField) infoHtml += `<div class="detail-item"><small>${esc(mod.secondaryField.label)}</small><b>${esc(c[mod.secondaryField.key] || "—")}</b></div>`;
+    else if (mod.hasType) infoHtml += `<div class="detail-item"><small>Service Type</small><b>${esc(c.type || "—")}</b></div>`;
     infoHtml += `
       <div class="detail-item"><small>Added By</small><b>${esc(c.addedByName || "—")}</b></div>
       <div class="detail-item detail-full"><small>Address</small><b>${esc(c.address || "Address abhi add nahi hua (Edit Info se add karein)")}</b></div>
@@ -492,14 +482,12 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     renderDetailDocs(c);
     $("#detailOverlay").classList.add("show");
   }
-
   function closeDetailModal() { $("#detailOverlay").classList.remove("show"); detailId = null; }
 
   function docIcon(d) {
     if ((d.mimeType || "").startsWith("image/") || ["jpg","jpeg","png","webp"].includes(d.ext)) {
       if (d.dataUrl) return `<img class="doc-thumb" src="${d.dataUrl}" data-preview-doc="${esc(d.id)}" alt="doc"/>`;
-      if (d.downloadUrl) return `<img class="doc-thumb" src="${esc(d.downloadUrl)}" data-preview-doc="${esc(d.id)}" alt="doc"/>`;
-      return `<div class="doc-thumb">🖼️</div>`;
+      return `<div class="doc-thumb" data-preview-doc="${esc(d.id)}" title="Click to preview">🖼️</div>`;
     }
     if (d.ext === "pdf" || (d.mimeType || "").includes("pdf")) return `<div class="doc-thumb">📕</div>`;
     if (["doc","docx"].includes(d.ext) || (d.mimeType || "").includes("word")) return `<div class="doc-thumb">📘</div>`;
@@ -507,26 +495,21 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   }
 
   function renderDetailDocs(c) {
-    const docs = allDocs.filter(d => d.customerId === c.id)
-      .sort((a, b) => new Date(b.uploadedAt || 0) - new Date(a.uploadedAt || 0));
+    const docs = allDocs.filter(d => d.customerId === c.id).sort((a,b) => new Date(b.uploadedAt||0) - new Date(a.uploadedAt||0));
     $("#docCountBadge").textContent = `${docs.length} file${docs.length === 1 ? "" : "s"}`;
-
     if (!docs.length) {
-      $("#detailDocsList").innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;padding:18px;background:#fff;border:1px dashed var(--line);border-radius:10px;">Abhi koi document upload nahi hua hai. Upar se Aadhaar, Photo, Complete Chain, Sign ya Electric Bill upload karein.</div>`;
+      $("#detailDocsList").innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;padding:18px;background:#fff;border:1px dashed var(--line);border-radius:10px;">Abhi koi document upload nahi hua hai. Upar se Aadhaar, Photo, Complete Chain, Sign ya Electric Bill (10 MB tak) upload karein.</div>`;
       return;
     }
-
     $("#detailDocsList").innerHTML = docs.map(d => {
-      const custName = c.name || "customer";
-      const dlName = `${slugify(custName)}-${slugify(d.docName)}.${d.ext || "file"}`;
-      const kb = d.sizeBytes ? Math.round(d.sizeBytes / 1024) + " KB" : "";
+      const dlName = `${slugify(c.name || "customer")}-${slugify(d.docName)}.${d.ext || "file"}`;
       return `
         <div class="doc-item">
           <div class="doc-left">
             ${docIcon(d)}
             <div class="doc-meta">
               <strong>${esc(d.docName)}</strong>
-              <small>${esc(dlName)} ${kb ? "• " + kb : ""} • ${fmtDateTime(d.uploadedAt)}</small>
+              <small>${esc(dlName)} ${d.sizeBytes ? "• " + fmtSize(d.sizeBytes) : ""} • ${fmtDateTime(d.uploadedAt)}</small>
             </div>
           </div>
           <div class="doc-actions">
@@ -539,7 +522,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   }
 
   /* =========================================================================
-     IMAGE COMPRESSION + SMART UPLOAD (FIRESTORE <= 680KB, STORAGE FALLBACK)
+     FILE READING, IMAGE COMPRESSION & FIRESTORE CHUNKING (UP TO 10 MB)
   ========================================================================= */
   function readAsDataURL(file) {
     return new Promise((res, rej) => {
@@ -550,10 +533,9 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     });
   }
 
-  function compressImageIfNeeded(file) {
+  function compressImage(file) {
     return new Promise((res, rej) => {
-      const img = new Image();
-      const url = URL.createObjectURL(file);
+      const img = new Image(), url = URL.createObjectURL(file);
       img.onload = () => {
         URL.revokeObjectURL(url);
         const MAX = 1500;
@@ -565,8 +547,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
         const canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
         res(canvas.toDataURL("image/jpeg", 0.80));
       };
@@ -588,27 +569,50 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     return rawExt || "bin";
   }
 
-  async function downloadCustomerDoc(docItem) {
+  function dataUrlToBlob(dataUrl, fallbackMime) {
+    const parts = dataUrl.split(",");
+    const mimeMatch = parts[0].match(/:(.*?);/);
+    const mime = (mimeMatch && mimeMatch[1]) || fallbackMime || "application/octet-stream";
+    const bstr = atob(parts[1]);
+    let n = bstr.length;
+    const u8 = new Uint8Array(n);
+    while (n--) u8[n] = bstr.charCodeAt(n);
+    return new Blob([u8], { type: mime });
+  }
+
+  async function reconstructDataUrl(docItem) {
+    if (docItem.dataUrl) return docItem.dataUrl;
+    const snap = await getDocs(query(collection(db, "customer_document_chunks"), where("parentId", "==", docItem.id)));
+    const chunks = snap.docs.map(d => d.data()).sort((a, b) => a.index - b.index);
+    if (!chunks.length) throw new Error("File chunks missing in database");
+    return chunks.map(c => c.data).join("");
+  }
+
+  async function downloadCustomerDoc(docItem, btnEl) {
     const c = (dataStore[activeModule] || []).find(x => x.id === docItem.customerId) || { name: "customer" };
     const filename = `${slugify(c.name || "customer")}-${slugify(docItem.docName)}.${docItem.ext || "file"}`;
+    const oldTxt = btnEl ? btnEl.textContent : "";
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "Loading..."; }
     try {
-      const src = docItem.dataUrl || docItem.downloadUrl;
-      if (!src) return toast("File data missing");
-      const resp = await fetch(src);
-      const blob = await resp.blob();
+      const dataUrl = await reconstructDataUrl(docItem);
+      const blob = dataUrlToBlob(dataUrl, docItem.mimeType);
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
       toast(`Downloading ${filename} ✅`);
-    } catch {
-      if (docItem.downloadUrl) window.open(docItem.downloadUrl, "_blank", "noopener");
-      else toast("Download error");
+    } catch (err) {
+      toast("Download error: " + err.message);
+    } finally {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldTxt; }
     }
+  }
+
+  async function deleteDocAndChunks(docId) {
+    const snap = await getDocs(query(collection(db, "customer_document_chunks"), where("parentId", "==", docId)));
+    await Promise.all(snap.docs.map(d => deleteDoc(doc(db, "customer_document_chunks", d.id)).catch(() => {})));
+    await deleteDoc(doc(db, "customer_documents", docId));
   }
 
   function downloadPDF(mode) {
@@ -655,23 +659,21 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     $("#overlay").addEventListener("click", e => { if (e.target === $("#overlay")) closeModal(); });
     $("#closeDetailModal").addEventListener("click", closeDetailModal);
     $("#detailOverlay").addEventListener("click", e => { if (e.target === $("#detailOverlay")) closeDetailModal(); });
-    $("#closePreviewModal").addEventListener("click", () => $("#previewOverlay").classList.add("hidden") || $("#previewOverlay").classList.remove("show"));
+    $("#closePreviewModal").addEventListener("click", () => $("#previewOverlay").classList.remove("show"));
     $("#previewOverlay").addEventListener("click", e => { if (e.target === $("#previewOverlay")) $("#previewOverlay").classList.remove("show"); });
     $("#detailEditBtn").addEventListener("click", () => { const id = detailId; closeDetailModal(); if (id) openModal(id); });
     $("#pdfAll").addEventListener("click", () => downloadPDF("all")); $("#pdfPending").addEventListener("click", () => downloadPDF("pending"));
     document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); closeDetailModal(); $("#previewOverlay").classList.remove("show"); } });
     $("#fStatus").addEventListener("change", function () { const o = this.value === OTHER_VAL; $("#customStatusWrap").classList.toggle("show",o); if (o) setTimeout(()=>$("#fCustomStatus").focus(),50); else $("#fCustomStatus").value=""; });
 
-    /* Preset Document Name Chips */
     $("#presetChips").addEventListener("click", e => {
-      const chip = e.target.closest("[data-doc-preset]");
-      if (!chip) return;
+      const chip = e.target.closest("[data-doc-preset]"); if (!chip) return;
       $$(".preset-chip").forEach(x => x.classList.remove("active"));
       chip.classList.add("active");
       $("#docNameInput").value = chip.dataset.docPreset;
     });
 
-    /* Upload Document to Firebase */
+    /* UPLOAD DOCUMENT UP TO 10 MB (AUTO CHUNKING IN FIRESTORE) */
     $("#docUploadForm").addEventListener("submit", async e => {
       e.preventDefault();
       if (!detailId || !activeModule) return;
@@ -680,82 +682,98 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       const file = $("#docFileInput").files[0];
       if (!docName || !file) return toast("Document name aur file dono chuno");
 
+      if (file.size > MAX_FILE_BYTES) {
+        toast(`File ${fmtSize(file.size)} ki hai — 10 MB se badi file upload nahi ho sakti!`);
+        return;
+      }
+
       const btn = $("#docUploadBtn");
-      btn.disabled = true; btn.textContent = "Uploading...";
+      btn.disabled = true; btn.textContent = "Preparing file...";
       try {
         let ext = detectExt(file);
         let mimeType = file.type || "";
         let dataUrl = null;
-        let downloadUrl = null;
         let sizeBytes = file.size;
 
         if (mimeType.startsWith("image/") && file.size > 450 * 1024) {
-          dataUrl = await compressImageIfNeeded(file);
-          ext = "jpg";
-          mimeType = "image/jpeg";
+          btn.textContent = "Compressing photo...";
+          dataUrl = await compressImage(file);
+          ext = "jpg"; mimeType = "image/jpeg";
           sizeBytes = Math.round((dataUrl.length * 3) / 4);
         } else {
           dataUrl = await readAsDataURL(file);
         }
 
-        if (dataUrl && dataUrl.length <= 920000) {
+        if (dataUrl.length <= 750000) {
+          btn.textContent = "Uploading...";
           await addDoc(collection(db, "customer_documents"), {
             customerId: detailId, moduleId: activeModule, docName, fileName: file.name,
-            ext, mimeType, sizeBytes, storageType: "firestore", dataUrl,
+            ext, mimeType, sizeBytes, chunked: false, dataUrl,
             uploadedByUid: currentUser.uid, uploadedByName: currentProfile.name,
             uploadedAt: new Date().toISOString(), serverAt: serverTimestamp()
           });
         } else {
-          // Larger files (>680KB) use Firebase Storage
-          const path = `customer_docs/${activeModule}/${detailId}/${Date.now()}_${slugify(docName)}.${ext}`;
-          const ref = sRef(storage, path);
-          await uploadBytes(ref, file);
-          downloadUrl = await getDownloadURL(ref);
-          await addDoc(collection(db, "customer_documents"), {
+          const totalChunks = Math.ceil(dataUrl.length / CHUNK_CHARS);
+          const docRef = await addDoc(collection(db, "customer_documents"), {
             customerId: detailId, moduleId: activeModule, docName, fileName: file.name,
-            ext, mimeType, sizeBytes: file.size, storageType: "storage", downloadUrl,
+            ext, mimeType, sizeBytes, chunked: true, totalChunks,
             uploadedByUid: currentUser.uid, uploadedByName: currentProfile.name,
             uploadedAt: new Date().toISOString(), serverAt: serverTimestamp()
           });
+
+          for (let i = 0; i < totalChunks; i += 4) {
+            const batch = [];
+            for (let j = i; j < Math.min(i + 4, totalChunks); j++) {
+              const slice = dataUrl.slice(j * CHUNK_CHARS, (j + 1) * CHUNK_CHARS);
+              batch.push(addDoc(collection(db, "customer_document_chunks"), {
+                parentId: docRef.id, index: j, data: slice
+              }));
+            }
+            await Promise.all(batch);
+            const pct = Math.min(100, Math.round(((i + batch.length) / totalChunks) * 100));
+            btn.textContent = `Uploading... ${pct}%`;
+          }
         }
 
         $("#docUploadForm").reset();
         $$(".preset-chip").forEach(x => x.classList.remove("active"));
-        toast(`${docName} upload ho gaya ✅`);
+        toast(`${docName} (${fmtSize(sizeBytes)}) upload ho gaya ✅`);
         logActivity(`Uploaded doc (${docName})`, mod);
       } catch (err) {
-        toast(file.size > 700000 ? "File 680KB se badi hai — chhoti PDF/Photo daalein ya Firebase Storage enable karein." : ("Upload error: " + err.message));
+        toast("Upload error: " + err.message);
       } finally {
-        btn.disabled = false; btn.textContent = "⬆ Upload Document to Firebase";
+        btn.disabled = false; btn.textContent = "⬆ Upload Document (Max 10 MB)";
       }
     });
 
-    /* Download / Delete / Preview inside Detail Modal */
     $("#detailDocsList").addEventListener("click", async e => {
       const dlBtn = e.target.closest("[data-dl-doc]");
       if (dlBtn) {
         const d = allDocs.find(x => x.id === dlBtn.dataset.dlDoc);
-        if (d) downloadCustomerDoc(d);
+        if (d) downloadCustomerDoc(d, dlBtn);
         return;
       }
       const delBtn = e.target.closest("[data-del-doc]");
       if (delBtn) {
         if (!confirm("Ye document delete karna hai?")) return;
-        try { await deleteDoc(doc(db, "customer_documents", delBtn.dataset.delDoc)); toast("Document delete ho gaya"); }
-        catch (err) { toast("Delete error: " + err.message); }
+        delBtn.disabled = true;
+        try { await deleteDocAndChunks(delBtn.dataset.delDoc); toast("Document delete ho gaya"); }
+        catch (err) { toast("Delete error: " + err.message); delBtn.disabled = false; }
         return;
       }
       const pvImg = e.target.closest("[data-preview-doc]");
       if (pvImg) {
         const d = allDocs.find(x => x.id === pvImg.dataset.previewDoc);
         if (!d) return;
-        $("#previewTitle").textContent = d.docName;
-        $("#previewImg").src = d.dataUrl || d.downloadUrl;
-        $("#previewOverlay").classList.add("show");
+        try {
+          const url = await reconstructDataUrl(d);
+          $("#previewTitle").textContent = d.docName;
+          $("#previewImg").src = url;
+          $("#previewOverlay").classList.add("show");
+        } catch (err) { toast("Preview error: " + err.message); }
       }
     });
 
-    /* SAVE CUSTOMER (NO MANDATORY FIELDS) */
     $("#form").addEventListener("submit", async function (e) {
       e.preventDefault(); if (!activeModule) return;
       const mod = MODULES[activeModule];
@@ -810,9 +828,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
         try {
           const target = (dataStore[activeModule]||[]).find(x => x.id === id);
           await deleteDoc(doc(db, mod.col, id));
-          // Clean up customer documents
           const docsToDelete = allDocs.filter(d => d.customerId === id);
-          await Promise.all(docsToDelete.map(d => deleteDoc(doc(db, "customer_documents", d.id)).catch(()=>{})));
+          await Promise.all(docsToDelete.map(d => deleteDocAndChunks(d.id).catch(()=>{})));
           toast("Delete ho gaya"); logActivity(`Deleted ${mod.short}: ${target?target.name:id}`, mod);
         } catch (err) { toast("Delete error: " + err.message); }
       }
