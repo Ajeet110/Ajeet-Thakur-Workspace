@@ -12,7 +12,7 @@
 body{font-family:'Segoe UI',system-ui,-apple-system,'Noto Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 .hidden{display:none !important}
 .guard-screen{min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center}
-.guard-card{max-width:440px;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.guard-card{max-width:460px;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
 .spinner{width:38px;height:38px;margin:0 auto 12px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .topbar{background:linear-gradient(135deg,var(--accent),var(--accent2) 65%,#0d9488);color:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(11,78,162,.24);position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px;flex:none}
@@ -110,9 +110,13 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 <div id="guardScreen" class="guard-screen">
   <div class="guard-card">
     <div class="spinner" id="guardSpinner"></div>
+    <div id="guardEmoji" class="hidden" style="font-size:44px;margin-bottom:8px;">🔧</div>
     <h3 id="guardTitle" style="margin:0 0 8px;">Firebase se connect ho raha hai...</h3>
     <p id="guardMsg" style="margin:0 0 18px;color:var(--muted);font-size:14px;">Customer Tracker live data load ho raha hai.</p>
-    <a href="../index.html" id="guardBackBtn" class="btn btn-primary hidden">← Workshop par Wapas Jaayein</a>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" id="guardBackBtn" class="btn btn-primary hidden">← Workshop par Wapas Jaayein</button>
+      <button type="button" id="guardAdminBypassBtn" class="btn btn-ghost hidden">👁 Admin Preview</button>
+    </div>
   </div>
 </div>
 
@@ -124,7 +128,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     </div>
     <div class="top-right">
       <button type="button" class="today-chip hidden" id="backToCardsBtn">⊞ All 4 Options</button>
-      <a class="today-chip" href="../index.html">← Workshop</a>
+      <button type="button" class="today-chip" id="workshopBackLink">← Workshop</button>
       <div class="today-chip" id="todayChip">📅</div>
     </div>
   </header>
@@ -138,9 +142,10 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 
     <section id="moduleWorkspace" class="hidden">
       <div class="switch-bar"><div class="switch-pills" id="modSwitchBar"></div></div>
-      <a class="quick-btn" id="quickBtn" href="#" target="_blank" rel="noopener">
+      <!-- target="_top" keeps external portal on the SAME single browser tab -->
+      <a class="quick-btn" id="quickBtn" href="#" target="_top">
         <span class="q-ico" id="quickIco">⚡</span>
-        <span><b id="quickTitle">Portal Kholo</b><small id="quickSub">Official portal</small></span>
+        <span><b id="quickTitle">Portal Kholo</b><small id="quickSub">Official portal (Same Tab)</small></span>
         <span class="arrow">→</span>
       </a>
       <section class="stats">
@@ -317,7 +322,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   const MODULE_ORDER = ["elpc","dda","igl","djb"], OTHER_VAL = "__other__", OLD_BSES_LOCAL_KEY = "bses_tracker_v1";
   const dataStore = { elpc:[], dda:[], igl:[], djb:[] };
   let allDocs = [], activeModule = null, activeTab = "pending", editingId = null, detailId = null;
-  let currentUser = null, currentProfile = null, unsubs = [], uiBound = false;
+  let currentUser = null, currentProfile = null, unsubs = [], dataUnsubs = [], uiBound = false;
+  let siteMaint = false, siteMaintMsg = "", toolMaint = false, adminBypassed = false, accessDenied = false;
 
   const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -342,6 +348,14 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     if (day < 30) return day + " din pehle";
     const mo = Math.floor(day/30); return mo < 12 ? mo + " mahine pehle" : Math.floor(mo/12) + " saal pehle";
   };
+
+  function goBackToWorkshop() {
+    if (window.self !== window.top) {
+      window.parent.postMessage({ type: "ATW_CLOSE_STUDIO" }, window.location.origin);
+    } else {
+      window.location.replace("../index.html");
+    }
+  }
 
   let toastTimer;
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3200); }
@@ -641,7 +655,6 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     toast(`${mod.short} Data Sheet download ho gaya ✅`);
   }
 
-  /* FIXED PDF: FULL MULTI-LINE WRAPPING FOR STATUS & ALL FIELDS (NO CUTTING!) */
   function downloadPDF(mode) {
     if (!activeModule) return;
     const mod = MODULES[activeModule], items = dataStore[activeModule] || [];
@@ -666,7 +679,6 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       const addrNote = [c.address ? "Addr: "+c.address : "", c.note || ""].filter(Boolean).join(" | ") || "-";
       const row = { "#":String(i+1), name:c.name||"-", mobile:c.mobile||"-", f1:getPrimaryVal(c,mod), f2:mod.secondaryField?(c[mod.secondaryField.key]||"-"):"-", type:c.type||"-", status:c.status||"-", pay:payStr, added:fmtDate(c.createdAt), note:addrNote };
 
-      // Wrap ALL text columns cleanly so Status / Name / ID / Note never get truncated!
       const lines = cols.map(col => {
         const txt = String(row[col.k] || "-");
         const wrapped = docPdf.splitTextToSize(txt, col.w - 3);
@@ -697,6 +709,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   function bindUI() {
     if (uiBound) return; uiBound = true;
     $("#todayChip").textContent = "📅 " + new Date().toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+    $("#workshopBackLink").addEventListener("click", goBackToWorkshop);
+    $("#guardBackBtn").addEventListener("click", goBackToWorkshop);
     $("#backToCardsBtn").addEventListener("click", () => openModule(null));
     $("#cardsPicker").addEventListener("click", e => { const b = e.target.closest("[data-open-mod]"); if (b) openModule(b.dataset.openMod); });
     $("#modSwitchBar").addEventListener("click", e => { const b = e.target.closest("[data-open-mod]"); if (b) openModule(b.dataset.openMod); });
@@ -858,41 +872,117 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     } catch {}
   }
 
+  function clearDataStreams() {
+    dataUnsubs.forEach(fn => { try{ fn(); }catch{} });
+    dataUnsubs = [];
+  }
+
+  function startDataStreams() {
+    if (dataUnsubs.length) return;
+    MODULE_ORDER.forEach(modId => {
+      const mod = MODULES[modId];
+      dataUnsubs.push(onSnapshot(collection(db, mod.col), qSnap => {
+        dataStore[modId] = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (activeModule === modId) {
+          renderWorkspace();
+          if (detailId && dataStore[modId].some(x => x.id === detailId)) openDetailModal(detailId);
+        } else if (!activeModule) { renderPicker(); }
+      }, err => toast(`${mod.short} Rule Error: ${err.code}`)));
+    });
+
+    dataUnsubs.push(onSnapshot(collection(db, "customer_documents"), qSnap => {
+      allDocs = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (activeModule) {
+        renderWorkspace();
+        if (detailId) { const cur = (dataStore[activeModule] || []).find(x => x.id === detailId); if (cur) renderDetailDocs(cur); }
+      }
+    }, err => toast("customer_documents Rule Error: " + err.code)));
+  }
+
+  function evaluateGate() {
+    if (accessDenied) return;
+    const isAdmin = currentProfile?.role === "admin";
+    const locked = (siteMaint || toolMaint) && !(isAdmin && adminBypassed);
+
+    if (locked) {
+      clearDataStreams();
+      closeModal(); closeDetailModal(); $("#previewOverlay").classList.remove("show");
+      $("#appWrap").classList.add("hidden");
+      $("#guardScreen").classList.remove("hidden");
+      $("#guardSpinner").classList.add("hidden");
+      $("#guardEmoji").classList.remove("hidden");
+      $("#guardTitle").style.color = "#d97706";
+      $("#guardTitle").textContent = siteMaint ? "Site Under Maintenance" : "Customer Tracker (V7) Under Maintenance";
+      $("#guardMsg").textContent = siteMaint
+        ? (siteMaintMsg || "Poori website abhi maintenance par hai. Kripya kuch der baad dobara try karein.")
+        : "Admin ne Customer Tracker (V7) ko abhi maintenance par rakha hai. Kripya baad mein try karein.";
+      $("#guardBackBtn").classList.remove("hidden");
+      $("#guardAdminBypassBtn").classList.toggle("hidden", !isAdmin);
+      return;
+    }
+
+    $("#guardScreen").classList.add("hidden");
+    $("#appWrap").classList.remove("hidden");
+    startDataStreams();
+  }
+
   onAuthStateChanged(auth, async fbUser => {
     unsubs.forEach(fn => { try{ fn(); }catch{} }); unsubs = [];
-    if (!fbUser) { window.location.replace("../index.html"); return; }
+    clearDataStreams();
+    if (!fbUser) { goBackToWorkshop(); return; }
     try {
       const snap = await getDoc(doc(db, "users", fbUser.uid));
-      if (!snap.exists() || snap.data().status === "blocked") { window.location.replace("../index.html"); return; }
+      if (!snap.exists() || snap.data().status === "blocked") { goBackToWorkshop(); return; }
       const profile = snap.data();
       const allowed = profile.role === "admin" ? ["v1","v2","v3","v4","v5","v6","v7"] : (Array.isArray(profile.allowedVersions) ? profile.allowedVersions : ["v4"]);
+
+      bindUI();
+      $("#guardAdminBypassBtn").onclick = () => { adminBypassed = true; evaluateGate(); };
+
       if (!allowed.includes("v7")) {
-        $("#guardSpinner").classList.add("hidden"); $("#guardTitle").textContent = "Access Restricted (V7)"; $("#guardTitle").style.color = "#dc2626";
-        $("#guardMsg").textContent = "Aapke account ko Customer Tracker (V7) ki permission nahi hai. Admin se permission maangein."; $("#guardBackBtn").classList.remove("hidden"); return;
+        accessDenied = true;
+        $("#guardSpinner").classList.add("hidden"); $("#guardEmoji").classList.remove("hidden"); $("#guardEmoji").textContent = "🔒";
+        $("#guardTitle").textContent = "Access Restricted (V7)"; $("#guardTitle").style.color = "#dc2626";
+        $("#guardMsg").textContent = "Aapke account ko Customer Tracker (V7) ki permission nahi hai. Admin se permission maangein.";
+        $("#guardBackBtn").classList.remove("hidden"); $("#guardAdminBypassBtn").classList.add("hidden");
+        return;
       }
+
+      accessDenied = false;
       currentUser = fbUser; currentProfile = profile;
-      $("#guardScreen").classList.add("hidden"); $("#appWrap").classList.remove("hidden");
       $("#syncUserLine").textContent = `☁ Live Firebase Sync • Logged in: ${profile.name}`;
-      bindUI(); openModule(null);
 
-      MODULE_ORDER.forEach(modId => {
-        const mod = MODULES[modId];
-        unsubs.push(onSnapshot(collection(db, mod.col), qSnap => {
-          dataStore[modId] = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (activeModule === modId) {
-            renderWorkspace();
-            if (detailId && dataStore[modId].some(x => x.id === detailId)) openDetailModal(detailId);
-          } else if (!activeModule) { renderPicker(); }
-        }, err => toast(`${mod.short} Rule Error: ${err.code}`)));
-      });
+      // Check initial maintenance status BEFORE showing appWrap
+      const [wsSnap, toolSnap] = await Promise.all([
+        getDoc(doc(db, "settings", "workspace")).catch(() => null),
+        getDoc(doc(db, "tools", "v7")).catch(() => null)
+      ]);
+      if (wsSnap && wsSnap.exists()) {
+        siteMaint = Boolean(wsSnap.data().siteMaintenance);
+        siteMaintMsg = wsSnap.data().siteMaintenanceMsg || "";
+      }
+      if (toolSnap && toolSnap.exists()) {
+        toolMaint = toolSnap.data().status === "maintenance";
+      }
 
-      unsubs.push(onSnapshot(collection(db, "customer_documents"), qSnap => {
-        allDocs = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        if (activeModule) {
-          renderWorkspace();
-          if (detailId) { const cur = (dataStore[activeModule] || []).find(x => x.id === detailId); if (cur) renderDetailDocs(cur); }
-        }
-      }, err => toast("customer_documents Rule Error: " + err.code)));
+      openModule(null);
+      evaluateGate();
+
+      // Live maintenance listeners (if site is open, closes instantly!)
+      unsubs.push(
+        onSnapshot(doc(db, "settings", "workspace"), s => {
+          const d = s.exists() ? s.data() : {};
+          siteMaint = Boolean(d.siteMaintenance);
+          siteMaintMsg = d.siteMaintenanceMsg || "";
+          if (!siteMaint && !toolMaint) adminBypassed = false;
+          evaluateGate();
+        }),
+        onSnapshot(doc(db, "tools", "v7"), s => {
+          toolMaint = s.exists() ? (s.data().status === "maintenance") : false;
+          if (!siteMaint && !toolMaint) adminBypassed = false;
+          evaluateGate();
+        })
+      );
     } catch (err) {
       $("#guardSpinner").classList.add("hidden"); $("#guardTitle").textContent = "Connection Error"; $("#guardMsg").textContent = err.message; $("#guardBackBtn").classList.remove("hidden");
     }
