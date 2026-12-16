@@ -56,14 +56,14 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}.tab span{background:rgba(0,0,0,.08);padding:1px 7px;border-radius:999px;font-size:11px}.tab.active span{background:rgba(255,255,255,.25)}
 .pdf-btns{display:flex;gap:8px;flex-wrap:wrap}
 .card{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--line);border-left:5px solid var(--amber);margin-bottom:12px}.card.complete{border-left-color:var(--green)}
-.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.card h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}.card h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .name-btn{border:none;background:none;padding:0;font-family:inherit;font-size:16px;font-weight:800;color:var(--accent);cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:rgba(11,78,162,.35);text-underline-offset:3px}
 .type-tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef4ff;color:#1d4ed8}
 .doc-count-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;cursor:pointer}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}.meta span{display:inline-flex;align-items:center;gap:5px;word-break:break-all;background:#f8fafc;padding:4px 9px;border-radius:8px;border:1px solid var(--line)}
 .pay-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;padding:7px 10px;border-radius:10px;background:#f8fafd;border:1px solid var(--line);font-size:12.5px;font-weight:600}
 .pay-strip .p-due{color:#c62828}.pay-strip .p-paid{color:#0f9d58}
-.status-badge{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.status-badge{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;max-width:100%;word-break:break-word}
 .s-pending{background:#fff4e0;color:#b26a00}.s-blue{background:#e8f1ff;color:#1d4ed8}.s-purple{background:#f3e8ff;color:#6b46c1}.s-red{background:#ffe9e9;color:#c62828}.s-teal{background:#e0f7f4;color:#0f766e}.s-done{background:#e6f7ec;color:#0f9d58}.s-custom{background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0}
 .time-row{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
 .note{margin:10px 0 0;font-size:13px;color:#3d4a5e;background:#f8fafc;padding:9px 11px;border-radius:9px;word-break:break-word}
@@ -229,7 +229,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
         </div>
         <form id="docUploadForm" style="display:grid;gap:10px;">
           <div class="row2">
-            <div class="field"><label>Document Name (e.g. Adhar, Sign, Electric Bill)</label><input id="docNameInput" type="text" placeholder="Document ka naam likho..." required></div>
+            <div class="field"><label>Document Name (e.g. Adhar, Sign, Complete Chain)</label><input id="docNameInput" type="text" placeholder="Document ka naam likho..." required></div>
             <div class="field"><label>Select File (Photo / PDF / Word — Max 10 MB)</label><input id="docFileInput" type="file" accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="padding:8px;" required></div>
           </div>
           <button type="submit" class="btn btn-primary" id="docUploadBtn">⬆ Upload Document (Max 10 MB)</button>
@@ -303,13 +303,13 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       pdfTitle:"IGL Gas Customer Tracker", pdfFilePrefix:"IGL-Gas-"
     },
     djb: {
-      id:"djb", short:"DJB", title:"DJB (Jal Board) Tracker", subtitle:"Delhi Jal Board NRA Number & Water / Sewer Connections",
+      id:"djb", short:"DJB", title:"DJB (Jal Board) Tracker", subtitle:"Delhi Jal Board ARN Number & Water / Sewer Connections",
       icon:"💧", col:"djb_records", c1:"#0369a1", c2:"#06b6d4",
       portalUrl:"https://djb.gov.in/", portalTitle:"DJB Official Portal Kholo", portalSub:"https://djb.gov.in",
-      searchPlaceholder:"Name, NRA number, address ya mobile...", addBtnLabel:"＋ Add DJB Customer",
+      searchPlaceholder:"Name, ARN number, address ya mobile...", addBtnLabel:"＋ Add DJB Customer",
       statuses:["Pending","Site Inspection","Documents Pending","Demand Note / Payment","Connection / Meter Work","Complete"],
       hasType:true, types:["New Water Connection","Mutation / Name Change","Sewer Connection","Meter / Bill Issue","Other"],
-      primaryField:{ key:"nraNo", label:"NRA Number", placeholder:"NRA Number daalo" }, secondaryField:null,
+      primaryField:{ key:"arnNo", altKey:"nraNo", label:"ARN Number", placeholder:"ARN Number daalo" }, secondaryField:null,
       pdfTitle:"DJB Customer Tracker", pdfFilePrefix:"DJB-JalBoard-"
     }
   };
@@ -354,7 +354,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     if (s === "Complete") return "s-done"; if (s === "Pending") return "s-pending";
     if (/visit|survey|inspection|registration/i.test(s)) return "s-blue";
     if (/document/i.test(s)) return "s-purple";
-    if (/payment|demand/i.test(s)) return "s-red";
+    if (/payment|demand|reject/i.test(s)) return "s-red";
     if (/meter|pipe|gis|connection/i.test(s)) return "s-teal";
     return "s-custom";
   }
@@ -451,7 +451,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       const isDone = c.status === "Complete";
       if (activeTab === "pending" ? isDone : !isDone) return false;
       if (!q) return true;
-      return [c.name,c.mobile,c.address,c.type,c.status,c.note,c.addedByName,c.ca,c.caseId,c.gic,c.survey,c.bpNo,c.nraNo].some(v => String(v||"").toLowerCase().includes(q));
+      return [c.name,c.mobile,c.address,c.type,c.status,c.note,c.addedByName,c.ca,c.caseId,c.gic,c.survey,c.bpNo,c.arnNo,c.nraNo].some(v => String(v||"").toLowerCase().includes(q));
     }).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
     $("#list").innerHTML = list.length ? list.map(c => cardHTML(c,mod)).join("") : `<div class="empty"><div class="empty-ico">📭</div><h4>${q?"Kuch nahi mila":`Koi ${esc(mod.short)} record nahi hai`}</h4><p>${q?"Dusra naam ya number try karo.":`Upar "${esc(mod.addBtnLabel)}" dabao aur pehla record add karo.`}</p></div>`;
   }
@@ -603,7 +603,6 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     await deleteDoc(doc(db, "customer_documents", docId));
   }
 
-  /* EXCEL CSV DOWNLOAD (NAME + MOBILE + IDs + PAYMENT DETAILS) */
   function downloadCSVData() {
     if (!activeModule) return;
     const mod = MODULES[activeModule];
@@ -642,6 +641,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     toast(`${mod.short} Data Sheet download ho gaya ✅`);
   }
 
+  /* FIXED PDF: FULL MULTI-LINE WRAPPING FOR STATUS & ALL FIELDS (NO CUTTING!) */
   function downloadPDF(mode) {
     if (!activeModule) return;
     const mod = MODULES[activeModule], items = dataStore[activeModule] || [];
@@ -651,8 +651,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     const { jsPDF } = window.jspdf, docPdf = new jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
     const PW = docPdf.internal.pageSize.getWidth(), PH = docPdf.internal.pageSize.getHeight(), M = 12, TW = PW - M*2, pLabel = mod.primaryField.label;
     const cols = mod.secondaryField
-      ? [{k:"#",w:7,l:"#"},{k:"name",w:34,l:"Name"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:28,l:pLabel},{k:"f2",w:26,l:mod.secondaryField.label},{k:"status",w:24,l:"Status"},{k:"pay",w:44,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:25,l:"Added"},{k:"note",w:62,l:"Address / Note"}]
-      : [{k:"#",w:7,l:"#"},{k:"name",w:36,l:"Name"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:29,l:pLabel},{k:"type",w:22,l:"Type"},{k:"status",w:24,l:"Status"},{k:"pay",w:44,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:25,l:"Added"},{k:"note",w:63,l:"Address / Note"}];
+      ? [{k:"#",w:7,l:"#"},{k:"name",w:34,l:"Name"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:27,l:pLabel},{k:"f2",w:25,l:mod.secondaryField.label},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:22,l:"Added"},{k:"note",w:59,l:"Address / Note"}]
+      : [{k:"#",w:7,l:"#"},{k:"name",w:35,l:"Name"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:28,l:pLabel},{k:"type",w:21,l:"Type"},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:22,l:"Added"},{k:"note",w:61,l:"Address / Note"}];
 
     docPdf.setFillColor(11,78,162); docPdf.rect(0,0,PW,26,"F"); docPdf.setTextColor(255,255,255); docPdf.setFont("helvetica","bold"); docPdf.setFontSize(16); docPdf.text(mod.pdfTitle, M, 12);
     docPdf.setFont("helvetica","normal"); docPdf.setFontSize(10); docPdf.text(mode==="pending"?"Pending Report":"All Records Report", M, 19.5);
@@ -660,17 +660,36 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     let y = 34;
     const head = () => { docPdf.setFillColor(11,78,162); docPdf.rect(M,y,TW,8,"F"); docPdf.setTextColor(255,255,255); docPdf.setFont("helvetica","bold"); docPdf.setFontSize(8); let x=M; cols.forEach(c=>{docPdf.text(c.l,x+1.5,y+5.2);x+=c.w;}); y+=8; docPdf.setFont("helvetica","normal"); docPdf.setTextColor(30,40,60); docPdf.setFontSize(7.8); };
     head();
+
     list.forEach((c,i) => {
       const p = getPay(c), payStr = (p.tot>0||p.rec>0) ? `T:${p.tot} R:${p.rec} B:${p.bal}` : "-";
       const addrNote = [c.address ? "Addr: "+c.address : "", c.note || ""].filter(Boolean).join(" | ") || "-";
       const row = { "#":String(i+1), name:c.name||"-", mobile:c.mobile||"-", f1:getPrimaryVal(c,mod), f2:mod.secondaryField?(c[mod.secondaryField.key]||"-"):"-", type:c.type||"-", status:c.status||"-", pay:payStr, added:fmtDate(c.createdAt), note:addrNote };
-      const lines = cols.map(col => { const l = docPdf.splitTextToSize(String(row[col.k]||"-"), col.w-3); return (col.k==="name"||col.k==="note")?l:[l[0]]; });
-      const rowH = Math.max(7, Math.max(...lines.map(l=>l.length),1)*4+3);
-      if (y+rowH > PH-14) { docPdf.addPage(); y=18; head(); }
-      if (i%2===1) { docPdf.setFillColor(244,247,252); docPdf.rect(M,y,TW,rowH,"F"); }
-      let x=M; cols.forEach((col,ci) => { docPdf.text(lines[ci], x+1.5, y+4.5); x+=col.w; });
-      docPdf.setDrawColor(226,232,242); docPdf.line(M,y+rowH,M+TW,y+rowH); y+=rowH;
+
+      // Wrap ALL text columns cleanly so Status / Name / ID / Note never get truncated!
+      const lines = cols.map(col => {
+        const txt = String(row[col.k] || "-");
+        const wrapped = docPdf.splitTextToSize(txt, col.w - 3);
+        return (col.k === "#" || col.k === "added") ? [wrapped[0]] : wrapped;
+      });
+
+      const maxLines = Math.max(...lines.map(l => l.length), 1);
+      const rowH = Math.max(7, maxLines * 3.8 + 3.5);
+      if (y + rowH > PH - 14) { docPdf.addPage(); y = 18; head(); }
+      if (i % 2 === 1) { docPdf.setFillColor(244,247,252); docPdf.rect(M, y, TW, rowH, "F"); }
+      let x = M;
+      cols.forEach((col, ci) => { docPdf.text(lines[ci], x + 1.5, y + 4.4); x += col.w; });
+      docPdf.setDrawColor(226,232,242); docPdf.line(M, y + rowH, M + TW, y + rowH);
+      y += rowH;
     });
+
+    const pages = docPdf.internal.getNumberOfPages();
+    for (let p = 1; p <= pages; p++) {
+      docPdf.setPage(p); docPdf.setFontSize(8); docPdf.setTextColor(120,130,150);
+      docPdf.text(`${mod.pdfTitle}  •  Page ${p} of ${pages}`, M, PH - 6);
+      docPdf.text("Generated on " + new Date().toLocaleString("en-IN"), PW - M, PH - 6, { align:"right" });
+    }
+
     docPdf.save(`${mod.pdfFilePrefix}${mode==="pending"?"Pending-":"All-"}${new Date().toISOString().slice(0,10)}.pdf`);
     logActivity(`Exported ${mode} PDF`, mod); toast("PDF download ho gaya ✅");
   }
