@@ -84,8 +84,15 @@
     .kpi-label{font-size:.77rem;font-weight:700;text-transform:uppercase;color:var(--mute)}.kpi-value{font-family:var(--disp);font-size:1.75rem;font-weight:800;margin:8px 0 4px}.kpi-sub{font-size:.8rem;color:var(--ink2)}
     .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh);margin-bottom:24px}
     .panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.panel-head h3{font-family:var(--disp);margin:0;font-size:1.15rem}
-    .maint-panel{border:1.5px solid #fde68a;background:linear-gradient(180deg,#fffdf5,#fff)}
-    .maint-panel.is-on{border-color:#fca5a5;background:linear-gradient(180deg,#fff5f5,#fff)}
+    .maint-panel{border:1.5px solid #fde68a;background:linear-gradient(180deg,#fffdf5,#fff)}.maint-panel.is-on{border-color:#fca5a5;background:linear-gradient(180deg,#fff5f5,#fff)}
+    /* SPARK PLAN QUOTA GRID */
+    .spark-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+    .spark-card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+    .spark-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.73rem;font-weight:700;color:var(--mute);text-transform:uppercase}
+    .spark-val{font-family:var(--disp);font-size:1.25rem;font-weight:800;margin:6px 0 2px}
+    .spark-sub{font-size:.76rem;color:var(--ink2);margin-bottom:9px}
+    .spark-track{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+    .spark-fill{height:100%;border-radius:999px;transition:.4s}
     .perm-checks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
     .perm-check-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);cursor:pointer;font-size:.86rem;font-weight:600}
     .perm-check-item input{width:17px;height:17px;accent-color:var(--brand)}
@@ -104,12 +111,10 @@
     .modal-head h3{font-family:var(--disp);margin:0;font-size:1.2rem}
     .mini-v-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-bottom:18px}
     .mini-v-box{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.mini-v-box small{display:block;color:var(--mute);font-size:.72rem}.mini-v-box strong{font-size:1.15rem;font-family:var(--disp)}
-    /* SAME-URL SINGLE-TAB STUDIO VIEWER */
     .studio-viewer{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column}
     .studio-bar{height:50px;background:#0b1222;color:#fff;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;border-bottom:1px solid rgba(255,255,255,.12)}
     .studio-bar-left{display:flex;align-items:center;gap:10px;min-width:0}
     .studio-back{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:6px 12px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}
-    .studio-back:hover{background:rgba(255,255,255,.2)}
     .studio-title{font-family:var(--disp);font-size:.9rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .studio-frame{flex:1;width:100%;height:100%;border:none;background:#fff}
     @media print{.studio-bar{display:none !important}}
@@ -126,15 +131,12 @@
     <div><div class="spinner"></div><p id="loaderMsg" style="color:var(--ink2);font-weight:600;margin:0;">Connecting to Ajeet Thakur Workspace...</p></div>
   </div>
 
-  <!-- FULL SITE MAINTENANCE SCREEN (FOR NORMAL USERS) -->
   <section id="maintScreen" class="loader-screen hidden">
     <div class="maint-card">
       <div style="font-size:48px;margin-bottom:10px;">🔧</div>
       <h2 style="font-family:var(--disp);margin:0 0 10px;color:var(--warn);" id="maintScreenTitle">Site Under Maintenance</h2>
       <p id="maintScreenMsg" style="color:var(--ink2);margin:0 0 22px;">Poori website abhi maintenance par hai. Kripya kuch der baad dobara try karein.</p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button type="button" class="btn btn-secondary" id="maintLogoutBtn">Logout</button>
-      </div>
+      <button type="button" class="btn btn-secondary" id="maintLogoutBtn">Logout</button>
     </div>
   </section>
 
@@ -258,7 +260,7 @@
       <!-- COMPLETE ADMIN PANEL -->
       <section id="viewAdmin" class="view-section hidden">
         <div class="admin-head">
-          <div><h2>Admin Control Panel (Complete Live Data)</h2><p>Control site maintenance, user permissions (v1–v7), and view complete ELPC, DDA, IGL, DJB customer, payment &amp; document records.</p></div>
+          <div><h2>Admin Control Panel (Complete Live Data)</h2><p>Firebase Spark Plan usage limits, maintenance control, user permissions (v1–v7), and V7 customer/payment data.</p></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" class="btn btn-primary btn-sm" id="exportV7AdminBtn">Export Complete V7 CSV</button>
             <button type="button" class="btn btn-secondary btn-sm" id="exportUsersBtn">Export Users CSV</button>
@@ -281,6 +283,18 @@
         </div>
 
         <div class="kpi-grid" id="adminKpis"></div>
+
+        <!-- FIREBASE NO-COST SPARK PLAN QUOTA MONITOR -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>📊 Firebase Spark (Free Plan) Limits &amp; Usage</h3>
+              <small style="color:var(--mute);">Live app-estimated usage (0 extra Firestore reads). Exact Google billing meter ke liye Firebase Console dekhein.</small>
+            </div>
+            <a href="https://console.firebase.google.com/project/ajeetoffice-b77e8/usage" target="_blank" rel="noopener" class="btn btn-secondary btn-xs">Open Firebase Usage &rarr;</a>
+          </div>
+          <div class="spark-grid" id="sparkQuotaGrid"></div>
+        </div>
 
         <div class="panel">
           <div class="panel-head">
@@ -461,12 +475,19 @@
     const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const num = v => Math.max(0, Number(v) || 0);
     const fmtRs = v => "₹" + num(v).toLocaleString("en-IN");
+    const fmtBytes = b => {
+      if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + " GiB";
+      if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(2) + " MiB";
+      return Math.round(b / 1024) + " KiB";
+    };
     const getPay = c => {
       const tot = num(c.totalAmount), rec = num(c.receivedAmount);
       const bal = (c.balanceAmount != null && c.totalAmount == null) ? num(c.balanceAmount) : Math.max(0, tot - rec);
       return { tot, rec, bal };
     };
     const toDate = v => { if (!v) return null; if (typeof v.toDate === "function") return v.toDate(); const d = new Date(v); return Number.isNaN(d.getTime()) ? null : d; };
+    const isToday = v => { const d = toDate(v); return d ? d.toDateString() === new Date().toDateString() : false; };
+    const isThisMonth = v => { const d = toDate(v), n = new Date(); return d ? (d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear()) : false; };
     const fmtTime = v => { const d = toDate(v); return d ? d.toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}) : "—"; };
     const initials = n => (n || "U").trim().split(/\s+/).slice(0,2).map(s => s[0]?.toUpperCase() || "").join("") || "U";
     const getUserAllowedVersions = p => !p ? ["v4"] : (p.role === "admin" ? [...ALL_VERSION_IDS] : (Array.isArray(p.allowedVersions) ? p.allowedVersions.filter(v => ALL_VERSION_IDS.includes(v)) : ["v4"]));
@@ -484,7 +505,6 @@
     const clearSubscriptions = () => { state.unsubs.forEach(fn => { try{ fn(); }catch{} }); state.unsubs = []; };
     const showOnlyScreen = id => ["loadingScreen","authScreen","maintScreen","appShell"].forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id));
 
-    /* ---------- SAME-TAB SINGLE-URL STUDIO VIEWER ---------- */
     function closeStudio() {
       state.openToolId = null;
       state.adminPreviewOk = false;
@@ -526,16 +546,11 @@
     function checkLiveStudioLock() {
       if (!state.profile) return;
       const isAdmin = state.profile.role === "admin";
-      if (state.siteMaintenance && !isAdmin) {
-        closeStudio();
-        applyMaintenanceGate();
-        return;
-      }
+      if (state.siteMaintenance && !isAdmin) { closeStudio(); applyMaintenanceGate(); return; }
       if (state.openToolId) {
         const curTool = state.tools.find(t => t.id === state.openToolId);
         if (curTool && curTool.status === "maintenance" && !(isAdmin && state.adminPreviewOk)) {
-          closeStudio();
-          alert(`🔧 ${curTool.name} abhi Maintenance par band ho gaya hai!`);
+          closeStudio(); alert(`🔧 ${curTool.name} abhi Maintenance par band ho gaya hai!`);
         }
       }
     }
@@ -593,8 +608,7 @@
     document.getElementById("maintLogoutBtn").addEventListener("click", () => { closeStudio(); signOut(auth); });
 
     onAuthStateChanged(auth, async fbUser => {
-      clearSubscriptions();
-      closeStudio();
+      clearSubscriptions(); closeStudio();
       if (!fbUser) { state.user = null; state.profile = null; showOnlyScreen("authScreen"); return; }
       try {
         const userRef = doc(db, "users", fbUser.uid), snap = await getDoc(userRef);
@@ -630,8 +644,7 @@
           if (profile.status === "blocked") { closeStudio(); await signOut(auth); showOnlyScreen("authScreen"); return showAuthAlert("Your account has been blocked by Admin."); }
           const roleChanged = !state.profile || state.profile.role !== profile.role;
           state.user = fbUser; state.profile = profile;
-          hydrateHeader();
-          applyMaintenanceGate();
+          hydrateHeader(); applyMaintenanceGate();
           if (roleChanged) {
             setupWorkspaceListeners();
             if (profile.role === "admin") { await seedAdminDefaults(); setupAdminListeners(); }
@@ -667,11 +680,8 @@
             if (Array.isArray(d.defaultAllowedVersions)) {
               state.defaultAllowedVersions = d.defaultAllowedVersions.filter(v => ALL_VERSION_IDS.includes(v));
             }
-          } else {
-            state.siteMaintenance = false; state.siteMaintenanceMsg = "";
-          }
-          checkLiveStudioLock();
-          applyMaintenanceGate();
+          } else { state.siteMaintenance = false; state.siteMaintenanceMsg = ""; }
+          checkLiveStudioLock(); applyMaintenanceGate();
           if (state.view === "admin") { renderSiteMaintBox(); renderDefaultPermsBox(); }
         }),
         onSnapshot(collection(db, "tools"), snap => {
@@ -683,8 +693,7 @@
             map.set(d.id, { id: d.id, ...data });
           });
           state.tools = [...map.values()].sort((a,b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
-          checkLiveStudioLock();
-          renderActiveView();
+          checkLiveStudioLock(); renderActiveView();
         }),
         onSnapshot(query(collection(db, "shared_data"), orderBy("createdAt", "desc"), limit(150)), snap => {
           state.sharedData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -866,10 +875,99 @@
       return "—";
     }
 
+    function renderSparkQuota(allV7) {
+      // 1. Stored Data (Exact live collection & uploaded docs bytes vs 1 GiB)
+      const rawDocBytes = state.v7Docs.reduce((sum, d) => sum + (d.sizeBytes || (d.dataUrl ? Math.round(d.dataUrl.length * 0.75) : 0)), 0);
+      const docsFirestoreBytes = Math.round(rawDocBytes * 1.33); // Base64 overhead in Firestore
+      let recordsBytes = 0;
+      try {
+        recordsBytes = new Blob([JSON.stringify([state.adminUsers, state.tools, state.adminLogs, state.sharedData, allV7])]).size;
+      } catch {}
+      const totalStored = docsFirestoreBytes + recordsBytes;
+      const STORAGE_LIMIT = 1024 * 1024 * 1024; // 1 GiB
+
+      // 2. Daily Writes & Deletes (Estimated from today's live activity)
+      const logsToday = state.adminLogs.filter(l => isToday(l.createdAt));
+      const docsUploadedToday = state.v7Docs.filter(d => isToday(d.uploadedAt));
+      const docWritesToday = docsUploadedToday.reduce((a, d) => a + 1 + (d.totalChunks || 0), 0);
+      const v7EditsToday = allV7.filter(c => isToday(c.updatedAt) || isToday(c.createdAt)).length;
+      const activeUsersToday = state.adminUsers.filter(u => isToday(u.lastLogin)).length;
+      const sharedToday = state.sharedData.filter(s => isToday(s.createdAt)).length;
+
+      const estWritesToday = logsToday.length + docWritesToday + v7EditsToday + activeUsersToday + sharedToday;
+      const estDeletesToday = logsToday.filter(l => /delete/i.test(l.action || "")).length;
+
+      // 3. Daily Reads (Estimated from active users today & loaded docs)
+      const totalDocCount = state.adminUsers.length + state.tools.length + state.sharedData.length + allV7.length + state.v7Docs.length;
+      const estReadsToday = Math.max(totalDocCount, (activeUsersToday * (totalDocCount + 12)) + (logsToday.length * 5));
+
+      // 4. Monthly Network Egress (10 GiB / month)
+      const logsMonth = state.adminLogs.filter(l => isThisMonth(l.createdAt)).length;
+      const usersMonth = state.adminUsers.filter(u => isThisMonth(u.lastLogin)).length;
+      const docsMonthBytes = state.v7Docs.filter(d => isThisMonth(d.uploadedAt)).reduce((a, d) => a + (d.sizeBytes || 0), 0);
+      const estEgressBytes = (logsMonth * 4096) + (Math.max(1, usersMonth) * recordsBytes) + docsMonthBytes;
+      const EGRESS_LIMIT = 10 * 1024 * 1024 * 1024; // 10 GiB
+
+      const quotas = [
+        {
+          label: "Document Reads (Today)",
+          val: `~${estReadsToday.toLocaleString("en-IN")}`,
+          limitStr: "Limit: 50,000 / day",
+          sub: `${activeUsersToday} active users today`,
+          pct: Math.min(100, (estReadsToday / 50000) * 100)
+        },
+        {
+          label: "Document Writes (Today)",
+          val: `~${estWritesToday.toLocaleString("en-IN")}`,
+          limitStr: "Limit: 20,000 / day",
+          sub: `${logsToday.length} logs + ${docWritesToday} doc chunks`,
+          pct: Math.min(100, (estWritesToday / 20000) * 100)
+        },
+        {
+          label: "Document Deletes (Today)",
+          val: `~${estDeletesToday.toLocaleString("en-IN")}`,
+          limitStr: "Limit: 20,000 / day",
+          sub: "Records & docs deleted today",
+          pct: Math.min(100, (estDeletesToday / 20000) * 100)
+        },
+        {
+          label: "Stored Data (Total)",
+          val: fmtBytes(totalStored),
+          limitStr: "Limit: 1 GiB total",
+          sub: `Docs: ${fmtBytes(docsFirestoreBytes)} | Data: ${fmtBytes(recordsBytes)}`,
+          pct: Math.min(100, (totalStored / STORAGE_LIMIT) * 100)
+        },
+        {
+          label: "Network Egress (Month)",
+          val: `~${fmtBytes(estEgressBytes)}`,
+          limitStr: "Limit: 10 GiB / month",
+          sub: `${logsMonth} monthly events`,
+          pct: Math.min(100, (estEgressBytes / EGRESS_LIMIT) * 100)
+        }
+      ];
+
+      document.getElementById("sparkQuotaGrid").innerHTML = quotas.map(q => {
+        const p = q.pct.toFixed(1);
+        const color = q.pct >= 85 ? "#dc2626" : (q.pct >= 60 ? "#d97706" : "#059669");
+        return `
+          <div class="spark-card">
+            <div class="spark-top">
+              <span>${q.label}</span>
+              <span style="color:${color};">${p}%</span>
+            </div>
+            <div class="spark-val">${q.val}</div>
+            <div class="spark-sub"><strong>${q.limitStr}</strong><br />${q.sub}</div>
+            <div class="spark-track"><div class="spark-fill" style="width:${Math.max(2, q.pct)}%;background:${color};"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderAdmin() {
       const users = state.adminUsers, tools = state.tools, logs = state.adminLogs, allV7 = getAllV7Customers();
       renderSiteMaintBox();
       renderDefaultPermsBox();
+      renderSparkQuota(allV7);
       document.getElementById("usersTotalLabel").textContent = users.length;
       document.getElementById("totalLogsPill").textContent = `${logs.length} Recent Events`;
 
