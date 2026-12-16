@@ -279,7 +279,7 @@
                 <option value="due">Balance Due (&gt;0)</option>
                 <option value="paid">Paid / Zero Due</option>
               </select>
-              <input type="search" class="input" id="adminV7Search" style="width:220px;padding:8px 12px;" placeholder="Name, mobile, ID, address..." />
+              <input type="search" class="input" id="adminV7Search" style="width:220px;padding:8px 12px;" placeholder="Name, mobile, ARN/CA/CaseID..." />
             </div>
           </div>
           <div class="table-wrap">
@@ -505,7 +505,6 @@
       try {
         const userRef = doc(db, "users", fbUser.uid), snap = await getDoc(userRef);
         if (!snap.exists()) {
-          // Only create profile if this is an active signup; otherwise user was deleted by Admin
           if (!pendingSignupName) {
             await signOut(auth);
             showOnlyScreen("authScreen");
@@ -733,7 +732,7 @@
       if (c.deptId === "elpc") return c.ca || "—";
       if (c.deptId === "dda")  return [c.caseId || c.gic, c.survey ? "Survey: " + c.survey : ""].filter(Boolean).join(" | ") || "—";
       if (c.deptId === "igl")  return c.bpNo || "—";
-      if (c.deptId === "djb")  return c.nraNo || "—";
+      if (c.deptId === "djb")  return c.arnNo || c.nraNo || "—";
       return "—";
     }
 
@@ -754,7 +753,6 @@
         <div class="kpi-card"><div class="kpi-label">Total Baat Hui (V7)</div><div class="kpi-value">${fmtRs(v7Tot)}</div><div class="kpi-sub" style="color:var(--ok);">Received: ${fmtRs(v7Rec)}</div></div>
         <div class="kpi-card"><div class="kpi-label">Total Bacha Hai (Due)</div><div class="kpi-value" style="color:${v7Bal>0?'var(--bad)':'var(--ok)'};">${fmtRs(v7Bal)}</div><div class="kpi-sub">${logs.length} total tool events</div></div>`;
 
-      // Department-wise summary
       let gTot=0,gPen=0,gDone=0,gAmt=0,gRec=0,gBal=0;
       const deptRows = V7_DEPTS.map(d => {
         const list = state.v7Data[d.id] || [];
@@ -786,7 +784,7 @@
         const pay = getPay(c);
         if (pf === "due" && pay.bal <= 0) return false;
         if (pf === "paid" && pay.bal > 0) return false;
-        if (q && ![c.name,c.mobile,c.address,c.ca,c.caseId,c.gic,c.survey,c.bpNo,c.nraNo,c.addedByName,c.status].some(v => String(v||"").toLowerCase().includes(q))) return false;
+        if (q && ![c.name,c.mobile,c.address,c.ca,c.caseId,c.gic,c.survey,c.bpNo,c.arnNo,c.nraNo,c.addedByName,c.status].some(v => String(v||"").toLowerCase().includes(q))) return false;
         return true;
       }).sort((a,b) => new Date(b.createdAt||0) - new Date(a.createdAt||0));
 
@@ -926,7 +924,7 @@
     });
     document.getElementById("exportV7AdminBtn").addEventListener("click", () => {
       const all = getAllV7Customers().sort((a,b) => new Date(b.createdAt||0) - new Date(a.createdAt||0));
-      const rows = [["Dept","Name","Mobile","ID / Number","Address","Status","Total Baat Hui (Rs)","Received (Rs)","Bacha Hua (Rs)","Docs Count","Added By","Added Date","Note"]];
+      const rows = [["Dept","Name","Mobile","ID / ARN / CA / CaseID","Address","Status","Total Baat Hui (Rs)","Received (Rs)","Bacha Hua (Rs)","Docs Count","Added By","Added Date","Note"]];
       let sT=0, sR=0, sB=0;
       all.forEach(c => {
         const p = getPay(c), docs = state.v7Docs.filter(d => d.customerId === c.id).length;
