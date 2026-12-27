@@ -70,6 +70,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.status-select{flex:1;min-width:130px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;font-family:inherit;background:#fbfcfe;min-height:var(--touch)}
 .btn-mini{border:1px solid var(--line);background:#fbfcfe;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;color:#475569;min-height:var(--touch)}
 .btn-mini.info{background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8}
+.btn-mini.wait{background:#fff4e0;border-color:#fde68a;color:#b26a00;cursor:default;font-size:12px}
 .btn-mini.danger:active{background:#ffecec;border-color:var(--red);color:var(--red)}
 .empty{text-align:center;padding:48px 20px;background:#fff;border-radius:14px;border:1px dashed var(--line)}.empty-ico{font-size:44px;margin-bottom:10px}.empty h4{margin:0 0 6px}.empty p{margin:0;font-size:13.5px;color:var(--muted)}
 .overlay{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;z-index:100;backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}
@@ -84,7 +85,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pay-form-box{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:12px}
-.pay-form-box h4{margin:0 0 10px;font-size:13px;color:var(--accent)}
+.pay-form-box h4{margin:0 0 10px;font-size:13px;color:var(--accent);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .modal-foot{padding:12px 18px 16px;display:flex;gap:10px;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line)}.modal-foot .btn{flex:1}
 .custom-status-wrap{display:none;margin-top:8px}.custom-status-wrap.show{display:block}
 .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#f8fafd;border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -142,7 +143,6 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 
     <section id="moduleWorkspace" class="hidden">
       <div class="switch-bar"><div class="switch-pills" id="modSwitchBar"></div></div>
-      <!-- target="_top" keeps external portal on the SAME single browser tab -->
       <a class="quick-btn" id="quickBtn" href="#" target="_top">
         <span class="q-ico" id="quickIco">⚡</span>
         <span><b id="quickTitle">Portal Kholo</b><small id="quickSub">Official portal (Same Tab)</small></span>
@@ -154,7 +154,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
         <div class="stat done"><span class="s-num" id="stDone">0</span><span class="s-lbl">Complete</span></div>
         <div class="stat today"><span class="s-num" id="stToday">0</span><span class="s-lbl">Aaj Added</span></div>
       </section>
-      <section class="pay-summary">
+      <section class="pay-summary hidden" id="paySummaryBar">
         <div class="pay-sum-box"><small>💰 Total Baat Hui</small><strong id="sumTotalAmt">₹0</strong></div>
         <div class="pay-sum-box"><small>✅ Total Received</small><strong id="sumRecAmt" style="color:#0f9d58;">₹0</strong></div>
         <div class="pay-sum-box"><small>⏳ Total Bacha Hai</small><strong id="sumBalAmt" style="color:#c62828;">₹0</strong></div>
@@ -189,8 +189,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
           <div class="field"><label>Status</label><select id="fStatus"></select><div class="custom-status-wrap" id="customStatusWrap"><input id="fCustomStatus" type="text" placeholder="Apna status likho..." autocomplete="off"></div></div>
         </div>
 
-        <div class="pay-form-box">
-          <h4>💰 Payment Details (Optional)</h4>
+        <div class="pay-form-box hidden" id="payFormBox">
+          <h4><span>💰 Payment Details</span><small id="payEditNote" style="color:var(--muted);font-weight:600;"></small></h4>
           <div class="row3">
             <div class="field"><label>Kitne Rupaye ki Baat Hui (₹)</label><input id="fTotalAmt" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
             <div class="field"><label>Kitna Received Hua (₹)</label><input id="fRecAmt" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
@@ -215,7 +215,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     <div class="modal-head">
       <div><h2 id="detailName">Customer Details</h2><small id="detailSub" style="color:var(--muted);font-size:12px;"></small></div>
       <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" class="btn-mini info" id="detailEditBtn" style="min-height:36px;padding:6px 12px;">✏ Edit Info / Payment</button>
+        <button type="button" class="btn-mini info" id="detailEditBtn" style="min-height:36px;padding:6px 12px;">✏ Edit Info</button>
         <button class="close-x" id="closeDetailModal" type="button">✕</button>
       </div>
     </div>
@@ -321,9 +321,15 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 
   const MODULE_ORDER = ["elpc","dda","igl","djb"], OTHER_VAL = "__other__", OLD_BSES_LOCAL_KEY = "bses_tracker_v1";
   const dataStore = { elpc:[], dda:[], igl:[], djb:[] };
-  let allDocs = [], activeModule = null, activeTab = "pending", editingId = null, detailId = null;
+  let allDocs = [], deleteReqs = [], activeModule = null, activeTab = "pending", editingId = null, detailId = null;
   let currentUser = null, currentProfile = null, unsubs = [], dataUnsubs = [], uiBound = false;
   let siteMaint = false, siteMaintMsg = "", toolMaint = false, adminBypassed = false, accessDenied = false;
+
+  const isAdminUser = () => currentProfile?.role === "admin";
+  const canViewPay = () => isAdminUser() || Boolean(currentProfile?.canViewPayment) || Boolean(currentProfile?.canEditPayment) || Boolean(currentProfile?.canDownloadPayment);
+  const canEditPay = () => isAdminUser() || Boolean(currentProfile?.canEditPayment);
+  const canDLPay   = () => isAdminUser() || Boolean(currentProfile?.canDownloadPayment);
+  const hasPendingDel = (colName, targetId) => deleteReqs.some(r => r.status === "pending" && r.targetCol === colName && r.targetId === targetId);
 
   const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -350,11 +356,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   };
 
   function goBackToWorkshop() {
-    if (window.self !== window.top) {
-      window.parent.postMessage({ type: "ATW_CLOSE_STUDIO" }, window.location.origin);
-    } else {
-      window.location.replace("../index.html");
-    }
+    if (window.self !== window.top) window.parent.postMessage({ type: "ATW_CLOSE_STUDIO" }, window.location.origin);
+    else window.location.replace("../index.html");
   }
 
   let toastTimer;
@@ -375,10 +378,14 @@ main{max-width:1100px;margin:0 auto;padding:16px}
   const getPrimaryVal = (c, mod) => c[mod.primaryField.key] || (mod.primaryField.altKey ? c[mod.primaryField.altKey] : "") || "—";
 
   function renderPicker() {
+    const showPay = canViewPay();
     $("#cardsPicker").innerHTML = MODULE_ORDER.map(id => {
       const m = MODULES[id], list = dataStore[id] || [], total = list.length, done = list.filter(x => x.status === "Complete").length;
       const totBal = list.reduce((a, x) => a + getPay(x).bal, 0);
-      return `<button type="button" class="pick-card" data-open-mod="${m.id}" style="--mc:${m.c1};--mc2:${m.c2};"><div class="pick-top"><span class="pick-ico">${m.icon}</span><span class="pick-tag">${m.short}</span></div><div><h3>${esc(m.title)}</h3><p>${esc(m.subtitle)}</p></div><div class="pick-stats"><div class="ps-box"><b>${total}</b><span>Total</span></div><div class="ps-box"><b style="color:var(--amber)">${total-done}</b><span>Pending</span></div><div class="ps-box"><b style="color:var(--red)">${fmtRs(totBal)}</b><span>Bacha Hai</span></div></div><div class="pick-cta"><span>Open ${esc(m.short)} Data</span><span>→</span></div></button>`;
+      const thirdBox = showPay
+        ? `<div class="ps-box"><b style="color:var(--red)">${fmtRs(totBal)}</b><span>Bacha Hai</span></div>`
+        : `<div class="ps-box"><b style="color:var(--green)">${done}</b><span>Complete</span></div>`;
+      return `<button type="button" class="pick-card" data-open-mod="${m.id}" style="--mc:${m.c1};--mc2:${m.c2};"><div class="pick-top"><span class="pick-ico">${m.icon}</span><span class="pick-tag">${m.short}</span></div><div><h3>${esc(m.title)}</h3><p>${esc(m.subtitle)}</p></div><div class="pick-stats"><div class="ps-box"><b>${total}</b><span>Total</span></div><div class="ps-box"><b style="color:var(--amber)">${total-done}</b><span>Pending</span></div>${thirdBox}</div><div class="pick-cta"><span>Open ${esc(m.short)} Data</span><span>→</span></div></button>`;
     }).join("");
   }
 
@@ -403,15 +410,20 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     const isDone = c.status === "Complete", isCustom = !mod.statuses.includes(c.status);
     const customBadge = isCustom ? `<span class="type-tag" style="background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0">custom</span>` : "";
     const docCount = allDocs.filter(d => d.customerId === c.id).length;
-    const pay = getPay(c);
+    const pay = getPay(c), showPay = canViewPay();
 
     let meta = `<span>📱 ${esc(c.mobile || "—")}</span><span>🔢 ${esc(mod.primaryField.label)}: <b>${esc(getPrimaryVal(c,mod))}</b></span>`;
     if (mod.secondaryField) meta += `<span>📍 ${esc(mod.secondaryField.label)}: <b>${esc(c[mod.secondaryField.key]||"—")}</b></span>`;
     if (c.address) meta += `<span>🏠 ${esc(c.address)}</span>`;
 
-    const payStrip = (pay.tot > 0 || pay.rec > 0)
+    const payStrip = (showPay && (pay.tot > 0 || pay.rec > 0))
       ? `<div class="pay-strip"><span>💰 Baat Hui: <b>${fmtRs(pay.tot)}</b></span><span class="p-paid">✅ Mila: <b>${fmtRs(pay.rec)}</b></span><span class="${pay.bal>0?'p-due':'p-paid'}">⏳ Bacha: <b>${fmtRs(pay.bal)}</b></span></div>`
       : "";
+
+    const pendingDel = !isAdminUser() && hasPendingDel(mod.col, c.id);
+    const delBtnHtml = pendingDel
+      ? `<button class="btn-mini wait" type="button" disabled>⏳ Sent to Admin • Waiting for Approval</button>`
+      : `<button class="btn-mini danger" data-act="del" type="button">🗑 Delete</button>`;
 
     const tag = mod.hasType ? (c.type || mod.short) : mod.short;
     const opts = Array.from(new Set([...mod.statuses, c.status].filter(Boolean))).map(s => `<option value="${esc(s)}" ${s===c.status?"selected":""}>${esc(s)}</option>`).join("") + `<option value="${OTHER_VAL}">✏ Other (manual likho)</option>`;
@@ -440,7 +452,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
         <select class="status-select" data-act="status">${opts}</select>
         <button class="btn-mini info" data-act="detail" type="button">📂 Details / Docs</button>
         <button class="btn-mini" data-act="edit" type="button">✏ Edit</button>
-        <button class="btn-mini danger" data-act="del" type="button">🗑 Delete</button>
+        ${delBtnHtml}
       </div>
     </article>`;
   }
@@ -453,12 +465,15 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     $("#stToday").textContent = items.filter(c => new Date(c.createdAt).toDateString() === new Date().toDateString()).length;
     $("#cntPending").textContent = total - done; $("#cntComplete").textContent = done;
 
-    const sumTot = items.reduce((a,c) => a + getPay(c).tot, 0);
-    const sumRec = items.reduce((a,c) => a + getPay(c).rec, 0);
-    const sumBal = items.reduce((a,c) => a + getPay(c).bal, 0);
-    $("#sumTotalAmt").textContent = fmtRs(sumTot);
-    $("#sumRecAmt").textContent   = fmtRs(sumRec);
-    $("#sumBalAmt").textContent   = fmtRs(sumBal);
+    const showPay = canViewPay();
+    $("#paySummaryBar").classList.toggle("hidden", !showPay);
+    if (showPay) {
+      $("#sumTotalAmt").textContent = fmtRs(items.reduce((a,c) => a + getPay(c).tot, 0));
+      $("#sumRecAmt").textContent   = fmtRs(items.reduce((a,c) => a + getPay(c).rec, 0));
+      $("#sumBalAmt").textContent   = fmtRs(items.reduce((a,c) => a + getPay(c).bal, 0));
+    }
+
+    $("#csvData").textContent = canDLPay() ? "⬇ Download Data (Excel + Pay)" : "⬇ Download Data (Excel)";
 
     const q = ($("#search").value || "").trim().toLowerCase();
     const list = items.filter(c => {
@@ -482,16 +497,21 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     const mod = MODULES[activeModule], c = id ? (dataStore[activeModule]||[]).find(x => x.id === id) : null;
     editingId = id || null;
     $("#modalTitle").textContent = c ? `${mod.short} Record Edit Karo` : `Naya ${mod.short} Record Add Karo`;
-    $("#fName").value = c ? (c.name||"") : "";
-    $("#fMobile").value = c ? (c.mobile||"") : "";
-    $("#fAddress").value = c ? (c.address||"") : "";
-    $("#fNote").value = c ? (c.note||"") : "";
+    $("#fName").value = c ? (c.name||"") : ""; $("#fMobile").value = c ? (c.mobile||"") : "";
+    $("#fAddress").value = c ? (c.address||"") : ""; $("#fNote").value = c ? (c.note||"") : "";
     $("#fDate").value = toDateInput(c ? new Date(c.createdAt) : new Date());
 
+    // Payment visibility & edit permission inside modal
+    const showPayBox = canViewPay() || canEditPay();
+    $("#payFormBox").classList.toggle("hidden", !showPayBox);
     const pay = c ? getPay(c) : { tot: 0, rec: 0, bal: 0 };
     $("#fTotalAmt").value = c && pay.tot > 0 ? pay.tot : "";
     $("#fRecAmt").value   = c && pay.rec > 0 ? pay.rec : "";
     updateModalBalance();
+    const canEdit = canEditPay();
+    $("#fTotalAmt").readOnly = !canEdit;
+    $("#fRecAmt").readOnly   = !canEdit;
+    $("#payEditNote").textContent = canEdit ? "(Editable)" : "(Sirf View — Edit permission Admin se lein)";
 
     const p = mod.primaryField, pVal = c ? (c[p.key] || (p.altKey ? c[p.altKey] : "") || "") : "";
     let dyn = `<div class="row2"><div class="field"><label>${esc(p.label)} (optional)</label><input id="fField1" type="text" value="${esc(pVal)}" placeholder="${esc(p.placeholder)}" autocomplete="off"></div>`;
@@ -523,13 +543,17 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     `;
     if (mod.secondaryField) infoHtml += `<div class="detail-item"><small>${esc(mod.secondaryField.label)}</small><b>${esc(c[mod.secondaryField.key] || "—")}</b></div>`;
     else if (mod.hasType) infoHtml += `<div class="detail-item"><small>Service Type</small><b>${esc(c.type || "—")}</b></div>`;
+    infoHtml += `<div class="detail-item"><small>Added By</small><b>${esc(c.addedByName || "—")}</b></div>`;
+
+    if (canViewPay()) {
+      infoHtml += `
+        <div class="detail-item detail-full" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;padding:10px;border-radius:10px;border:1px solid var(--line);">
+          <div><small>Baat Hui</small><b>${fmtRs(pay.tot)}</b></div>
+          <div><small>Received</small><b style="color:#0f9d58;">${fmtRs(pay.rec)}</b></div>
+          <div><small>Bacha Hai</small><b style="color:${pay.bal>0?'#c62828':'#0f9d58'};">${fmtRs(pay.bal)}</b></div>
+        </div>`;
+    }
     infoHtml += `
-      <div class="detail-item"><small>Added By</small><b>${esc(c.addedByName || "—")}</b></div>
-      <div class="detail-item detail-full" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;padding:10px;border-radius:10px;border:1px solid var(--line);">
-        <div><small>Baat Hui</small><b>${fmtRs(pay.tot)}</b></div>
-        <div><small>Received</small><b style="color:#0f9d58;">${fmtRs(pay.rec)}</b></div>
-        <div><small>Bacha Hai</small><b style="color:${pay.bal>0?'#c62828':'#0f9d58'};">${fmtRs(pay.bal)}</b></div>
-      </div>
       <div class="detail-item detail-full"><small>Address</small><b>${esc(c.address || "Address abhi add nahi hua (Edit Info se add karein)")}</b></div>
       ${c.note ? `<div class="detail-item detail-full"><small>Note</small><b>${esc(c.note)}</b></div>` : ""}
     `;
@@ -558,7 +582,11 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     }
     $("#detailDocsList").innerHTML = docs.map(d => {
       const dlName = `${slugify(c.name || "customer")}-${slugify(d.docName)}.${d.ext || "file"}`;
-      return `<div class="doc-item"><div class="doc-left">${docIcon(d)}<div class="doc-meta"><strong>${esc(d.docName)}</strong><small>${esc(dlName)} ${d.sizeBytes ? "• " + fmtSize(d.sizeBytes) : ""} • ${fmtDateTime(d.uploadedAt)}</small></div></div><div class="doc-actions"><button type="button" class="btn-mini info" data-dl-doc="${esc(d.id)}" style="min-height:36px;padding:6px 11px;font-size:12px;">⬇ Download</button><button type="button" class="btn-mini danger" data-del-doc="${esc(d.id)}" style="min-height:36px;padding:6px 10px;font-size:12px;">🗑</button></div></div>`;
+      const pendingDel = !isAdminUser() && hasPendingDel("customer_documents", d.id);
+      const delHtml = pendingDel
+        ? `<button type="button" class="btn-mini wait" style="min-height:36px;padding:5px 10px;font-size:11px;" disabled>⏳ Waiting Approval</button>`
+        : `<button type="button" class="btn-mini danger" data-del-doc="${esc(d.id)}" style="min-height:36px;padding:6px 10px;font-size:12px;">🗑</button>`;
+      return `<div class="doc-item"><div class="doc-left">${docIcon(d)}<div class="doc-meta"><strong>${esc(d.docName)}</strong><small>${esc(dlName)} ${d.sizeBytes ? "• " + fmtSize(d.sizeBytes) : ""} • ${fmtDateTime(d.uploadedAt)}</small></div></div><div class="doc-actions"><button type="button" class="btn-mini info" data-dl-doc="${esc(d.id)}" style="min-height:36px;padding:6px 11px;font-size:12px;">⬇ Download</button>${delHtml}</div></div>`;
     }).join("");
   }
 
@@ -623,11 +651,14 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     const items = (dataStore[activeModule] || []).slice().sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
     if (!items.length) return toast("Download karne ke liye koi data nahi hai");
 
+    const includePay = canDLPay();
     const pLabel = mod.primaryField.label;
     const header = ["#", "Customer Name", "Mobile Number", pLabel];
     if (mod.secondaryField) header.push(mod.secondaryField.label);
     else if (mod.hasType) header.push("Service Type");
-    header.push("Status", "Total Baat Hui (Rs)", "Received (Rs)", "Bacha Hua (Rs)", "Address", "Added Date", "Note", "Added By");
+    header.push("Status");
+    if (includePay) header.push("Total Baat Hui (Rs)", "Received (Rs)", "Bacha Hua (Rs)");
+    header.push("Address", "Added Date", "Note", "Added By");
 
     let sumTot = 0, sumRec = 0, sumBal = 0;
     const rows = [header];
@@ -637,22 +668,26 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       const r = [i + 1, c.name || "Unnamed", c.mobile || "", getPrimaryVal(c, mod)];
       if (mod.secondaryField) r.push(c[mod.secondaryField.key] || "");
       else if (mod.hasType) r.push(c.type || "");
-      r.push(c.status || "Pending", pay.tot, pay.rec, pay.bal, c.address || "", fmtDate(c.createdAt), c.note || "", c.addedByName || "");
+      r.push(c.status || "Pending");
+      if (includePay) r.push(pay.tot, pay.rec, pay.bal);
+      r.push(c.address || "", fmtDate(c.createdAt), c.note || "", c.addedByName || "");
       rows.push(r);
     });
-    const totalRow = new Array(header.length).fill("");
-    totalRow[1] = "TOTAL";
-    const totColIdx = header.indexOf("Total Baat Hui (Rs)");
-    totalRow[totColIdx] = sumTot; totalRow[totColIdx + 1] = sumRec; totalRow[totColIdx + 2] = sumBal;
-    rows.push(totalRow);
+    if (includePay) {
+      const totalRow = new Array(header.length).fill("");
+      totalRow[1] = "TOTAL";
+      const totColIdx = header.indexOf("Total Baat Hui (Rs)");
+      totalRow[totColIdx] = sumTot; totalRow[totColIdx + 1] = sumRec; totalRow[totColIdx + 2] = sumBal;
+      rows.push(totalRow);
+    }
 
     const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-    a.download = `${mod.pdfFilePrefix}Payment-Data-${new Date().toISOString().slice(0,10)}.csv`;
+    a.download = `${mod.pdfFilePrefix}${includePay ? "Payment-Data-" : "Customer-Data-"}${new Date().toISOString().slice(0,10)}.csv`;
     a.click();
-    logActivity(`Downloaded ${mod.short} CSV Data`, mod);
-    toast(`${mod.short} Data Sheet download ho gaya ✅`);
+    logActivity(`Downloaded ${mod.short} CSV`, mod);
+    toast(includePay ? `${mod.short} Data + Payment download ho gaya ✅` : `${mod.short} Customer Data download ho gaya (Payment hidden) ✅`);
   }
 
   function downloadPDF(mode) {
@@ -661,11 +696,21 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     const list = (mode === "pending" ? items.filter(c => c.status !== "Complete") : items.slice()).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
     if (!list.length) return toast("Is section me koi data nahi hai");
     if (!window.jspdf || !window.jspdf.jsPDF) return toast("PDF library load nahi hui");
+
+    const includePay = canDLPay();
     const { jsPDF } = window.jspdf, docPdf = new jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
     const PW = docPdf.internal.pageSize.getWidth(), PH = docPdf.internal.pageSize.getHeight(), M = 12, TW = PW - M*2, pLabel = mod.primaryField.label;
-    const cols = mod.secondaryField
-      ? [{k:"#",w:7,l:"#"},{k:"name",w:34,l:"Name"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:27,l:pLabel},{k:"f2",w:25,l:mod.secondaryField.label},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:22,l:"Added"},{k:"note",w:59,l:"Address / Note"}]
-      : [{k:"#",w:7,l:"#"},{k:"name",w:35,l:"Name"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:28,l:pLabel},{k:"type",w:21,l:"Type"},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:22,l:"Added"},{k:"note",w:61,l:"Address / Note"}];
+
+    let cols;
+    if (includePay) {
+      cols = mod.secondaryField
+        ? [{k:"#",w:7,l:"#"},{k:"name",w:34,l:"Name"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:27,l:pLabel},{k:"f2",w:25,l:mod.secondaryField.label},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:22,l:"Added"},{k:"note",w:59,l:"Address / Note"}]
+        : [{k:"#",w:7,l:"#"},{k:"name",w:35,l:"Name"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:28,l:pLabel},{k:"type",w:21,l:"Type"},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:22,l:"Added"},{k:"note",w:61,l:"Address / Note"}];
+    } else {
+      cols = mod.secondaryField
+        ? [{k:"#",w:7,l:"#"},{k:"name",w:38,l:"Name"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:32,l:pLabel},{k:"f2",w:28,l:mod.secondaryField.label},{k:"status",w:36,l:"Status"},{k:"added",w:24,l:"Added"},{k:"note",w:84,l:"Address / Note"}]
+        : [{k:"#",w:7,l:"#"},{k:"name",w:40,l:"Name"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:32,l:pLabel},{k:"type",w:24,l:"Type"},{k:"status",w:36,l:"Status"},{k:"added",w:24,l:"Added"},{k:"note",w:86,l:"Address / Note"}];
+    }
 
     docPdf.setFillColor(11,78,162); docPdf.rect(0,0,PW,26,"F"); docPdf.setTextColor(255,255,255); docPdf.setFont("helvetica","bold"); docPdf.setFontSize(16); docPdf.text(mod.pdfTitle, M, 12);
     docPdf.setFont("helvetica","normal"); docPdf.setFontSize(10); docPdf.text(mode==="pending"?"Pending Report":"All Records Report", M, 19.5);
@@ -781,14 +826,35 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     $("#detailDocsList").addEventListener("click", async e => {
       const dlBtn = e.target.closest("[data-dl-doc]");
       if (dlBtn) { const d = allDocs.find(x => x.id === dlBtn.dataset.dlDoc); if (d) downloadCustomerDoc(d, dlBtn); return; }
+
       const delBtn = e.target.closest("[data-del-doc]");
       if (delBtn) {
-        if (!confirm("Ye document delete karna hai?")) return;
-        delBtn.disabled = true;
-        try { await deleteDocAndChunks(delBtn.dataset.delDoc); toast("Document delete ho gaya"); }
-        catch (err) { toast("Delete error: " + err.message); delBtn.disabled = false; }
+        const dId = delBtn.dataset.delDoc, d = allDocs.find(x => x.id === dId);
+        if (!d) return;
+        const mod = MODULES[activeModule];
+        const cust = (dataStore[activeModule] || []).find(x => x.id === d.customerId);
+        if (isAdminUser()) {
+          if (!confirm("Ye document delete karna hai?")) return;
+          delBtn.disabled = true;
+          try { await deleteDocAndChunks(dId); toast("Document delete ho gaya"); }
+          catch (err) { toast("Delete error: " + err.message); delBtn.disabled = false; }
+        } else {
+          if (!confirm(`"${d.docName}" delete karne ki request Admin ko bhejein?`)) return;
+          delBtn.disabled = true;
+          try {
+            await addDoc(collection(db, "delete_requests"), {
+              status: "pending", targetType: "v7_document", targetCol: "customer_documents", targetId: dId, moduleId: mod.id,
+              itemTitle: `Document: ${d.docName}`,
+              itemDetails: `Customer: ${cust ? cust.name : "Unknown"} (${mod.short})`,
+              requestedByUid: currentUser.uid, requestedByName: currentProfile.name, requestedByEmail: currentProfile.email,
+              requestedAt: new Date().toISOString(), serverAt: serverTimestamp()
+            });
+            toast("Delete request Admin ko bhej di — Waiting for approval ⏳");
+          } catch (err) { toast("Request error: " + err.message); delBtn.disabled = false; }
+        }
         return;
       }
+
       const pvImg = e.target.closest("[data-preview-doc]");
       if (pvImg) {
         const d = allDocs.find(x => x.id === pvImg.dataset.previewDoc); if (!d) return;
@@ -800,15 +866,23 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     $("#form").addEventListener("submit", async function (e) {
       e.preventDefault(); if (!activeModule) return;
       const mod = MODULES[activeModule], name = $("#fName").value.trim() || "Unnamed Customer", mobile = $("#fMobile").value.trim(), address = $("#fAddress").value.trim();
-      const totalAmount = num($("#fTotalAmt").value), receivedAmount = num($("#fRecAmt").value), balanceAmount = Math.max(0, totalAmount - receivedAmount);
       const f1 = ($("#fField1")?.value||"").trim(), f2 = ($("#fField2")?.value||"").trim(), typeVal = $("#fType")?$("#fType").value:"", note = $("#fNote").value.trim(), dateVal = $("#fDate").value;
       let status = $("#fStatus").value; if (status === OTHER_VAL) status = $("#fCustomStatus").value.trim() || "Pending";
       let created = dateVal ? (dateVal === toDateInput(new Date()) ? new Date() : new Date(dateVal+"T12:00:00")) : new Date();
       if (isNaN(created)) created = new Date();
 
       const btn = $("#saveBtn"); btn.disabled = true; btn.textContent = "Saving...";
-      const payload = { name, mobile, address, note, totalAmount, receivedAmount, balanceAmount, createdAt: created.toISOString(), updatedByName: currentProfile.name, updatedAt: serverTimestamp() };
+      const payload = { name, mobile, address, note, createdAt: created.toISOString(), updatedByName: currentProfile.name, updatedAt: serverTimestamp() };
       payload[mod.primaryField.key] = f1; if (mod.secondaryField) payload[mod.secondaryField.key] = f2; if (mod.hasType) payload.type = typeVal;
+
+      // Only include payment fields if user has Edit Payment permission (or 0 on new record)
+      if (canEditPay()) {
+        const tot = num($("#fTotalAmt").value), rec = num($("#fRecAmt").value);
+        payload.totalAmount = tot; payload.receivedAmount = rec; payload.balanceAmount = Math.max(0, tot - rec);
+      } else if (!editingId) {
+        payload.totalAmount = 0; payload.receivedAmount = 0; payload.balanceAmount = 0;
+      }
+
       try {
         if (editingId) {
           const ex = (dataStore[activeModule]||[]).find(x => x.id === editingId);
@@ -844,13 +918,30 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       if (btn.dataset.act === "detail") openDetailModal(id);
       if (btn.dataset.act === "edit") openModal(id);
       if (btn.dataset.act === "del") {
-        if (!confirm(`Pakka delete karna hai? Ye sabhi users ke liye ${mod.short} aur iske documents delete ho jayenge.`)) return;
-        try {
-          const target = (dataStore[activeModule]||[]).find(x => x.id === id);
-          await deleteDoc(doc(db, mod.col, id));
-          await Promise.all(allDocs.filter(d => d.customerId === id).map(d => deleteDocAndChunks(d.id).catch(()=>{})));
-          toast("Delete ho gaya"); logActivity(`Deleted ${mod.short}: ${target?target.name:id}`, mod);
-        } catch (err) { toast("Delete error: " + err.message); }
+        const target = (dataStore[activeModule]||[]).find(x => x.id === id);
+        if (!target) return;
+        if (isAdminUser()) {
+          if (!confirm(`Pakka delete karna hai? Ye sabhi users ke liye ${mod.short} aur iske documents delete ho jayenge.`)) return;
+          try {
+            await deleteDoc(doc(db, mod.col, id));
+            await Promise.all(allDocs.filter(d => d.customerId === id).map(d => deleteDocAndChunks(d.id).catch(()=>{})));
+            toast("Delete ho gaya"); logActivity(`Deleted ${mod.short}: ${target.name || id}`, mod);
+          } catch (err) { toast("Delete error: " + err.message); }
+        } else {
+          if (hasPendingDel(mod.col, id)) return toast("Delete request pehle se Admin ke paas pending hai.");
+          if (!confirm(`"${target.name || "Customer"}" delete karne ki request Admin ko bhejni hai? Admin ke approve karne ke baad hi delete hoga.`)) return;
+          try {
+            await addDoc(collection(db, "delete_requests"), {
+              status: "pending", targetType: "v7_customer", targetCol: mod.col, targetId: id, moduleId: mod.id,
+              itemTitle: `${target.name || "Unnamed"} (${target.mobile || getPrimaryVal(target, mod)})`,
+              itemDetails: `Dept: ${mod.short} | ID: ${getPrimaryVal(target, mod)} | Status: ${target.status || "Pending"}`,
+              requestedByUid: currentUser.uid, requestedByName: currentProfile.name, requestedByEmail: currentProfile.email,
+              requestedAt: new Date().toISOString(), serverAt: serverTimestamp()
+            });
+            toast("Sent to Admin • Waiting for approval ⏳");
+            logActivity(`Requested Delete (${mod.short}): ${target.name || id}`, mod);
+          } catch (err) { toast("Request error: " + err.message); }
+        }
       }
     });
 
@@ -872,10 +963,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     } catch {}
   }
 
-  function clearDataStreams() {
-    dataUnsubs.forEach(fn => { try{ fn(); }catch{} });
-    dataUnsubs = [];
-  }
+  function clearDataStreams() { dataUnsubs.forEach(fn => { try{ fn(); }catch{} }); dataUnsubs = []; }
 
   function startDataStreams() {
     if (dataUnsubs.length) return;
@@ -890,34 +978,37 @@ main{max-width:1100px;margin:0 auto;padding:16px}
       }, err => toast(`${mod.short} Rule Error: ${err.code}`)));
     });
 
-    dataUnsubs.push(onSnapshot(collection(db, "customer_documents"), qSnap => {
-      allDocs = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (activeModule) {
-        renderWorkspace();
-        if (detailId) { const cur = (dataStore[activeModule] || []).find(x => x.id === detailId); if (cur) renderDetailDocs(cur); }
-      }
-    }, err => toast("customer_documents Rule Error: " + err.code)));
+    dataUnsubs.push(
+      onSnapshot(collection(db, "customer_documents"), qSnap => {
+        allDocs = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (activeModule) {
+          renderWorkspace();
+          if (detailId) { const cur = (dataStore[activeModule] || []).find(x => x.id === detailId); if (cur) renderDetailDocs(cur); }
+        }
+      }),
+      onSnapshot(collection(db, "delete_requests"), qSnap => {
+        deleteReqs = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (activeModule) {
+          renderWorkspace();
+          if (detailId) { const cur = (dataStore[activeModule] || []).find(x => x.id === detailId); if (cur) renderDetailDocs(cur); }
+        }
+      })
+    );
   }
 
   function evaluateGate() {
     if (accessDenied) return;
-    const isAdmin = currentProfile?.role === "admin";
+    const isAdmin = isAdminUser();
     const locked = (siteMaint || toolMaint) && !(isAdmin && adminBypassed);
 
     if (locked) {
-      clearDataStreams();
-      closeModal(); closeDetailModal(); $("#previewOverlay").classList.remove("show");
-      $("#appWrap").classList.add("hidden");
-      $("#guardScreen").classList.remove("hidden");
-      $("#guardSpinner").classList.add("hidden");
-      $("#guardEmoji").classList.remove("hidden");
+      clearDataStreams(); closeModal(); closeDetailModal(); $("#previewOverlay").classList.remove("show");
+      $("#appWrap").classList.add("hidden"); $("#guardScreen").classList.remove("hidden");
+      $("#guardSpinner").classList.add("hidden"); $("#guardEmoji").classList.remove("hidden");
       $("#guardTitle").style.color = "#d97706";
       $("#guardTitle").textContent = siteMaint ? "Site Under Maintenance" : "Customer Tracker (V7) Under Maintenance";
-      $("#guardMsg").textContent = siteMaint
-        ? (siteMaintMsg || "Poori website abhi maintenance par hai. Kripya kuch der baad dobara try karein.")
-        : "Admin ne Customer Tracker (V7) ko abhi maintenance par rakha hai. Kripya baad mein try karein.";
-      $("#guardBackBtn").classList.remove("hidden");
-      $("#guardAdminBypassBtn").classList.toggle("hidden", !isAdmin);
+      $("#guardMsg").textContent = siteMaint ? (siteMaintMsg || "Poori website abhi maintenance par hai.") : "Admin ne Customer Tracker (V7) ko maintenance par rakha hai.";
+      $("#guardBackBtn").classList.remove("hidden"); $("#guardAdminBypassBtn").classList.toggle("hidden", !isAdmin);
       return;
     }
 
@@ -931,49 +1022,52 @@ main{max-width:1100px;margin:0 auto;padding:16px}
     clearDataStreams();
     if (!fbUser) { goBackToWorkshop(); return; }
     try {
-      const snap = await getDoc(doc(db, "users", fbUser.uid));
+      const userRef = doc(db, "users", fbUser.uid);
+      const snap = await getDoc(userRef);
       if (!snap.exists() || snap.data().status === "blocked") { goBackToWorkshop(); return; }
-      const profile = snap.data();
-      const allowed = profile.role === "admin" ? ["v1","v2","v3","v4","v5","v6","v7"] : (Array.isArray(profile.allowedVersions) ? profile.allowedVersions : ["v4"]);
 
       bindUI();
       $("#guardAdminBypassBtn").onclick = () => { adminBypassed = true; evaluateGate(); };
 
-      if (!allowed.includes("v7")) {
-        accessDenied = true;
-        $("#guardSpinner").classList.add("hidden"); $("#guardEmoji").classList.remove("hidden"); $("#guardEmoji").textContent = "🔒";
-        $("#guardTitle").textContent = "Access Restricted (V7)"; $("#guardTitle").style.color = "#dc2626";
-        $("#guardMsg").textContent = "Aapke account ko Customer Tracker (V7) ki permission nahi hai. Admin se permission maangein.";
-        $("#guardBackBtn").classList.remove("hidden"); $("#guardAdminBypassBtn").classList.add("hidden");
-        return;
-      }
-
-      accessDenied = false;
-      currentUser = fbUser; currentProfile = profile;
-      $("#syncUserLine").textContent = `☁ Live Firebase Sync • Logged in: ${profile.name}`;
-
-      // Check initial maintenance status BEFORE showing appWrap
       const [wsSnap, toolSnap] = await Promise.all([
         getDoc(doc(db, "settings", "workspace")).catch(() => null),
         getDoc(doc(db, "tools", "v7")).catch(() => null)
       ]);
-      if (wsSnap && wsSnap.exists()) {
-        siteMaint = Boolean(wsSnap.data().siteMaintenance);
-        siteMaintMsg = wsSnap.data().siteMaintenanceMsg || "";
-      }
-      if (toolSnap && toolSnap.exists()) {
-        toolMaint = toolSnap.data().status === "maintenance";
-      }
+      if (wsSnap && wsSnap.exists()) { siteMaint = Boolean(wsSnap.data().siteMaintenance); siteMaintMsg = wsSnap.data().siteMaintenanceMsg || ""; }
+      if (toolSnap && toolSnap.exists()) { toolMaint = toolSnap.data().status === "maintenance"; }
 
-      openModule(null);
-      evaluateGate();
+      currentUser = fbUser;
 
-      // Live maintenance listeners (if site is open, closes instantly!)
       unsubs.push(
+        onSnapshot(userRef, uSnap => {
+          if (!uSnap.exists() || uSnap.data().status === "blocked") { goBackToWorkshop(); return; }
+          currentProfile = uSnap.data();
+          const allowed = currentProfile.role === "admin"
+            ? ["v1","v2","v3","v4","v5","v6","v7"]
+            : (Array.isArray(currentProfile.allowedVersions) ? currentProfile.allowedVersions : ["v4"]);
+
+          if (!allowed.includes("v7")) {
+            accessDenied = true; clearDataStreams();
+            $("#appWrap").classList.add("hidden"); $("#guardScreen").classList.remove("hidden");
+            $("#guardSpinner").classList.add("hidden"); $("#guardEmoji").classList.remove("hidden"); $("#guardEmoji").textContent = "🔒";
+            $("#guardTitle").textContent = "Access Restricted (V7)"; $("#guardTitle").style.color = "#dc2626";
+            $("#guardMsg").textContent = "Aapke account ko Customer Tracker (V7) ki permission nahi hai.";
+            $("#guardBackBtn").classList.remove("hidden"); $("#guardAdminBypassBtn").classList.add("hidden");
+            return;
+          }
+
+          accessDenied = false;
+          $("#syncUserLine").textContent = `☁ Live Firebase Sync • Logged in: ${currentProfile.name}`;
+          if (!activeModule) renderPicker();
+          else {
+            renderWorkspace();
+            if (detailId) openDetailModal(detailId);
+          }
+          evaluateGate();
+        }),
         onSnapshot(doc(db, "settings", "workspace"), s => {
           const d = s.exists() ? s.data() : {};
-          siteMaint = Boolean(d.siteMaintenance);
-          siteMaintMsg = d.siteMaintenanceMsg || "";
+          siteMaint = Boolean(d.siteMaintenance); siteMaintMsg = d.siteMaintenanceMsg || "";
           if (!siteMaint && !toolMaint) adminBypassed = false;
           evaluateGate();
         }),
