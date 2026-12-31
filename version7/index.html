@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -14,32 +14,32 @@ body{font-family:'Segoe UI',system-ui,-apple-system,'Noto Sans',sans-serif;backg
 .guard-screen{min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center}
 .guard-card{max-width:460px;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
 .spinner{width:38px;height:38px;margin:0 auto 12px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.topbar{background:linear-gradient(135deg,var(--accent),var(--accent2) 65%,#0d9488);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(11,78,162,.24);position:sticky;top:0;z-index:20}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:21px;flex:none}
-.brand h1{font-size:16px;margin:0;font-weight:700}.brand p{margin:2px 0 0;font-size:11.5px;opacity:.88}
+.topbar{background:linear-gradient(135deg,var(--accent),var(--accent2) 65%,#0d9488);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(11,78,162,.24);position:sticky;top:0;z-index:25}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:20px;flex:none}
+.brand h1{font-size:15.5px;margin:0;font-weight:700}.brand p{margin:1px 0 0;font-size:11px;opacity:.88}
 .top-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.today-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:600;color:#fff;text-decoration:none;cursor:pointer;font-family:inherit;white-space:nowrap}
-main{max-width:1160px;margin:0 auto;padding:14px}
+.view-switch{display:inline-flex;background:rgba(0,0,0,.22);padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
+.vs-btn{border:none;background:transparent;color:rgba(255,255,255,.85);padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.vs-btn.active{background:#fff;color:#0b4ea2;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.today-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:600;color:#fff;text-decoration:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+
+/* MAIN VIEW STYLES */
+main#mainViewWrap{max-width:1160px;margin:0 auto;padding:14px}
 .selector-head{text-align:center;margin:8px 0 18px}.selector-head h2{margin:0 0 4px;font-size:22px;font-weight:800}.selector-head p{margin:0;color:var(--muted);font-size:13.5px}
 .picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pick-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:left;cursor:pointer;font-family:inherit;color:inherit;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:.18s}
-.pick-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,35,70,.13);border-color:var(--mc,#0b4ea2)}
 .pick-card.vault-hero{grid-column:1 / -1;background:linear-gradient(135deg,#0b1f3a,#0b4ea2 55%,#0d9488);color:#fff;border:none}
-.pick-card.vault-hero p{color:rgba(255,255,255,.82)}
-.pick-card.vault-hero .ps-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18)}
-.pick-card.vault-hero .ps-box b,.pick-card.vault-hero .ps-box span,.pick-card.vault-hero .pick-cta{color:#fff}
-.pick-card.vault-hero .pick-tag{background:rgba(255,255,255,.2);color:#fff}
+.pick-card.vault-hero p{color:rgba(255,255,255,.82)}.pick-card.vault-hero .ps-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18)}
+.pick-card.vault-hero .ps-box b,.pick-card.vault-hero .ps-box span,.pick-card.vault-hero .pick-cta{color:#fff}.pick-card.vault-hero .pick-tag{background:rgba(255,255,255,.2);color:#fff}
 .pick-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pick-ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;color:#fff;background:linear-gradient(135deg,var(--mc,#0b4ea2),var(--mc2,#1d6fd6))}
 .pick-tag{font-size:10.5px;font-weight:800;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#f1f5f9;color:var(--mc,#0b4ea2)}
 .pick-card h3{margin:0;font-size:18.5px;font-weight:800}.pick-card p{margin:3px 0 0;font-size:13px;color:var(--muted)}
-.pick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:10px;border-top:1px dashed var(--line)}
-.pick-card.vault-hero .pick-stats{border-top-color:rgba(255,255,255,.22)}
+.pick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:10px;border-top:1px dashed var(--line)}.pick-card.vault-hero .pick-stats{border-top-color:rgba(255,255,255,.22)}
 .ps-box{background:#f8fafd;border-radius:10px;padding:7px 8px;text-align:center}.ps-box b{display:block;font-size:16px;font-weight:800}.ps-box span{font-size:10.5px;color:var(--muted);font-weight:600}
 .pick-cta{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mc,#0b4ea2)}
 .switch-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.switch-pills{display:flex;gap:5px;overflow-x:auto;background:#fff;padding:4px;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);max-width:100%;scrollbar-width:none}
-.switch-pills::-webkit-scrollbar{display:none}
+.switch-pills{display:flex;gap:5px;overflow-x:auto;background:#fff;padding:4px;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);max-width:100%;scrollbar-width:none}.switch-pills::-webkit-scrollbar{display:none}
 .sw-pill{border:none;background:transparent;padding:8px 12px;border-radius:8px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
 .sw-pill.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
 .migrate-bar{background:#fff8e6;border:1px solid #f7d58b;color:#8a5300;border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600}
@@ -59,28 +59,24 @@ main{max-width:1160px;margin:0 auto;padding:14px}
 .btn{border:none;border-radius:11px;padding:10px 15px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:var(--touch);text-decoration:none;white-space:nowrap}
 .btn:disabled{opacity:.6}.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}.btn-outline{background:#fff;border:1.5px solid var(--accent2);color:var(--accent)}.btn-green{background:#0f9d58;color:#fff}.btn-dark{background:#142238;color:#fff}.btn-ghost{background:#f1f5f9;color:#475569;border:1px solid var(--line)}
 .tabs-row{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
-.tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:var(--shadow);flex:1;min-width:210px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:var(--shadow);flex:1;min-width:210px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tab{border:none;background:transparent;padding:9px 11px;border-radius:8px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--muted);font-family:inherit;display:flex;gap:5px;align-items:center;flex:1;justify-content:center;white-space:nowrap}
 .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}.tab span{background:rgba(0,0,0,.08);padding:1px 6px;border-radius:999px;font-size:10.5px}.tab.active span{background:rgba(255,255,255,.25)}
 .pdf-btns{display:flex;gap:7px;flex-wrap:wrap}
 
-/* VAULT MASTER CARDS */
+/* VAULT CARDS */
 .v-group-card{background:#fff;border:1px solid #cbd5e1;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
 .vg-head{background:linear-gradient(135deg,#f0f7ff,#eefbf9);padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.vg-title{font-size:16px;font-weight:800;color:#0b4ea2;margin:0;word-break:break-word}
-.vg-sub{font-size:12px;color:#334155;font-weight:600;margin-top:3px;word-break:break-word}
+.vg-title{font-size:16px;font-weight:800;color:#0b4ea2;margin:0;word-break:break-word}.vg-sub{font-size:12px;color:#334155;font-weight:600;margin-top:3px;word-break:break-word}
 .vg-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.vg-pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#dbeafe;color:#1d4ed8}
-.vg-pill.ok{background:#dcfce7;color:#059669}.vg-pill.mute{background:#f1f5f9;color:#64748b}
+.vg-pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#dbeafe;color:#1d4ed8}.vg-pill.ok{background:#dcfce7;color:#059669}.vg-pill.mute{background:#f1f5f9;color:#64748b}
 .vg-body{padding:12px 14px;display:grid;gap:12px}
-.vg-sec-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.vg-sec-label{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .vc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;flex-wrap:wrap;margin-bottom:6px}
-.vc-row:last-child{margin-bottom:0}
 .vc-left{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;flex:1;font-size:12.5px}
 .dept-chip{font-size:10px;font-weight:800;padding:3px 7px;border-radius:5px;color:#fff;text-transform:uppercase}
 .d-elpc{background:#0b4ea2}.d-dda{background:#0d9488}.d-igl{background:#c2410c}.d-djb{background:#0369a1}.d-general{background:#475569}
-.floor-chip{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe}
+.floor-chip{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe}
 .vg-docs-box{background:#f8fafd;border:1px dashed #94a3b8;border-radius:12px;padding:11px}
 .vg-doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .vg-doc-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
@@ -92,18 +88,60 @@ main{max-width:1160px;margin:0 auto;padding:14px}
 .type-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef4ff;color:#1d4ed8}
 .doc-count-tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#ecfdf5;color:#059669;border:1px solid #a7f3d0;cursor:pointer}
 .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;font-size:12.5px;color:var(--muted)}.meta span{display:inline-flex;align-items:center;gap:4px;word-break:break-all;background:#f8fafc;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
-.pay-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;border-radius:10px;background:#f8fafd;border:1px solid var(--line);font-size:12px;font-weight:600}
-.pay-strip .p-due{color:#c62828}.pay-strip .p-paid{color:#0f9d58}
+.pay-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;border-radius:10px;background:#f8fafd;border:1px solid var(--line);font-size:12px;font-weight:600}.pay-strip .p-due{color:#c62828}.pay-strip .p-paid{color:#0f9d58}
 .status-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;max-width:100%;word-break:break-word}
 .s-pending{background:#fff4e0;color:#b26a00}.s-blue{background:#e8f1ff;color:#1d4ed8}.s-purple{background:#f3e8ff;color:#6b46c1}.s-red{background:#ffe9e9;color:#c62828}.s-teal{background:#e0f7f4;color:#0f766e}.s-done{background:#e6f7ec;color:#0f9d58}.s-custom{background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0}
 .time-row{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
 .note{margin:8px 0 0;font-size:12.5px;color:#3d4a5e;background:#f8fafc;padding:8px 10px;border-radius:8px;word-break:break-word}
 .card-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.status-select{flex:1;min-width:130px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-family:inherit;background:#fbfcfe;min-height:var(--touch)}
 .btn-mini{border:1px solid var(--line);background:#fbfcfe;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;color:#475569;min-height:38px;display:inline-flex;align-items:center;gap:4px}
-.btn-mini.info{background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8}
-.btn-mini.wait{background:#fff4e0;border-color:#fde68a;color:#b26a00;cursor:default;font-size:11.5px}
-.btn-mini.danger:active{background:#ffecec;border-color:var(--red);color:var(--red)}
+.btn-mini.info{background:#eef4ff;border-color:#bfdbfe;color:#1d4ed8}.btn-mini.wait{background:#fff4e0;border-color:#fde68a;color:#b26a00;cursor:default;font-size:11.5px}.btn-mini.danger:active{background:#ffecec;border-color:var(--red);color:var(--red)}
 .empty{text-align:center;padding:40px 18px;background:#fff;border-radius:14px;border:1px dashed var(--line)}.empty-ico{font-size:40px;margin-bottom:8px}.empty h4{margin:0 0 5px}.empty p{margin:0;font-size:13px;color:var(--muted)}
+
+/* =========================================================================
+   BETA VIEW (CLEAN PHONEBOOK + DIRECT DOCS — ENGLISH STATUSES)
+========================================================================= */
+#betaViewWrap{max-width:720px;margin:0 auto;padding:12px 12px 32px}
+.b-bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.b-search{flex:1;display:flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--line);border-radius:15px;padding:0 13px;box-shadow:var(--shadow)}
+.b-search:focus-within{border-color:#0b4ea2}
+.b-search input{flex:1;border:none;outline:none;padding:13px 0;font-size:15.5px;font-family:inherit;background:transparent;min-width:0}
+.b-act-btn{border:none;background:#0b4ea2;color:#fff;height:48px;padding:0 14px;border-radius:14px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:var(--shadow)}
+.b-more-btn{border:1.5px solid var(--line);background:#fff;color:#0f172a;width:48px;height:48px;border-radius:14px;font-size:21px;font-weight:800;cursor:pointer;flex:none;box-shadow:var(--shadow)}
+.b-filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}.b-filters::-webkit-scrollbar{display:none}
+.b-fpill{border:1.5px solid var(--line);background:#fff;color:#334155;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
+.b-fpill.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.b-fpill[data-bf="elpc"].active{background:#0b4ea2;border-color:#0b4ea2}
+.b-fpill[data-bf="dda"].active{background:#0d9488;border-color:#0d9488}
+.b-fpill[data-bf="igl"].active{background:#c2410c;border-color:#c2410c}
+.b-fpill[data-bf="djb"].active{background:#0369a1;border-color:#0369a1}
+.b-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.b-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.b-user{display:flex;align-items:center;gap:11px;min-width:0}
+.b-av{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0b4ea2,#0d9488)}
+.b-name{margin:0;font-size:16.5px;font-weight:800;line-height:1.2;word-break:break-word}
+.b-phone{margin:2px 0 0;font-size:13px;font-weight:700;color:#475569}
+.b-comms{display:flex;gap:6px;flex:none}
+.q-circle{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;text-decoration:none;font-size:18px;border:1px solid var(--line);background:#f1f5f9}
+.q-circle.call{background:#eff6ff;border-color:#bfdbfe}.q-circle.wa{background:#ecfdf5;border-color:#a7f3d0}
+.b-cases{margin:11px 0;display:grid;gap:6px}
+.b-case{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:11px;background:#f8fafc;border:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.b-case-l{display:flex;align-items:center;gap:6px;font-weight:700;min-width:0;flex:1;flex-wrap:wrap}
+.b-st-btn{border:none;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.b-big{border:none;border-radius:12px;padding:11px 10px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px}
+.b-big.docs{background:#eff6ff;color:#0b4ea2;border:1.5px solid #bfdbfe}
+.b-big.up{background:linear-gradient(135deg,#0b4ea2,#0d9488);color:#fff}
+.b-doc-head{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:12px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.b-doc-row{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px;margin-bottom:9px;box-shadow:0 3px 10px rgba(15,23,42,.05);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.b-dl{border:none;background:#0b4ea2;color:#fff;border-radius:11px;padding:9px 13px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;min-height:40px}
+.pic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.pic-btn{border:2px solid var(--line);background:#f8fafc;border-radius:14px;padding:12px 6px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.pic-btn span.emo{font-size:28px;line-height:1}.pic-btn.active{border-color:#0b4ea2;background:#eff6ff;color:#0b4ea2}
+.file-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:2.5px dashed #0b4ea2;background:#eff6ff;color:#0b4ea2;border-radius:16px;padding:20px 14px;cursor:pointer;text-align:center;font-weight:800;font-size:15px}
+.file-drop small{font-size:12px;font-weight:600;color:#475569}
+.menu-list{display:grid;gap:8px}
+.menu-item{border:1px solid var(--line);background:#f8fafc;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-family:inherit;width:100%}
 
 /* MODALS */
 .overlay{position:fixed;inset:0;background:rgba(10,20,40,.58);display:none;z-index:100;backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:12px}.overlay.show{display:flex}
@@ -115,17 +153,13 @@ main{max-width:1160px;margin:0 auto;padding:14px}
 .field label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px}
 .field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;font-family:inherit;outline:none;background:#fbfcfe;min-height:var(--touch)}
 .field input[readonly]{background:#f1f5f9;font-weight:800;color:#c62828}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pay-form-box{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:11px}
-.pay-form-box h4{margin:0 0 8px;font-size:12.5px;color:var(--accent);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pay-form-box{background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:11px}.pay-form-box h4{margin:0 0 8px;font-size:12.5px;color:var(--accent);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .modal-foot{padding:12px 16px 14px;display:flex;gap:8px;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line)}.modal-foot .btn{flex:1}
 .custom-status-wrap{display:none;margin-top:8px}.custom-status-wrap.show{display:block}
 .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;background:#f8fafd;border:1px solid var(--line);border-radius:13px;padding:12px}
-.detail-item{font-size:12.5px}.detail-item small{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:2px}.detail-item b{word-break:break-word}
-.detail-full{grid-column:1 / -1}
-.doc-box{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fbfcfe}
-.doc-box h3{margin:0 0 9px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.detail-item{font-size:12.5px}.detail-item small{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:2px}.detail-item b{word-break:break-word}.detail-full{grid-column:1 / -1}
+.doc-box{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fbfcfe}.doc-box h3{margin:0 0 9px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .preset-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .preset-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--ink)}
 .preset-chip:hover,.preset-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -135,21 +169,13 @@ main{max-width:1160px;margin:0 auto;padding:14px}
 .doc-thumb{width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid var(--line);flex:none;cursor:pointer;background:#f1f5f9;display:grid;place-items:center;font-size:19px}
 .doc-meta{min-width:0}.doc-meta strong{display:block;font-size:13px;word-break:break-word}.doc-meta small{display:block;font-size:11px;color:var(--muted);word-break:break-all}
 .doc-actions{display:flex;gap:5px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);background:#142238;color:#fff;padding:12px 20px;border-radius:11px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:200;pointer-events:none;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);background:#142238;color:#fff;padding:12px 20px;border-radius:11px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:250;pointer-events:none;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}
 
-/* MOBILE FIRST POLISH */
 @media(max-width:740px){
-  .vg-doc-grid{grid-template-columns:1fr}
-  .picker-grid,.pay-summary{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
-  .pdf-btns{width:100%}.pdf-btns .btn{flex:1;font-size:12px;padding:9px}
-  .toolbar .btn,.toolbar .sort-sel{flex:1;min-width:140px}
-  .row2,.row3,.detail-grid{grid-template-columns:1fr}
-  .overlay{padding:0}.modal,.modal.wide{border-radius:0;max-height:100vh;height:100vh;max-width:100%}
-  .vc-row{flex-direction:column;align-items:flex-start}
-  .vg-doc-item{flex-direction:column;align-items:flex-start}
-  .vg-doc-item .doc-actions{width:100%}
-  .vg-doc-item .doc-actions button{flex:1}
+  .vg-doc-grid,.picker-grid,.pay-summary{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:8px}
+  .pdf-btns{width:100%}.pdf-btns .btn{flex:1;font-size:12px;padding:9px}.toolbar .btn,.toolbar .sort-sel{flex:1;min-width:140px}
+  .row2,.row3,.detail-grid{grid-template-columns:1fr}.overlay{padding:0}.modal,.modal.wide{border-radius:0;max-height:100vh;height:100vh;max-width:100%}
+  .vc-row,.vg-doc-item{flex-direction:column;align-items:flex-start}.vg-doc-item .doc-actions{width:100%}.vg-doc-item .doc-actions button{flex:1}
 }
 </style>
 </head>
@@ -159,10 +185,10 @@ main{max-width:1160px;margin:0 auto;padding:14px}
   <div class="guard-card">
     <div class="spinner" id="guardSpinner"></div>
     <div id="guardEmoji" class="hidden" style="font-size:44px;margin-bottom:8px;">🔧</div>
-    <h3 id="guardTitle" style="margin:0 0 8px;">Firebase se connect ho raha hai...</h3>
-    <p id="guardMsg" style="margin:0 0 18px;color:var(--muted);font-size:14px;">Customer Tracker live data load ho raha hai.</p>
+    <h3 id="guardTitle" style="margin:0 0 8px;">Connecting to Firebase...</h3>
+    <p id="guardMsg" style="margin:0 0 18px;color:var(--muted);font-size:14px;">Loading Customer Tracker data...</p>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-      <button type="button" id="guardBackBtn" class="btn btn-primary hidden">← Workshop par Wapas Jaayein</button>
+      <button type="button" id="guardBackBtn" class="btn btn-primary hidden">← Back to Workshop</button>
       <button type="button" id="guardAdminBypassBtn" class="btn btn-ghost hidden">👁 Admin Preview</button>
     </div>
   </div>
@@ -172,45 +198,43 @@ main{max-width:1160px;margin:0 auto;padding:14px}
   <header class="topbar">
     <div class="brand">
       <div class="logo" id="topIcon">📋</div>
-      <div><h1 id="topTitle">Customer Tracker</h1><p id="syncUserLine">☁ Firebase Live Sync (All Users)</p></div>
+      <div><h1 id="topTitle">Customer Tracker</h1><p id="syncUserLine">☁ Live Firebase Sync</p></div>
     </div>
     <div class="top-right">
+      <!-- DUAL VIEW SWITCHER: MAIN VIEW & BETA VIEW -->
+      <div class="view-switch" role="tablist" aria-label="Choose view">
+        <button type="button" class="vs-btn active" id="viewModeMain">Main View</button>
+        <button type="button" class="vs-btn" id="viewModeBeta">✨ Beta View</button>
+      </div>
       <button type="button" class="today-chip hidden" id="backToCardsBtn">⊞ All 5 Options</button>
       <button type="button" class="today-chip" id="workshopBackLink">← Workshop</button>
-      <div class="today-chip" id="todayChip">📅</div>
     </div>
   </header>
 
-  <main>
-    <!-- HOME: 5 CARDS (VAULT + 4 DEPARTMENTS) -->
+  <!-- ==================== 1. MAIN VIEW (ORIGINAL V7) ==================== -->
+  <main id="mainViewWrap">
     <section id="homeSelector">
-      <div class="selector-head"><h2>Customer Tracker &amp; Master Vault</h2><p>Kisi ek service ko kholein ya 5th Master Card se sabhi Clients, Mobiles &amp; Docs ek saath dekhein</p></div>
+      <div class="selector-head"><h2>Customer Tracker &amp; Master Vault</h2><p>Select a service or open Master Vault to view all clients &amp; documents together</p></div>
       <div id="migrateBar" class="migrate-bar hidden"><span id="migrateText"></span><button type="button" class="btn btn-primary" id="migrateBtn" style="min-height:36px;padding:7px 14px;font-size:12.5px;">☁ Upload to Firebase</button></div>
       <div class="picker-grid" id="cardsPicker"></div>
     </section>
 
-    <!-- 5TH CARD: CLIENT & MOBILE MASTER VAULT -->
     <section id="vaultWorkspace" class="hidden">
-      <div class="switch-bar">
-        <div class="switch-pills" id="vaultSwitchBar"></div>
-      </div>
-
+      <div class="switch-bar"><div class="switch-pills" id="vaultSwitchBar"></div></div>
       <section class="stats" id="vaultSummaryStrip"></section>
-
       <section class="toolbar">
-        <div class="search-wrap"><span>🔍</span><input id="vaultSearch" placeholder="Mobile no, Name, Case ID / CA / ARN, Floor ya Doc..." /></div>
-        <select id="vaultSort" class="sort-sel" aria-label="Sort clients">
+        <div class="search-wrap"><span>🔍</span><input id="vaultSearch" placeholder="Mobile, Name, Case ID / CA / ARN, Floor or Doc..." /></div>
+        <select id="vaultSort" class="sort-sel">
           <option value="newest">Sort: Newest</option>
           <option value="mobile">Sort: Mobile (0–9)</option>
           <option value="name">Sort: Name (A–Z)</option>
-          <option value="caseId">Sort: Case ID / ARN (A–Z)</option>
+          <option value="caseId">Sort: Case ID / ARN</option>
           <option value="mostCases">Sort: Most Cases</option>
           <option value="mostDocs">Sort: Most Docs</option>
         </select>
         <button type="button" class="btn btn-outline" id="vaultMergeBtn">🔗 Merge Clients</button>
         <button type="button" class="btn btn-primary" id="vaultDirectUploadBtn">＋ Direct Doc / Bond</button>
       </section>
-
       <section class="tabs-row">
         <div class="tabs" id="vaultFilterPills">
           <button type="button" class="tab active" data-vf="all">All Clients</button>
@@ -224,28 +248,26 @@ main{max-width:1160px;margin:0 auto;padding:14px}
           <button type="button" class="btn btn-ghost" id="vaultModeMobile" style="min-height:40px;font-size:12.5px;">📱 Mobile View</button>
         </div>
       </section>
-
       <section id="vaultList"></section>
     </section>
 
-    <!-- DEPARTMENT WORKSPACE (ELPC, DDA, IGL, DJB) -->
     <section id="moduleWorkspace" class="hidden">
       <div class="switch-bar"><div class="switch-pills" id="modSwitchBar"></div></div>
       <a class="quick-btn" id="quickBtn" href="#" target="_top">
         <span class="q-ico" id="quickIco">⚡</span>
-        <span><b id="quickTitle">Portal Kholo</b><small id="quickSub">Official portal (Same Tab)</small></span>
+        <span><b id="quickTitle">Open Portal</b><small id="quickSub">Official portal (Same Tab)</small></span>
         <span class="arrow">→</span>
       </a>
       <section class="stats">
         <div class="stat"><span class="s-num" id="stTotal">0</span><span class="s-lbl">Total</span></div>
         <div class="stat pending"><span class="s-num" id="stPending">0</span><span class="s-lbl">Pending</span></div>
         <div class="stat done"><span class="s-num" id="stDone">0</span><span class="s-lbl">Complete</span></div>
-        <div class="stat today"><span class="s-num" id="stToday">0</span><span class="s-lbl">Aaj Added</span></div>
+        <div class="stat today"><span class="s-num" id="stToday">0</span><span class="s-lbl">Added Today</span></div>
       </section>
       <section class="pay-summary hidden" id="paySummaryBar">
-        <div class="pay-sum-box"><small>💰 Total Baat Hui</small><strong id="sumTotalAmt">₹0</strong></div>
-        <div class="pay-sum-box"><small>✅ Total Received</small><strong id="sumRecAmt" style="color:#0f9d58;">₹0</strong></div>
-        <div class="pay-sum-box"><small>⏳ Total Bacha Hai</small><strong id="sumBalAmt" style="color:#c62828;">₹0</strong></div>
+        <div class="pay-sum-box"><small>💰 Total Deal</small><strong id="sumTotalAmt">₹0</strong></div>
+        <div class="pay-sum-box"><small>✅ Received</small><strong id="sumRecAmt" style="color:#0f9d58;">₹0</strong></div>
+        <div class="pay-sum-box"><small>⏳ Balance</small><strong id="sumBalAmt" style="color:#c62828;">₹0</strong></div>
       </section>
       <section class="toolbar">
         <div class="search-wrap"><span>🔍</span><input id="search" placeholder="Search..."></div>
@@ -254,7 +276,7 @@ main{max-width:1160px;margin:0 auto;padding:14px}
       <section class="tabs-row">
         <div class="tabs"><button class="tab active" data-tab="pending">⏳ Pending <span id="cntPending">0</span></button><button class="tab" data-tab="complete">✅ Complete <span id="cntComplete">0</span></button></div>
         <div class="pdf-btns">
-          <button class="btn btn-green" id="csvData">⬇ Download Data (Excel)</button>
+          <button class="btn btn-green" id="csvData">⬇ Download Excel</button>
           <button class="btn btn-outline" id="pdfPending">⬇ Pending PDF</button>
           <button class="btn btn-dark" id="pdfAll">⬇ All PDF</button>
         </div>
@@ -262,45 +284,73 @@ main{max-width:1160px;margin:0 auto;padding:14px}
       <section id="list"></section>
     </section>
   </main>
+
+  <!-- ==================== 2. BETA VIEW (SIMPLE PHONEBOOK + DIRECT DOCS) ==================== -->
+  <div id="betaViewWrap" class="hidden">
+    <div id="betaHome">
+      <div class="b-bar">
+        <div class="b-search"><span>🔍</span><input id="betaSearch" type="search" placeholder="Search Name, Mobile, Case ID, Doc..." /></div>
+        <button type="button" class="b-act-btn" id="betaAddBtn">＋ New</button>
+        <button type="button" class="b-more-btn" id="betaMoreBtn" aria-label="More options">⋮</button>
+      </div>
+      <div class="b-filters" id="betaFilters">
+        <button type="button" class="b-fpill active" data-bf="all">All</button>
+        <button type="button" class="b-fpill" data-bf="elpc">⚡ ELPC</button>
+        <button type="button" class="b-fpill" data-bf="dda">🏛 DDA</button>
+        <button type="button" class="b-fpill" data-bf="igl">🔥 IGL</button>
+        <button type="button" class="b-fpill" data-bf="djb">💧 DJB</button>
+      </div>
+      <div id="betaCustomerList"></div>
+    </div>
+
+    <div id="betaDocsScreen" class="hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost" id="betaDocsBackBtn" style="min-height:40px;padding:8px 14px;">← Back</button>
+        <div id="betaDocsComms" style="display:flex;gap:6px;"></div>
+      </div>
+      <div class="b-doc-head" id="betaDocsProfile"></div>
+      <div id="betaDocsList"></div>
+      <button type="button" class="b-big up" id="betaDocsUploadBtn" style="width:100%;margin-top:10px;">＋ Upload Document (Photo / PDF / Word)</button>
+    </div>
+  </div>
 </div>
 
+<!-- ==================== SHARED MODALS ==================== -->
 <!-- ADD / EDIT CUSTOMER MODAL -->
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="modal-head"><h2 id="modalTitle">Add Record</h2><button class="close-x" id="closeModal" type="button">✕</button></div>
     <form id="form">
       <div class="modal-body">
+        <div class="field" id="newDeptPickWrap" style="display:none;">
+          <label>Department / Service</label>
+          <select id="fNewDept"><option value="elpc">⚡ ELPC (BSES)</option><option value="dda">🏛 DDA (PM-UDAY)</option><option value="igl">🔥 IGL (Gas)</option><option value="djb">💧 DJB (Jal Board)</option></select>
+        </div>
         <div class="row2">
-          <div class="field"><label>Customer Name (optional)</label><input id="fName" type="text" placeholder="Customer ka naam..." autocomplete="off"></div>
-          <div class="field"><label>Floor / Unit / Building (optional)</label>
-            <input id="fFloor" list="floorOpts" type="text" placeholder="e.g. 1st Floor, Plot B">
-            <datalist id="floorOpts">
-              <option value="Ground Floor"></option><option value="1st Floor"></option>
-              <option value="2nd Floor"></option><option value="3rd Floor"></option>
-              <option value="4th Floor"></option><option value="Top Floor"></option>
-            </datalist>
+          <div class="field"><label>Customer Name (optional)</label><input id="fName" type="text" placeholder="Full name" autocomplete="off"></div>
+          <div class="field"><label>Floor / Unit (optional)</label>
+            <input id="fFloor" list="floorOpts" type="text" placeholder="e.g. 1st Floor">
+            <datalist id="floorOpts"><option value="Ground Floor"></option><option value="1st Floor"></option><option value="2nd Floor"></option><option value="3rd Floor"></option><option value="4th Floor"></option><option value="Top Floor"></option></datalist>
           </div>
         </div>
         <div id="dynamicFields"></div>
         <div class="row2">
           <div class="field"><label>Primary Mobile (optional)</label><input id="fMobile" type="tel" maxlength="15" placeholder="10 digit number" inputmode="numeric"></div>
-          <div class="field"><label>2nd / Linked Mobile (optional)</label><input id="fAltMobile" type="tel" maxlength="15" placeholder="Same aadmi ka 2nd no." inputmode="numeric"></div>
+          <div class="field"><label>2nd / Linked Mobile (optional)</label><input id="fAltMobile" type="tel" maxlength="15" placeholder="Alternate number" inputmode="numeric"></div>
         </div>
-        <div class="field"><label>Status</label><select id="fStatus"></select><div class="custom-status-wrap" id="customStatusWrap"><input id="fCustomStatus" type="text" placeholder="Apna status likho..." autocomplete="off"></div></div>
-
+        <div class="field"><label>Status</label><select id="fStatus"></select><div class="custom-status-wrap" id="customStatusWrap"><input id="fCustomStatus" type="text" placeholder="Enter custom status..." autocomplete="off"></div></div>
         <div class="pay-form-box hidden" id="payFormBox">
           <h4><span>💰 Payment Details</span><small id="payEditNote" style="color:var(--muted);font-weight:600;"></small></h4>
           <div class="row3">
-            <div class="field"><label>Baat Hui (₹)</label><input id="fTotalAmt" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
+            <div class="field"><label>Total Deal (₹)</label><input id="fTotalAmt" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
             <div class="field"><label>Received (₹)</label><input id="fRecAmt" type="number" min="0" step="any" placeholder="0" inputmode="numeric"></div>
-            <div class="field"><label>Bacha Hai (₹)</label><input id="fBalAmt" type="number" readonly value="0"></div>
+            <div class="field"><label>Balance (₹)</label><input id="fBalAmt" type="number" readonly value="0"></div>
           </div>
         </div>
-
-        <div class="field"><label>Address (optional)</label><textarea id="fAddress" rows="2" placeholder="Ghar / Plot / Colony ka poora address..."></textarea></div>
+        <div class="field"><label>Address (optional)</label><textarea id="fAddress" rows="2" placeholder="Full address"></textarea></div>
         <div class="row2">
-          <div class="field"><label>Date (kab add hua)</label><input id="fDate" type="date"></div>
-          <div class="field"><label>Note (optional)</label><input id="fNote" type="text" placeholder="Extra jaankari..."></div>
+          <div class="field"><label>Date</label><input id="fDate" type="date"></div>
+          <div class="field"><label>Note (optional)</label><input id="fNote" type="text" placeholder="Extra note"></div>
         </div>
       </div>
       <div class="modal-foot"><button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button><button type="submit" class="btn btn-primary" id="saveBtn">💾 Save to Firebase</button></div>
@@ -308,21 +358,17 @@ main{max-width:1160px;margin:0 auto;padding:14px}
   </div>
 </div>
 
-<!-- CUSTOMER DETAIL & 2-WAY SYNCED DOCUMENTS MODAL -->
+<!-- MAIN VIEW DETAIL & DOCS MODAL -->
 <div class="overlay" id="detailOverlay">
   <div class="modal wide">
     <div class="modal-head">
       <div><h2 id="detailName">Customer Details</h2><small id="detailSub" style="color:var(--muted);font-size:12px;"></small></div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <button type="button" class="btn-mini info" id="detailEditBtn" style="min-height:36px;padding:6px 11px;">✏ Edit</button>
-        <button class="close-x" id="closeDetailModal" type="button">✕</button>
-      </div>
+      <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn-mini info" id="detailEditBtn" style="min-height:36px;padding:6px 11px;">✏ Edit</button><button class="close-x" id="closeDetailModal" type="button">✕</button></div>
     </div>
     <div class="modal-body">
       <div class="detail-grid" id="detailInfoGrid"></div>
-
       <div class="doc-box">
-        <h3><span>📂 Is Case ke Documents (Max 10 MB)</span><small id="docCountBadge" style="font-size:12px;color:var(--muted);font-weight:600;">0 files</small></h3>
+        <h3><span>📂 Case Documents (Max 10 MB)</span><small id="docCountBadge" style="font-size:12px;color:var(--muted);font-weight:600;">0 files</small></h3>
         <div class="preset-chips" id="presetChips">
           <button type="button" class="preset-chip" data-doc-preset="Adhar">Aadhaar</button>
           <button type="button" class="preset-chip" data-doc-preset="Passport Photo">Passport Photo</button>
@@ -334,32 +380,92 @@ main{max-width:1160px;margin:0 auto;padding:14px}
         <form id="docUploadForm" style="display:grid;gap:10px;">
           <div class="row3">
             <div class="field"><label>Document Name</label><input id="docNameInput" type="text" placeholder="e.g. Adhar, Bond" required></div>
-            <div class="field"><label>Floor / Scope</label>
-              <select id="docFloorInput">
-                <option value="Common">Common (All Floors)</option>
-                <option value="Ground Floor">Ground Floor</option>
-                <option value="1st Floor">1st Floor</option>
-                <option value="2nd Floor">2nd Floor</option>
-                <option value="3rd Floor">3rd Floor</option>
-                <option value="4th Floor">4th Floor</option>
-              </select>
-            </div>
+            <div class="field"><label>Floor / Scope</label><select id="docFloorInput"><option value="Common">Common</option><option value="Ground Floor">Ground Floor</option><option value="1st Floor">1st Floor</option><option value="2nd Floor">2nd Floor</option><option value="3rd Floor">3rd Floor</option><option value="4th Floor">4th Floor</option></select></div>
             <div class="field"><label>File (Max 10 MB)</label><input id="docFileInput" type="file" accept="image/*,.pdf,.doc,.docx" style="padding:7px;" required></div>
           </div>
-          <button type="submit" class="btn btn-primary" id="docUploadBtn">⬆ Upload Document (Synced Everywhere)</button>
+          <button type="submit" class="btn btn-primary" id="docUploadBtn">⬆ Upload Document</button>
         </form>
         <div class="doc-list" id="detailDocsList"></div>
       </div>
-
       <div class="doc-box hidden" id="linkedDocsWrap">
-        <h3><span>🔗 Same Mobile / Linked Client ke Baaki Documents</span><small id="linkedCountBadge" style="font-size:12px;color:var(--muted);font-weight:600;"></small></h3>
+        <h3><span>🔗 Linked / Same Mobile Documents</span><small id="linkedCountBadge" style="font-size:12px;color:var(--muted);font-weight:600;"></small></h3>
         <div class="doc-list" id="linkedDocsList"></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- DIRECT DOCUMENT / BOND UPLOAD MODAL (FROM 5TH CARD) -->
+<!-- BETA DIRECT PICTURE-BUTTON UPLOAD SHEET -->
+<div class="overlay" id="betaUploadOverlay">
+  <div class="modal">
+    <div class="modal-head"><h2 id="bUploadTitle">Upload Document</h2><button class="close-x" id="closeBetaUpload" type="button">✕</button></div>
+    <div class="modal-body">
+      <div style="font-size:12.5px;font-weight:700;color:#475569;">1. Select Document Type</div>
+      <div class="pic-grid" id="bPicGrid">
+        <button type="button" class="pic-btn active" data-bdoc="Adhar"><span class="emo">🪪</span><span>Aadhaar</span></button>
+        <button type="button" class="pic-btn" data-bdoc="Passport Photo"><span class="emo">🧑</span><span>Photo</span></button>
+        <button type="button" class="pic-btn" data-bdoc="Sign"><span class="emo">✍️</span><span>Sign</span></button>
+        <button type="button" class="pic-btn" data-bdoc="Electric Bill"><span class="emo">⚡</span><span>Bill</span></button>
+        <button type="button" class="pic-btn" data-bdoc="Bond"><span class="emo">📜</span><span>Bond</span></button>
+        <button type="button" class="pic-btn" data-bdoc="Complete Chain"><span class="emo">📄</span><span>Chain</span></button>
+        <button type="button" class="pic-btn" data-bdoc="Other"><span class="emo">➕</span><span>Other</span></button>
+      </div>
+      <div class="field hidden" id="bCustomDocWrap"><label>Custom Document Name</label><input id="bCustomDocInput" type="text" placeholder="e.g. PAN Card, Registry" /></div>
+      <div style="font-size:12.5px;font-weight:700;color:#475569;">2. Floor / Scope</div>
+      <div class="preset-chips" id="bFloorPills">
+        <button type="button" class="preset-chip active" data-bfl="Common">Common</button>
+        <button type="button" class="preset-chip" data-bfl="Ground Floor">Ground</button>
+        <button type="button" class="preset-chip" data-bfl="1st Floor">1st Floor</button>
+        <button type="button" class="preset-chip" data-bfl="2nd Floor">2nd Floor</button>
+        <button type="button" class="preset-chip" data-bfl="3rd Floor">3rd Floor</button>
+      </div>
+      <label class="file-drop" for="bRealFileInput">
+        <span style="font-size:30px;">📷</span>
+        <span id="bUploadStatus">Tap to Select Photo / PDF / Word</span>
+        <small>Max 10 MB • Saves directly to Firebase</small>
+        <input id="bRealFileInput" type="file" accept="image/*,.pdf,.doc,.docx" class="hidden" />
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- BETA STATUS PICKER MODAL (REAL ENGLISH + CUSTOM STATUS) -->
+<div class="overlay" id="betaStatusOverlay">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head"><h2 id="bStatusTitle">Update Status</h2><button class="close-x" id="closeBetaStatus" type="button">✕</button></div>
+    <div class="modal-body">
+      <div id="bStatusOptions" style="display:grid;gap:8px;"></div>
+      <div class="field" style="margin-top:6px;">
+        <label>Or Enter Custom Status</label>
+        <div style="display:flex;gap:8px;">
+          <input id="bCustomStatusInput" type="text" placeholder="e.g. Reject: Address mismatch" />
+          <button type="button" class="btn btn-primary" id="bCustomStatusSaveBtn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BETA MORE MENU MODAL -->
+<div class="overlay" id="betaMoreOverlay">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head"><h2>More Options</h2><button class="close-x" id="closeBetaMore" type="button">✕</button></div>
+    <div class="modal-body">
+      <div class="menu-list">
+        <button type="button" class="menu-item" id="bSortCycleBtn"><span>↕ Sort List</span><small id="bSortLabel">Newest</small></button>
+        <button type="button" class="menu-item" id="bDirectDocBtn"><span>＋ Upload Direct Doc / Bond</span><span>→</span></button>
+        <button type="button" class="menu-item" id="bMergeBtn"><span>🔗 Merge Two Clients</span><span>→</span></button>
+        <button type="button" class="menu-item" id="bExportCsvBtn"><span>⬇ Export All Data (Excel CSV)</span><span>→</span></button>
+        <a class="menu-item" href="https://www.bsesdelhi.com/web/brpl/home" target="_top"><span>⚡ Open BSES Portal</span><span>↗</span></a>
+        <a class="menu-item" href="https://pmuday.ncog.gov.in/login" target="_top"><span>🏛 Open PM-UDAY Login</span><span>↗</span></a>
+        <a class="menu-item" href="https://www.iglonline.net/" target="_top"><span>🔥 Open IGL Portal</span><span>↗</span></a>
+        <a class="menu-item" href="https://djb.gov.in/" target="_top"><span>💧 Open DJB Portal</span><span>↗</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIRECT DOC UPLOAD MODAL (MAIN VIEW) -->
 <div class="overlay" id="directDocOverlay">
   <div class="modal">
     <div class="modal-head"><h2>＋ Upload Direct Document / Bond</h2><button class="close-x" id="closeDirectDocModal" type="button">✕</button></div>
@@ -367,29 +473,12 @@ main{max-width:1160px;margin:0 auto;padding:14px}
       <div class="modal-body">
         <div class="row2">
           <div class="field"><label>Client / Person Name</label><input id="ddClientName" type="text" placeholder="e.g. Praveen Kumar"></div>
-          <div class="field"><label>Mobile No. (optional — auto links)</label><input id="ddMobile" type="tel" maxlength="15" placeholder="10 digit number" inputmode="numeric"></div>
+          <div class="field"><label>Mobile No. (optional)</label><input id="ddMobile" type="tel" maxlength="15" placeholder="10 digit number" inputmode="numeric"></div>
         </div>
         <input type="hidden" id="ddGroupId" value="">
         <div class="row2">
-          <div class="field"><label>Category / Tag</label>
-            <select id="ddTag">
-              <option value="general">General / Bond</option>
-              <option value="elpc">ELPC (BSES)</option>
-              <option value="dda">DDA (PM-UDAY)</option>
-              <option value="igl">IGL (Gas)</option>
-              <option value="djb">DJB (Jal Board)</option>
-            </select>
-          </div>
-          <div class="field"><label>Floor / Unit Tag</label>
-            <select id="ddFloor">
-              <option value="Common">Common (All Floors)</option>
-              <option value="Ground Floor">Ground Floor</option>
-              <option value="1st Floor">1st Floor</option>
-              <option value="2nd Floor">2nd Floor</option>
-              <option value="3rd Floor">3rd Floor</option>
-              <option value="4th Floor">4th Floor</option>
-            </select>
-          </div>
+          <div class="field"><label>Category</label><select id="ddTag"><option value="general">General / Bond</option><option value="elpc">ELPC (BSES)</option><option value="dda">DDA (PM-UDAY)</option><option value="igl">IGL (Gas)</option><option value="djb">DJB (Jal Board)</option></select></div>
+          <div class="field"><label>Floor / Unit</label><select id="ddFloor"><option value="Common">Common</option><option value="Ground Floor">Ground Floor</option><option value="1st Floor">1st Floor</option><option value="2nd Floor">2nd Floor</option><option value="3rd Floor">3rd Floor</option><option value="4th Floor">4th Floor</option></select></div>
         </div>
         <div class="preset-chips" id="ddPresetChips">
           <button type="button" class="preset-chip" data-dd-preset="Indemnity Bond">Indemnity Bond</button>
@@ -409,17 +498,17 @@ main{max-width:1160px;margin:0 auto;padding:14px}
   </div>
 </div>
 
-<!-- MERGE 2 SEPARATE CLIENTS MODAL -->
+<!-- MERGE CLIENTS MODAL -->
 <div class="overlay" id="mergeOverlay">
   <div class="modal">
-    <div class="modal-head"><h2>🔗 Merge Two Separate Clients</h2><button class="close-x" id="closeMergeModal" type="button">✕</button></div>
+    <div class="modal-head"><h2>🔗 Merge Two Clients</h2><button class="close-x" id="closeMergeModal" type="button">✕</button></div>
     <form id="mergeForm">
       <div class="modal-body">
-        <p style="margin:0;font-size:13px;color:var(--muted);">Agar ek hi aadmi ke 2 alag mobile numbers ya 2 alag naam se cases/documents alag-alag dikh rahe hain, toh dono ko select karke <b>ek Master Client</b> mein merge kar dein.</p>
-        <div class="field"><label>Client 1 (jisko merge karna hai)</label><select id="mergeSource" required></select></div>
-        <div class="field"><label>Client 2 (jiske saath merge karna hai)</label><select id="mergeTarget" required></select></div>
+        <p style="margin:0;font-size:13px;color:var(--muted);">Select two separate client entries to combine all their cases and documents into one Master Client.</p>
+        <div class="field"><label>Client 1</label><select id="mergeSource" required></select></div>
+        <div class="field"><label>Client 2</label><select id="mergeTarget" required></select></div>
       </div>
-      <div class="modal-foot"><button type="button" class="btn btn-ghost" id="cancelMergeBtn">Cancel</button><button type="submit" class="btn btn-primary" id="mergeSubmitBtn">🔗 Merge Clients Together</button></div>
+      <div class="modal-foot"><button type="button" class="btn btn-ghost" id="cancelMergeBtn">Cancel</button><button type="submit" class="btn btn-primary" id="mergeSubmitBtn">🔗 Merge Clients</button></div>
     </form>
   </div>
 </div>
@@ -459,49 +548,52 @@ main{max-width:1160px;margin:0 auto;padding:14px}
       id:"elpc", short:"ELPC", title:"ELPC (BSES) Tracker", subtitle:"BSES Electricity New / Change Connection & CA Applications",
       icon:"⚡", col:"bses_customers", c1:"#0b4ea2", c2:"#1d6fd6",
       portalUrl:"https://www.bsesdelhi.com/web/brpl/home", portalTitle:"New / Change Connection (BSES)", portalSub:"https://www.bsesdelhi.com/web/brpl/home",
-      searchPlaceholder:"Name, mobile, floor, address ya CA number...", addBtnLabel:"＋ Add ELPC Customer",
+      searchPlaceholder:"Name, mobile, floor, address or CA number...", addBtnLabel:"＋ Add ELPC Customer",
       statuses:["Pending","Site Visit","Documents Pending","Payment Pending","Meter Installation","Complete"],
       hasType:true, types:["New Connection","Change Connection","Load Extension","Other"],
-      primaryField:{ key:"ca", label:"CA / Application No.", placeholder:"CA ya Application number" }, secondaryField:null,
+      primaryField:{ key:"ca", label:"CA / Application No.", placeholder:"CA or Application number" }, secondaryField:null,
       pdfTitle:"ELPC (BSES) Customer Tracker", pdfFilePrefix:"ELPC-BSES-"
     },
     dda: {
       id:"dda", short:"DDA", title:"DDA (PM-UDAY) Tracker", subtitle:"Case ID, Survey Number & PM-UDAY Applications",
       icon:"🏛️", col:"pmuday_records", c1:"#0f4c81", c2:"#0d9488",
-      portalUrl:"https://pmuday.ncog.gov.in/login", portalTitle:"PM-UDAY Portal Login Kholo", portalSub:"https://pmuday.ncog.gov.in/login",
-      searchPlaceholder:"Name, Case ID, Survey no, floor ya mobile...", addBtnLabel:"＋ Add DDA / PM-UDAY",
+      portalUrl:"https://pmuday.ncog.gov.in/login", portalTitle:"Open PM-UDAY Portal Login", portalSub:"https://pmuday.ncog.gov.in/login",
+      searchPlaceholder:"Name, Case ID, Survey no, floor or mobile...", addBtnLabel:"＋ Add DDA / PM-UDAY",
       statuses:["Pending","Survey Pending","Documents Pending","GIS / Verification","Payment Pending","Complete"],
       hasType:false,
-      primaryField:{ key:"caseId", altKey:"gic", label:"Case ID", placeholder:"Case ID daalo" },
-      secondaryField:{ key:"survey", label:"Survey Number", placeholder:"Survey Number daalo" },
+      primaryField:{ key:"caseId", altKey:"gic", label:"Case ID", placeholder:"Enter Case ID" },
+      secondaryField:{ key:"survey", label:"Survey Number", placeholder:"Enter Survey Number" },
       pdfTitle:"DDA (PM-UDAY) Data Tracker", pdfFilePrefix:"DDA-PMUDAY-"
     },
     igl: {
       id:"igl", short:"IGL", title:"IGL (PNG Gas) Tracker", subtitle:"Indraprastha Gas BP / Application & Meter Installation",
       icon:"🔥", col:"igl_records", c1:"#c2410c", c2:"#ea580c",
-      portalUrl:"https://www.iglonline.net/", portalTitle:"IGL Official Portal Kholo", portalSub:"https://www.iglonline.net",
-      searchPlaceholder:"Name, BP / App number, floor ya mobile...", addBtnLabel:"＋ Add IGL Customer",
+      portalUrl:"https://www.iglonline.net/", portalTitle:"Open IGL Official Portal", portalSub:"https://www.iglonline.net",
+      searchPlaceholder:"Name, BP / App number, floor or mobile...", addBtnLabel:"＋ Add IGL Customer",
       statuses:["Pending","Registration Done","Survey / Feasibility","Documents Pending","Payment Pending","Pipe / Meter Work","Complete"],
       hasType:true, types:["New PNG Connection","Name Transfer","Meter Shifting","Load Change","Other"],
-      primaryField:{ key:"bpNo", label:"BP / Application No.", placeholder:"BP ya Request Number daalo" }, secondaryField:null,
+      primaryField:{ key:"bpNo", label:"BP / Application No.", placeholder:"Enter BP or Request No." }, secondaryField:null,
       pdfTitle:"IGL Gas Customer Tracker", pdfFilePrefix:"IGL-Gas-"
     },
     djb: {
       id:"djb", short:"DJB", title:"DJB (Jal Board) Tracker", subtitle:"Delhi Jal Board ARN Number & Water / Sewer Connections",
       icon:"💧", col:"djb_records", c1:"#0369a1", c2:"#06b6d4",
-      portalUrl:"https://djb.gov.in/", portalTitle:"DJB Official Portal Kholo", portalSub:"https://djb.gov.in",
-      searchPlaceholder:"Name, ARN number, floor ya mobile...", addBtnLabel:"＋ Add DJB Customer",
+      portalUrl:"https://djb.gov.in/", portalTitle:"Open DJB Official Portal", portalSub:"https://djb.gov.in",
+      searchPlaceholder:"Name, ARN number, floor or mobile...", addBtnLabel:"＋ Add DJB Customer",
       statuses:["Pending","Site Inspection","Documents Pending","Demand Note / Payment","Connection / Meter Work","Complete"],
       hasType:true, types:["New Water Connection","Mutation / Name Change","Sewer Connection","Meter / Bill Issue","Other"],
-      primaryField:{ key:"arnNo", altKey:"nraNo", label:"ARN Number", placeholder:"ARN Number daalo" }, secondaryField:null,
+      primaryField:{ key:"arnNo", altKey:"nraNo", label:"ARN Number", placeholder:"Enter ARN Number" }, secondaryField:null,
       pdfTitle:"DJB Customer Tracker", pdfFilePrefix:"DJB-JalBoard-"
     }
   };
 
   const MODULE_ORDER = ["elpc","dda","igl","djb"], OTHER_VAL = "__other__", OLD_BSES_LOCAL_KEY = "bses_tracker_v1";
   const dataStore = { elpc:[], dda:[], igl:[], djb:[] };
-  let allDocs = [], deleteReqs = [], activeModule = null; // null | 'vault' | 'elpc' | 'dda' | 'igl' | 'djb'
-  let activeTab = "pending", vaultFilter = "all", vaultMode = "client", editingId = null, detailId = null;
+  let allDocs = [], deleteReqs = [], uiMode = "main"; // 'main' | 'beta'
+  let activeModule = null, activeTab = "pending", vaultFilter = "all", vaultMode = "client";
+  let betaFilter = "all", betaSort = "newest", betaActiveKey = null, betaUploadTarget = null, betaStatusTarget = null;
+  let bSelDoc = "Adhar", bSelFloor = "Common";
+  let editingId = null, editingModId = null, detailId = null, detailModId = null;
   let currentUser = null, currentProfile = null, unsubs = [], dataUnsubs = [], uiBound = false;
   let siteMaint = false, siteMaintMsg = "", toolMaint = false, adminBypassed = false, accessDenied = false;
 
@@ -524,12 +616,11 @@ main{max-width:1160px;margin:0 auto;padding:14px}
   const fmtSize = b => !b ? "" : (b >= 1048576 ? (b/1048576).toFixed(2)+" MB" : Math.round(b/1024)+" KB");
   const timeAgo = iso => {
     const d = new Date(iso); if (isNaN(d)) return "—";
-    const diff = Date.now() - d.getTime(); if (diff < 60000) return "abhi abhi";
-    const m = Math.floor(diff/60000); if (m < 60) return m + " min pehle";
-    const h = Math.floor(m/60); if (h < 24) return h + " ghante pehle";
-    const day = Math.floor(h/24); if (day === 1) return "kal";
-    if (day < 30) return day + " din pehle";
-    const mo = Math.floor(day/30); return mo < 12 ? mo + " mahine pehle" : Math.floor(mo/12) + " saal pehle";
+    const diff = Date.now() - d.getTime(); if (diff < 60000) return "just now";
+    const m = Math.floor(diff/60000); if (m < 60) return m + "m ago";
+    const h = Math.floor(m/60); if (h < 24) return h + "h ago";
+    const day = Math.floor(h/24); if (day === 1) return "yesterday";
+    return day < 30 ? day + "d ago" : Math.floor(day/30) + "mo ago";
   };
 
   function goBackToWorkshop() {
@@ -537,10 +628,10 @@ main{max-width:1160px;margin:0 auto;padding:14px}
     else window.location.replace("../index.html");
   }
   let toastTimer;
-  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3200); }
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3000); }
   async function logActivity(action, mod) {
     if (!currentUser || !currentProfile) return;
-    try { await addDoc(collection(db,"logs"), { userId: currentUser.uid, userName: currentProfile.name, userEmail: currentProfile.email, versionId: "v7", toolName: mod ? `Customer Tracker (${mod.short})` : "Master Vault", action, createdAt: serverTimestamp() }); } catch {}
+    try { await addDoc(collection(db,"logs"), { userId: currentUser.uid, userName: currentProfile.name, userEmail: currentProfile.email, versionId: "v7", toolName: mod ? `Customer Tracker (${mod.short})` : "Customer Tracker", action, createdAt: serverTimestamp() }); } catch {}
   }
 
   function statusClass(s) {
@@ -553,70 +644,61 @@ main{max-width:1160px;margin:0 auto;padding:14px}
   }
   const getPrimaryVal = (c, mod) => c[mod.primaryField.key] || (mod.primaryField.altKey ? c[mod.primaryField.altKey] : "") || "—";
   const getAllCases = () => { const out = []; MODULE_ORDER.forEach(m => (dataStore[m]||[]).forEach(c => out.push({ ...c, _modId: m }))); return out; };
+  const buildDocFilename = (cName, docName, floor, ext) => `${slugify(cName||"customer")}${(floor&&floor!=="Common")?"-"+slugify(floor):""}-${slugify(docName)}.${ext||"file"}`;
 
   /* =========================================================================
-     CLIENT & MOBILE GROUPING ENGINE (ALL CLIENTS — WITH & WITHOUT DOCS)
+     VIEW MODE SWITCHER (MAIN VIEW vs BETA VIEW)
   ========================================================================= */
-  function buildVaultGroups(mode = vaultMode) {
-    const groups = new Map();
-    const cases = getAllCases();
-    const caseById = new Map(cases.map(c => [c.id, c]));
+  function setUiMode(mode) {
+    uiMode = mode;
+    $("#viewModeMain").classList.toggle("active", mode === "main");
+    $("#viewModeBeta").classList.toggle("active", mode === "beta");
+    $("#mainViewWrap").classList.toggle("hidden", mode !== "main");
+    $("#betaViewWrap").classList.toggle("hidden", mode !== "beta");
+    $("#backToCardsBtn").classList.toggle("hidden", mode === "beta" || !activeModule);
+    if (mode === "beta") {
+      $("#topIcon").textContent = "📱"; $("#topTitle").textContent = "Customer List (Beta)";
+      betaActiveKey = null; $("#betaHome").classList.remove("hidden"); $("#betaDocsScreen").classList.add("hidden");
+      renderBetaHome();
+    } else {
+      openModule(activeModule);
+    }
+  }
 
+  /* =========================================================================
+     CLIENT & MOBILE GROUPING ENGINE (SHARED BY BOTH VIEWS)
+  ========================================================================= */
+  function buildVaultGroups(mode = "client") {
+    const groups = new Map(), cases = getAllCases(), caseById = new Map(cases.map(c => [c.id, c]));
     function getOrCreate(key, nameHint) {
       if (!groups.has(key)) groups.set(key, { key, groupIds: new Set(), mobiles: new Set(), names: new Set(), ids: new Set(), cases: [], docs: [], newestAt: 0 });
-      const g = groups.get(key);
-      if (nameHint) g.names.add(nameHint.trim());
-      return g;
+      const g = groups.get(key); if (nameHint) g.names.add(nameHint.trim()); return g;
     }
-
-    // 1. Add ALL cases (with or without documents)
     cases.forEach(c => {
       const mob = normMob(c.mobile), alt = normMob(c.altMobile);
-      let key;
-      if (mode === "mobile") key = mob ? `m:${mob}` : `n:${slugify(c.name || c.id)}`;
-      else key = c.clientGroupId ? `g:${c.clientGroupId}` : (mob ? `m:${mob}` : `n:${slugify(c.name || c.id)}`);
-
+      const key = mode === "mobile" ? (mob ? `m:${mob}` : `n:${slugify(c.name||c.id)}`) : (c.clientGroupId ? `g:${c.clientGroupId}` : (mob ? `m:${mob}` : `n:${slugify(c.name||c.id)}`));
       const g = getOrCreate(key, c.name || "Unnamed");
       if (c.clientGroupId) g.groupIds.add(c.clientGroupId);
       if (mob) g.mobiles.add(mob);
       if (alt && mode === "client") g.mobiles.add(alt);
-      const pv = getPrimaryVal(c, MODULES[c._modId]);
-      if (pv && pv !== "—") g.ids.add(pv);
+      const pv = getPrimaryVal(c, MODULES[c._modId]); if (pv && pv !== "—") g.ids.add(pv);
       g.cases.push(c);
-      const t = new Date(c.createdAt || 0).getTime() || 0;
-      if (t > g.newestAt) g.newestAt = t;
+      const t = new Date(c.createdAt||0).getTime() || 0; if (t > g.newestAt) g.newestAt = t;
     });
-
-    // 2. Attach ALL documents (case-linked + direct uploads)
     allDocs.forEach(d => {
       const lc = d.customerId ? caseById.get(d.customerId) : null;
-      const dMob = normMob(d.mobile || (lc ? lc.mobile : ""));
-      const dGrp = d.clientGroupId || (lc ? lc.clientGroupId : "");
-      const dName = (d.clientName || (lc ? lc.name : "") || "").trim();
-
+      const dMob = normMob(d.mobile || (lc ? lc.mobile : "")), dGrp = d.clientGroupId || (lc ? lc.clientGroupId : ""), dName = (d.clientName || (lc ? lc.name : "") || "").trim();
       let key = null;
-      if (mode === "mobile") {
-        if (dMob) key = `m:${dMob}`;
-        else if (lc) key = `n:${slugify(lc.name || lc.id)}`;
-        else if (dName) key = `direct:${slugify(dName)}`;
-        else key = `direct:general`;
-      } else {
-        if (dGrp && groups.has(`g:${dGrp}`)) key = `g:${dGrp}`;
-        else if (dGrp) key = `g:${dGrp}`;
-        else if (dMob) {
-          for (const [gk, gv] of groups.entries()) { if (gv.mobiles.has(dMob)) { key = gk; break; } }
-          if (!key) key = `m:${dMob}`;
-        } else if (dName) key = `direct:${slugify(dName)}`;
-        else key = `direct:general`;
+      if (mode === "mobile") key = dMob ? `m:${dMob}` : (lc ? `n:${slugify(lc.name||lc.id)}` : (dName ? `direct:${slugify(dName)}` : "direct:general"));
+      else {
+        if (dGrp) key = `g:${dGrp}`;
+        else if (dMob) { for (const [gk, gv] of groups.entries()) { if (gv.mobiles.has(dMob)) { key = gk; break; } } if (!key) key = `m:${dMob}`; }
+        else key = dName ? `direct:${slugify(dName)}` : "direct:general";
       }
       const g = getOrCreate(key, dName || "General / Direct Docs");
-      if (dGrp) g.groupIds.add(dGrp);
-      if (dMob) g.mobiles.add(dMob);
-      g.docs.push(d);
-      const t = new Date(d.uploadedAt || 0).getTime() || 0;
-      if (t > g.newestAt) g.newestAt = t;
+      if (dGrp) g.groupIds.add(dGrp); if (dMob) g.mobiles.add(dMob); g.docs.push(d);
+      const t = new Date(d.uploadedAt||0).getTime() || 0; if (t > g.newestAt) g.newestAt = t;
     });
-
     return [...groups.values()].map(g => {
       g.cases.sort((a,b) => new Date(b.createdAt||0) - new Date(a.createdAt||0));
       g.docs.sort((a,b) => new Date(b.uploadedAt||0) - new Date(a.uploadedAt||0));
@@ -633,85 +715,203 @@ main{max-width:1160px;margin:0 auto;padding:14px}
     const directDocs = [], linkedDocs = [];
     allDocs.forEach(d => {
       if (d.customerId === c.id) directDocs.push(d);
-      else {
-        const dm = normMob(d.mobile);
-        const sameGrp = grp && d.clientGroupId === grp;
-        const sameMob = (mob && dm === mob) || (alt && dm === alt);
-        if (sameGrp || sameMob) linkedDocs.push(d);
-      }
+      else { const dm = normMob(d.mobile); if ((grp && d.clientGroupId === grp) || (mob && dm === mob) || (alt && dm === alt)) linkedDocs.push(d); }
     });
     return { directDocs, linkedDocs };
   }
 
-  function buildDocFilename(cName, docName, floor, ext) {
-    const floorSlug = (floor && floor !== "Common") ? "-" + slugify(floor) : "";
-    return `${slugify(cName || "customer")}${floorSlug}-${slugify(docName)}.${ext || "file"}`;
+  /* =========================================================================
+     BETA VIEW RENDERERS (SIMPLE PHONEBOOK, REAL ENGLISH STATUSES)
+  ========================================================================= */
+  function renderBetaHome() {
+    const q = ($("#betaSearch").value || "").trim().toLowerCase();
+    let list = buildVaultGroups("client").filter(g => {
+      if (betaFilter !== "all" && !g.cases.some(k => k._modId === betaFilter)) return false;
+      if (!q) return true;
+      return [...g.names, ...g.mobiles, ...g.ids, ...g.cases.map(c => `${c.name} ${c.mobile} ${c.altMobile} ${c.floor} ${c.status} ${c.ca} ${c.caseId} ${c.gic} ${c.survey} ${c.bpNo} ${c.arnNo} ${c.nraNo}`), ...g.docs.map(d => `${d.docName} ${d.floor}`)].join(" ").toLowerCase().includes(q);
+    });
+
+    list.sort((a,b) => {
+      if (betaSort === "name") return a.primaryName.localeCompare(b.primaryName);
+      if (betaSort === "mobile") return (a.primaryMobile||"zzz").localeCompare(b.primaryMobile||"zzz");
+      if (betaSort === "caseId") return (a.primaryId||"zzz").localeCompare(b.primaryId||"zzz");
+      return b.newestAt - a.newestAt;
+    });
+
+    const wrap = $("#betaCustomerList");
+    if (!list.length) {
+      wrap.innerHTML = `<div class="empty"><div class="empty-ico">📭</div><h4>No customers found</h4><p>Try a different name, mobile number, or Case ID.</p></div>`;
+      return;
+    }
+
+    const showPay = canViewPay();
+    wrap.innerHTML = list.map(g => {
+      const init = g.primaryName.split(/\s+/).slice(0,2).map(x => x[0]?.toUpperCase() || "").join("") || "C";
+      const mobStr = [...g.mobiles].join(" / ") || "No Mobile";
+      const phoneBtns = g.primaryMobile
+        ? `<a class="q-circle call" href="tel:${esc(g.primaryMobile)}" aria-label="Call">📞</a>
+           <a class="q-circle wa" href="https://wa.me/91${esc(g.primaryMobile)}" target="_top" aria-label="WhatsApp">💬</a>` : "";
+
+      const rows = g.cases.map(k => {
+        const m = MODULES[k._modId], pv = getPrimaryVal(k, m);
+        return `
+          <div class="b-case">
+            <div class="b-case-l">
+              <span>${m.icon} ${m.short}</span>
+              ${k.floor ? `<span class="floor-chip">${esc(k.floor)}</span>` : ""}
+              <span style="color:#64748b;font-weight:600;font-size:12px;">${esc(pv !== "—" ? pv : "")}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="b-st-btn ${statusClass(k.status)}" data-b-status="${esc(k._modId)}:${esc(k.id)}">${esc(k.status || "Pending")}</button>
+              <button type="button" class="btn-mini" style="min-height:28px;padding:3px 8px;font-size:11px;" data-b-edit="${esc(k._modId)}:${esc(k.id)}">✏</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      let payLine = "";
+      if (showPay && g.cases.length) {
+        const tot = g.cases.reduce((a,c)=>a+getPay(c).tot,0), rec = g.cases.reduce((a,c)=>a+getPay(c).rec,0), bal = g.cases.reduce((a,c)=>a+getPay(c).bal,0);
+        if (tot > 0 || rec > 0) payLine = `<div class="pay-strip"><span>Total: <b>${fmtRs(tot)}</b></span><span class="p-paid">Received: <b>${fmtRs(rec)}</b></span><span class="${bal>0?'p-due':'p-paid'}">Balance: <b>${fmtRs(bal)}</b></span></div>`;
+      }
+
+      return `
+        <article class="b-card">
+          <div class="b-head">
+            <div class="b-user">
+              <div class="b-av">${esc(init)}</div>
+              <div>
+                <h3 class="b-name">${esc(g.primaryName)}</h3>
+                <p class="b-phone">📞 ${esc(mobStr)}</p>
+              </div>
+            </div>
+            <div class="b-comms">${phoneBtns}</div>
+          </div>
+          ${rows ? `<div class="b-cases">${rows}</div>` : `<div style="font-size:12px;color:var(--muted);margin:10px 0;">Direct Docs Only</div>`}
+          ${payLine}
+          <div class="b-btns">
+            <button type="button" class="b-big docs" data-b-open-docs="${esc(g.key)}">📂 ${g.docs.length} Docs</button>
+            <button type="button" class="b-big up" data-b-open-upload="${esc(g.key)}">＋ Upload Doc</button>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  function renderBetaDocs(groupKey) {
+    betaActiveKey = groupKey;
+    const g = buildVaultGroups("client").find(x => x.key === groupKey);
+    if (!g) { $("#betaDocsScreen").classList.add("hidden"); $("#betaHome").classList.remove("hidden"); return renderBetaHome(); }
+    $("#betaHome").classList.add("hidden"); $("#betaDocsScreen").classList.remove("hidden");
+
+    $("#betaDocsComms").innerHTML = g.primaryMobile
+      ? `<a class="q-circle call" href="tel:${esc(g.primaryMobile)}">📞</a>
+         <a class="q-circle wa" href="https://wa.me/91${esc(g.primaryMobile)}" target="_top">💬</a>` : "";
+
+    $("#betaDocsProfile").innerHTML = `
+      <div>
+        <strong style="font-size:16.5px;">👤 ${esc(g.primaryName)}</strong><br>
+        <small style="color:var(--muted);font-weight:700;">📞 ${esc([...g.mobiles].join(" / ") || "No Mobile")} &bull; ${g.cases.length} Cases &bull; ${g.docs.length} Docs</small>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${g.cases.map(k => `<span class="floor-chip">${MODULES[k._modId].icon} ${MODULES[k._modId].short}${k.floor?" • "+esc(k.floor):""}</span>`).join("")}
+      </div>`;
+
+    if (!g.docs.length) {
+      $("#betaDocsList").innerHTML = `<div class="empty"><div class="empty-ico">📂</div><h4>No documents uploaded yet</h4><p>Tap "Upload Document" below to add Aadhaar, Photo, Sign, Bill or Bond.</p></div>`;
+      return;
+    }
+
+    const icons = { Adhar:"🪪", "Passport Photo":"🧑", Sign:"✍️", "Electric Bill":"⚡", Bond:"📜", "Complete Chain":"📄" };
+    $("#betaDocsList").innerHTML = g.docs.map(d => {
+      const thumb = ((d.mimeType||"").startsWith("image/") || ["jpg","jpeg","png","webp"].includes(d.ext)) && d.dataUrl
+        ? `<img class="doc-thumb" src="${d.dataUrl}" data-preview-doc="${esc(d.id)}" alt="doc"/>`
+        : `<div class="doc-thumb">${icons[d.docName] || "📄"}</div>`;
+      const fname = buildDocFilename(d.clientName || g.primaryName, d.docName, d.floor, d.ext);
+      const pendingDel = !isAdminUser() && hasPendingDel("customer_documents", d.id);
+      const delBtn = pendingDel
+        ? `<button type="button" class="btn-mini wait" style="min-height:38px;padding:6px 9px;font-size:11px;" disabled>⏳ Waiting</button>`
+        : `<button type="button" class="btn-mini danger" data-del-doc="${esc(d.id)}" style="min-height:38px;padding:6px 10px;">🗑</button>`;
+      return `
+        <div class="b-doc-row">
+          <div class="doc-left">${thumb}<div class="doc-meta"><strong>${esc(d.docName)}${d.floor&&d.floor!=="Common"?` <span class="floor-chip">${esc(d.floor)}</span>`:""}</strong><small>${esc(fname)} &bull; ${fmtSize(d.sizeBytes)}</small></div></div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="b-dl" data-dl-doc="${esc(d.id)}">⬇ Download</button>
+            ${delBtn}
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function openBetaUploadSheet(groupKey) {
+    const g = buildVaultGroups("client").find(x => x.key === groupKey);
+    if (!g) return;
+    betaUploadTarget = {
+      customerId: g.cases[0]?.id || "",
+      moduleId: g.cases[0]?._modId || "general",
+      clientName: g.primaryName,
+      mobile: g.primaryMobile,
+      clientGroupId: [...g.groupIds][0] || ""
+    };
+    $("#bUploadTitle").textContent = `Upload Doc — ${g.primaryName}`;
+    $("#bRealFileInput").value = "";
+    $("#bUploadStatus").textContent = "Tap to Select Photo / PDF / Word";
+    $("#betaUploadOverlay").classList.add("show");
+  }
+
+  function openBetaStatusSheet(modId, caseId) {
+    const mod = MODULES[modId], c = (dataStore[modId]||[]).find(x => x.id === caseId);
+    if (!mod || !c) return;
+    betaStatusTarget = { modId, caseId, name: c.name };
+    $("#bStatusTitle").textContent = `${mod.short} Status — ${c.name || "Customer"}`;
+    $("#bStatusOptions").innerHTML = mod.statuses.map(s => `
+      <button type="button" class="menu-item" data-pick-status="${esc(s)}">
+        <span>${esc(s)}</span>
+        ${c.status === s ? '<span style="color:var(--green);">✓</span>' : ''}
+      </button>`).join("");
+    $("#bCustomStatusInput").value = mod.statuses.includes(c.status) ? "" : (c.status || "");
+    $("#betaStatusOverlay").classList.add("show");
   }
 
   /* =========================================================================
-     HOME 5 CARDS PICKER
+     MAIN VIEW RENDERERS (5 CARDS, MASTER VAULT & DEPARTMENTS)
   ========================================================================= */
   function renderPicker() {
-    const showPay = canViewPay();
-    const groups = buildVaultGroups("client");
-    const totalCases = getAllCases().length;
-
+    const showPay = canViewPay(), groups = buildVaultGroups("client"), totalCases = getAllCases().length;
     let html = `
       <button type="button" class="pick-card vault-hero" data-open-mod="vault">
-        <div class="pick-top">
-          <span class="pick-ico" style="background:rgba(255,255,255,.2);">📱</span>
-          <span class="pick-tag">5TH CARD • MASTER VAULT</span>
-        </div>
-        <div>
-          <h3>Client &amp; Mobile Master Vault (All Cases + All Documents)</h3>
-          <p>Ek Mobile Number ya Merged Client ke saare ELPC, DDA, IGL, DJB cases (multiple floors), Direct Bonds &amp; Documents ek jagah — 2-way synced!</p>
-        </div>
-        <div class="pick-stats">
-          <div class="ps-box"><b>${groups.length}</b><span>Total Clients</span></div>
-          <div class="ps-box"><b>${totalCases}</b><span>Total Cases</span></div>
-          <div class="ps-box"><b>${allDocs.length}</b><span>Total Docs</span></div>
-        </div>
-        <div class="pick-cta"><span>Open Master Vault (Sort, Search, Merge &amp; Upload)</span><span>→</span></div>
-      </button>
-    `;
-
+        <div class="pick-top"><span class="pick-ico" style="background:rgba(255,255,255,.2);">📱</span><span class="pick-tag">5TH CARD • MASTER VAULT</span></div>
+        <div><h3>Client &amp; Mobile Master Vault</h3><p>All ELPC, DDA, IGL, DJB cases (multiple floors), Direct Bonds &amp; Documents in one place — 2-way synced.</p></div>
+        <div class="pick-stats"><div class="ps-box"><b>${groups.length}</b><span>Total Clients</span></div><div class="ps-box"><b>${totalCases}</b><span>Total Cases</span></div><div class="ps-box"><b>${allDocs.length}</b><span>Total Docs</span></div></div>
+        <div class="pick-cta"><span>Open Master Vault</span><span>→</span></div>
+      </button>`;
     html += MODULE_ORDER.map(id => {
       const m = MODULES[id], list = dataStore[id] || [], total = list.length, done = list.filter(x => x.status === "Complete").length;
       const totBal = list.reduce((a, x) => a + getPay(x).bal, 0);
-      const thirdBox = showPay
-        ? `<div class="ps-box"><b style="color:var(--red)">${fmtRs(totBal)}</b><span>Bacha Hai</span></div>`
-        : `<div class="ps-box"><b style="color:var(--green)">${done}</b><span>Complete</span></div>`;
-      return `<button type="button" class="pick-card" data-open-mod="${m.id}" style="--mc:${m.c1};--mc2:${m.c2};"><div class="pick-top"><span class="pick-ico">${m.icon}</span><span class="pick-tag">${m.short}</span></div><div><h3>${esc(m.title)}</h3><p>${esc(m.subtitle)}</p></div><div class="pick-stats"><div class="ps-box"><b>${total}</b><span>Total</span></div><div class="ps-box"><b style="color:var(--amber)">${total-done}</b><span>Pending</span></div>${thirdBox}</div><div class="pick-cta"><span>Open ${esc(m.short)} Data</span><span>→</span></div></button>`;
+      const third = showPay ? `<div class="ps-box"><b style="color:var(--red)">${fmtRs(totBal)}</b><span>Balance</span></div>` : `<div class="ps-box"><b style="color:var(--green)">${done}</b><span>Complete</span></div>`;
+      return `<button type="button" class="pick-card" data-open-mod="${m.id}" style="--mc:${m.c1};--mc2:${m.c2};"><div class="pick-top"><span class="pick-ico">${m.icon}</span><span class="pick-tag">${m.short}</span></div><div><h3>${esc(m.title)}</h3><p>${esc(m.subtitle)}</p></div><div class="pick-stats"><div class="ps-box"><b>${total}</b><span>Total</span></div><div class="ps-box"><b style="color:var(--amber)">${total-done}</b><span>Pending</span></div>${third}</div><div class="pick-cta"><span>Open ${esc(m.short)}</span><span>→</span></div></button>`;
     }).join("");
-
     $("#cardsPicker").innerHTML = html;
   }
 
-  function renderSwitchBar(containerId, activeId) {
-    const links = [{ id:"vault", label:"📱 Master Vault" }, ...MODULE_ORDER.map(id => ({ id, label:`${MODULES[id].icon} ${MODULES[id].short}` }))];
-    $(containerId).innerHTML = links.map(l => `<button type="button" class="sw-pill ${l.id===activeId?"active":""}" data-open-mod="${l.id}">${l.label}</button>`).join("");
+  function renderSwitchBar(id, activeId) {
+    const links = [{ id:"vault", label:"📱 Master Vault" }, ...MODULE_ORDER.map(m => ({ id:m, label:`${MODULES[m].icon} ${MODULES[m].short}` }))];
+    $(id).innerHTML = links.map(l => `<button type="button" class="sw-pill ${l.id===activeId?"active":""}" data-open-mod="${l.id}">${l.label}</button>`).join("");
   }
 
   function openModule(modId) {
     if (!modId) {
-      activeModule = null;
-      document.documentElement.style.setProperty("--accent","#0b4ea2"); document.documentElement.style.setProperty("--accent2","#1d6fd6");
+      activeModule = null; document.documentElement.style.setProperty("--accent","#0b4ea2"); document.documentElement.style.setProperty("--accent2","#1d6fd6");
       $("#topIcon").textContent = "📋"; $("#topTitle").textContent = "Customer Tracker";
       $("#backToCardsBtn").classList.add("hidden"); $("#homeSelector").classList.remove("hidden");
       $("#vaultWorkspace").classList.add("hidden"); $("#moduleWorkspace").classList.add("hidden");
       renderPicker(); return;
     }
-
     if (modId === "vault") {
-      activeModule = "vault";
-      document.documentElement.style.setProperty("--accent","#0f4c81"); document.documentElement.style.setProperty("--accent2","#0d9488");
+      activeModule = "vault"; document.documentElement.style.setProperty("--accent","#0f4c81"); document.documentElement.style.setProperty("--accent2","#0d9488");
       $("#topIcon").textContent = "📱"; $("#topTitle").textContent = "Client & Mobile Master Vault";
       $("#backToCardsBtn").classList.remove("hidden"); $("#homeSelector").classList.add("hidden");
       $("#vaultWorkspace").classList.remove("hidden"); $("#moduleWorkspace").classList.add("hidden");
-      renderSwitchBar("#vaultSwitchBar", "vault");
-      renderVault(); return;
+      renderSwitchBar("#vaultSwitchBar", "vault"); renderVault(); return;
     }
-
     if (!MODULES[modId]) return openModule(null);
     activeModule = modId; const mod = MODULES[modId];
     document.documentElement.style.setProperty("--accent", mod.c1); document.documentElement.style.setProperty("--accent2", mod.c2);
@@ -724,550 +924,262 @@ main{max-width:1160px;margin:0 auto;padding:14px}
     setTab("pending");
   }
 
-  /* =========================================================================
-     RENDER 5TH CARD: CLIENT & MOBILE MASTER VAULT
-  ========================================================================= */
   function renderVault() {
     const groupsAll = buildVaultGroups(vaultMode);
-    const withDocsCnt = groupsAll.filter(g => g.docs.length > 0).length;
-    const noDocsCnt   = groupsAll.filter(g => g.docs.length === 0).length;
-    const multiCnt    = groupsAll.filter(g => g.cases.length > 1 || g.mobiles.size > 1).length;
-
     $("#vaultSummaryStrip").innerHTML = `
       <div class="stat"><span class="s-num">${groupsAll.length}</span><span class="s-lbl">Total Clients</span></div>
-      <div class="stat done"><span class="s-num">${withDocsCnt}</span><span class="s-lbl">With Docs</span></div>
-      <div class="stat pending"><span class="s-num">${noDocsCnt}</span><span class="s-lbl">Without Docs</span></div>
-      <div class="stat today"><span class="s-num">${multiCnt}</span><span class="s-lbl">Multi-Case / Mobile</span></div>
-    `;
-
-    const q = ($("#vaultSearch").value || "").trim().toLowerCase();
-    const sortBy = $("#vaultSort").value || "newest";
-
+      <div class="stat done"><span class="s-num">${groupsAll.filter(g=>g.docs.length>0).length}</span><span class="s-lbl">With Docs</span></div>
+      <div class="stat pending"><span class="s-num">${groupsAll.filter(g=>g.docs.length===0).length}</span><span class="s-lbl">Without Docs</span></div>
+      <div class="stat today"><span class="s-num">${groupsAll.filter(g=>g.cases.length>1||g.mobiles.size>1).length}</span><span class="s-lbl">Multi-Case / Mobile</span></div>`;
+    const q = ($("#vaultSearch").value || "").trim().toLowerCase(), sortBy = $("#vaultSort").value || "newest";
     let list = groupsAll.filter(g => {
-      if (vaultFilter === "withDocs" && g.docs.length === 0) return false;
-      if (vaultFilter === "noDocs" && g.docs.length > 0) return false;
+      if (vaultFilter === "withDocs" && !g.docs.length) return false;
+      if (vaultFilter === "noDocs" && g.docs.length) return false;
       if (vaultFilter === "multi" && !(g.cases.length > 1 || g.mobiles.size > 1)) return false;
       if (vaultFilter === "direct" && g.cases.length > 0) return false;
       if (!q) return true;
-      const hay = [
-        ...g.names, ...g.mobiles, ...g.ids,
-        ...g.cases.map(c => `${c.name} ${c.mobile} ${c.altMobile} ${c.floor} ${c.address} ${c.status} ${c.ca} ${c.caseId} ${c.gic} ${c.survey} ${c.bpNo} ${c.arnNo} ${c.nraNo}`),
-        ...g.docs.map(d => `${d.docName} ${d.clientName} ${d.mobile} ${d.floor}`)
-      ].join(" ").toLowerCase();
-      return hay.includes(q);
+      return [...g.names,...g.mobiles,...g.ids,...g.cases.map(c=>`${c.name} ${c.mobile} ${c.altMobile} ${c.floor} ${c.status} ${c.ca} ${c.caseId} ${c.gic} ${c.survey} ${c.bpNo} ${c.arnNo} ${c.nraNo}`),...g.docs.map(d=>`${d.docName} ${d.clientName} ${d.floor}`)].join(" ").toLowerCase().includes(q);
     });
-
-    // SORTING (Mobile, Name, Case ID, Most Cases, Most Docs, Newest)
-    list.sort((a, b) => {
-      if (sortBy === "mobile") return (a.primaryMobile || "zzz").localeCompare(b.primaryMobile || "zzz");
-      if (sortBy === "name") return a.primaryName.localeCompare(b.primaryName);
-      if (sortBy === "caseId") return (a.primaryId || "zzz").localeCompare(b.primaryId || "zzz");
-      if (sortBy === "mostCases") return b.cases.length - a.cases.length;
-      if (sortBy === "mostDocs") return b.docs.length - a.docs.length;
-      return b.newestAt - a.newestAt;
-    });
-
-    if (!list.length) {
-      $("#vaultList").innerHTML = `<div class="empty"><div class="empty-ico">📭</div><h4>Koi client nahi mila</h4><p>Dusra mobile number, name ya Case ID try karein.</p></div>`;
-      return;
-    }
-
-    $("#vaultList").innerHTML = list.map(g => {
-      const mobilesArr = [...g.mobiles];
-      const namesArr   = [...g.names].filter(Boolean);
-      const grpIdAttr  = [...g.groupIds][0] || "";
-      const titleText  = vaultMode === "mobile"
-        ? (mobilesArr.length ? `📱 ${mobilesArr[0]}` : `📁 ${g.primaryName}`)
-        : `👤 ${g.primaryName}`;
-      const subText = vaultMode === "mobile"
-        ? `Names: ${namesArr.join(", ") || "—"}`
-        : `${mobilesArr.length ? "📱 " + mobilesArr.join("  +  ") : "No Mobile Number"}${namesArr.length > 1 ? "  •  Names: " + namesArr.join(", ") : ""}`;
-
-      // Cases list
-      const casesHtml = g.cases.length
-        ? g.cases.map((c, idx) => {
-            const m = MODULES[c._modId];
-            const pv = getPrimaryVal(c, m);
-            const floorBadge = c.floor ? `<span class="floor-chip">${esc(c.floor)}</span>` : "";
-            const mobBadge = (mobilesArr.length > 1 && c.mobile) ? `<span class="floor-chip" style="background:#f1f5f9;color:#334155;border-color:#cbd5e1;">📱 ${esc(c.mobile)}</span>` : "";
-            const unlinkBtn = c.clientGroupId ? `<button type="button" class="btn-mini" data-unlink-case="${esc(c.id)}" data-unlink-col="${esc(m.col)}" style="min-height:30px;padding:3px 8px;font-size:11px;">Unlink</button>` : "";
-            return `
-              <div class="vc-row">
-                <div class="vc-left">
-                  <b>${idx + 1}.</b>
-                  <span class="dept-chip d-${m.id}">${m.short}</span>
-                  ${floorBadge}${mobBadge}
-                  <button type="button" class="name-btn" style="font-size:13.5px;" data-vault-open-case="${esc(c.id)}" data-vault-mod="${m.id}">${esc(c.name || "Unnamed")}</button>
-                  <span style="color:var(--muted);">${esc(m.primaryField.label)}: <b style="color:var(--ink);">${esc(pv)}</b></span>
-                  ${m.secondaryField && c[m.secondaryField.key] ? `<span style="color:var(--muted);">Survey: <b>${esc(c[m.secondaryField.key])}</b></span>` : ""}
-                </div>
-                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                  <span class="status-badge ${statusClass(c.status)}" style="font-size:10.5px;padding:3px 8px;">${esc(c.status)}</span>
-                  <button type="button" class="btn-mini info" data-vault-open-case="${esc(c.id)}" data-vault-mod="${m.id}" style="min-height:30px;padding:3px 9px;font-size:11px;">Open</button>
-                  ${unlinkBtn}
-                </div>
-              </div>`;
-          }).join("")
-        : `<div style="font-size:12.5px;color:var(--muted);padding:6px 2px;">Is client ka koi ELPC/DDA/IGL/DJB case nahi hai (Direct Upload only).</div>`;
-
-      // Documents list (at bottom as requested!)
-      const docsHtml = g.docs.length
-        ? `<div class="vg-doc-grid">${g.docs.map(d => {
-            const fl = d.floor && d.floor !== "Common" ? `<span class="floor-chip">${esc(d.floor)}</span>` : `<span class="floor-chip" style="background:#dcfce7;color:#059669;border-color:#a7f3d0;">Common</span>`;
-            const pendingDel = !isAdminUser() && hasPendingDel("customer_documents", d.id);
-            const delBtn = pendingDel
-              ? `<button class="btn-mini wait" style="min-height:30px;padding:3px 7px;font-size:10.5px;" disabled>⏳ Waiting</button>`
-              : `<button class="btn-mini danger" data-del-doc="${esc(d.id)}" style="min-height:30px;padding:3px 8px;font-size:11px;">🗑</button>`;
-            return `
-              <div class="vg-doc-item">
-                <div class="doc-left">
-                  ${docIcon(d)}
-                  <div class="doc-meta">
-                    <strong>${esc(d.docName)} ${fl}</strong>
-                    <small>${esc((d.moduleId || "general").toUpperCase())} • ${fmtSize(d.sizeBytes)} • ${esc(d.uploadedByName || "")}</small>
-                  </div>
-                </div>
-                <div class="doc-actions">
-                  <button type="button" class="btn-mini info" data-dl-doc="${esc(d.id)}" style="min-height:30px;padding:4px 9px;font-size:11px;">⬇ Download</button>
-                  ${delBtn}
-                </div>
-              </div>`;
-          }).join("")}</div>`
-        : `<div style="font-size:12px;color:var(--muted);padding:6px 0;">Abhi koi document upload nahi hai — <b>"+ Add Doc"</b> se upload karein.</div>`;
-
-      return `
-        <article class="v-group-card">
-          <div class="vg-head">
-            <div>
-              <h3 class="vg-title">${esc(titleText)}</h3>
-              <div class="vg-sub">${esc(subText)}</div>
-            </div>
-            <div class="vg-badges">
-              <span class="vg-pill">${g.cases.length} Case${g.cases.length===1?"":"s"}</span>
-              <span class="vg-pill ${g.docs.length?"ok":"mute"}">📂 ${g.docs.length} Doc${g.docs.length===1?"":"s"}</span>
-              <button type="button" class="btn-mini" data-quick-merge="${esc(g.key)}" style="min-height:30px;padding:4px 9px;font-size:11px;">🔗 Merge</button>
-            </div>
-          </div>
-          <div class="vg-body">
-            <div>
-              <div class="vg-sec-label"><span>Linked Cases (ELPC / DDA / IGL / DJB)</span></div>
-              ${casesHtml}
-            </div>
-            <div class="vg-docs-box">
-              <div class="vg-sec-label" style="margin-bottom:4px;">
-                <span>📂 All Documents (2-Way Synced)</span>
-                <button type="button" class="btn-mini info" data-vault-add-doc="1" data-vname="${esc(g.primaryName)}" data-vmob="${esc(g.primaryMobile)}" data-vgrp="${esc(grpIdAttr)}" style="min-height:30px;padding:4px 10px;font-size:11.5px;">＋ Add Doc / Bond</button>
-              </div>
-              ${docsHtml}
-            </div>
-          </div>
-        </article>`;
-    }).join("");
+    list.sort((a,b) => sortBy==="mobile"?(a.primaryMobile||"zzz").localeCompare(b.primaryMobile||"zzz"):sortBy==="name"?a.primaryName.localeCompare(b.primaryName):sortBy==="caseId"?(a.primaryId||"zzz").localeCompare(b.primaryId||"zzz"):sortBy==="mostCases"?b.cases.length-a.cases.length:sortBy==="mostDocs"?b.docs.length-a.docs.length:b.newestAt-a.newestAt);
+    $("#vaultList").innerHTML = list.length ? list.map(g => {
+      const mobs = [...g.mobiles], names = [...g.names].filter(Boolean), grpId = [...g.groupIds][0] || "";
+      const casesHtml = g.cases.length ? g.cases.map((c,i) => {
+        const m = MODULES[c._modId], pv = getPrimaryVal(c, m);
+        return `<div class="vc-row"><div class="vc-left"><b>${i+1}.</b><span class="dept-chip d-${m.id}">${m.short}</span>${c.floor?`<span class="floor-chip">${esc(c.floor)}</span>`:""}<button type="button" class="name-btn" style="font-size:13.5px;" data-vault-open-case="${esc(c.id)}" data-vault-mod="${m.id}">${esc(c.name||"Unnamed")}</button><span style="color:var(--muted);">${esc(m.primaryField.label)}: <b style="color:var(--ink);">${esc(pv)}</b></span></div><div style="display:flex;gap:6px;align-items:center;"><span class="status-badge ${statusClass(c.status)}" style="font-size:10.5px;padding:3px 8px;">${esc(c.status)}</span><button type="button" class="btn-mini info" data-vault-open-case="${esc(c.id)}" data-vault-mod="${m.id}" style="min-height:30px;padding:3px 9px;font-size:11px;">Open</button>${c.clientGroupId?`<button type="button" class="btn-mini" data-unlink-case="${esc(c.id)}" data-unlink-col="${esc(m.col)}" style="min-height:30px;padding:3px 8px;font-size:11px;">Unlink</button>`:""}</div></div>`;
+      }).join("") : `<div style="font-size:12.5px;color:var(--muted);">Direct Upload only (no case record).</div>`;
+      const docsHtml = g.docs.length ? `<div class="vg-doc-grid">${g.docs.map(d => docRowHtml(d, g.primaryName)).join("")}</div>` : `<div style="font-size:12px;color:var(--muted);">No documents uploaded yet.</div>`;
+      return `<article class="v-group-card"><div class="vg-head"><div><h3 class="vg-title">${vaultMode==="mobile"?(mobs.length?"📱 "+mobs[0]:esc(g.primaryName)):"👤 "+esc(g.primaryName)}</h3><div class="vg-sub">${mobs.length?"📱 "+mobs.join(" + "):"No Mobile"}${names.length>1?" • Names: "+esc(names.join(", ")):""}</div></div><div class="vg-badges"><span class="vg-pill">${g.cases.length} Case${g.cases.length===1?"":"s"}</span><span class="vg-pill ${g.docs.length?"ok":"mute"}">📂 ${g.docs.length} Docs</span><button type="button" class="btn-mini" data-quick-merge="${esc(g.key)}" style="min-height:30px;padding:4px 9px;font-size:11px;">🔗 Merge</button></div></div><div class="vg-body"><div><div class="vg-sec-label"><span>Linked Cases</span></div>${casesHtml}</div><div class="vg-docs-box"><div class="vg-sec-label"><span>📂 All Documents (2-Way Synced)</span><button type="button" class="btn-mini info" data-vault-add-doc="1" data-vname="${esc(g.primaryName)}" data-vmob="${esc(g.primaryMobile)}" data-vgrp="${esc(grpId)}" style="min-height:30px;padding:4px 10px;font-size:11.5px;">＋ Add Doc</button></div>${docsHtml}</div></div></article>`;
+    }).join("") : `<div class="empty"><div class="empty-ico">📭</div><h4>No clients found</h4></div>`;
   }
 
-  /* =========================================================================
-     DEPARTMENT WORKSPACE (ELPC, DDA, IGL, DJB)
-  ========================================================================= */
   function cardHTML(c, mod) {
-    const isDone = c.status === "Complete", isCustom = !mod.statuses.includes(c.status);
-    const customBadge = isCustom ? `<span class="type-tag" style="background:#f0f4f8;color:#475569;border:1px dashed #b0bfd0">custom</span>` : "";
-    const floorBadge = c.floor ? `<span class="floor-chip">${esc(c.floor)}</span>` : "";
-    const { directDocs, linkedDocs } = getLinkedDocsForCustomer(c);
-    const totDocs = directDocs.length + linkedDocs.length;
-    const pay = getPay(c), showPay = canViewPay();
-
-    let meta = `<span>📱 ${esc(c.mobile || "—")}${c.altMobile ? " / " + esc(c.altMobile) : ""}</span><span>🔢 ${esc(mod.primaryField.label)}: <b>${esc(getPrimaryVal(c,mod))}</b></span>`;
+    const isDone = c.status === "Complete", { directDocs, linkedDocs } = getLinkedDocsForCustomer(c), pay = getPay(c), showPay = canViewPay();
+    let meta = `<span>📱 ${esc(c.mobile||"—")}${c.altMobile?" / "+esc(c.altMobile):""}</span><span>🔢 ${esc(mod.primaryField.label)}: <b>${esc(getPrimaryVal(c,mod))}</b></span>`;
     if (mod.secondaryField) meta += `<span>📍 ${esc(mod.secondaryField.label)}: <b>${esc(c[mod.secondaryField.key]||"—")}</b></span>`;
     if (c.address) meta += `<span>🏠 ${esc(c.address)}</span>`;
-
-    const payStrip = (showPay && (pay.tot > 0 || pay.rec > 0))
-      ? `<div class="pay-strip"><span>💰 Baat Hui: <b>${fmtRs(pay.tot)}</b></span><span class="p-paid">✅ Mila: <b>${fmtRs(pay.rec)}</b></span><span class="${pay.bal>0?'p-due':'p-paid'}">⏳ Bacha: <b>${fmtRs(pay.bal)}</b></span></div>` : "";
-
-    const pendingDel = !isAdminUser() && hasPendingDel(mod.col, c.id);
-    const delBtnHtml = pendingDel
-      ? `<button class="btn-mini wait" type="button" disabled>⏳ Sent to Admin • Waiting</button>`
-      : `<button class="btn-mini danger" data-act="del" type="button">🗑 Delete</button>`;
-
-    const tag = mod.hasType ? (c.type || mod.short) : mod.short;
-    const opts = Array.from(new Set([...mod.statuses, c.status].filter(Boolean))).map(s => `<option value="${esc(s)}" ${s===c.status?"selected":""}>${esc(s)}</option>`).join("") + `<option value="${OTHER_VAL}">✏ Other (manual likho)</option>`;
-
-    return `<article class="card ${isDone?"complete":""}" data-id="${esc(c.id)}">
-      <div class="card-top">
-        <div>
-          <h3>
-            <button type="button" class="name-btn" data-act="detail">${esc(c.name || "Unnamed Customer")}</button>
-            <span class="type-tag">${esc(tag)}</span>${floorBadge}${customBadge}
-            <button type="button" class="doc-count-tag" data-act="detail">📂 ${totDocs} Docs</button>
-          </h3>
-          <div class="meta">${meta}</div>
-          ${payStrip}
-        </div>
-        <span class="status-badge ${statusClass(c.status)}">${esc(c.status)}</span>
-      </div>
-      <div class="time-row"><span>🗓 Added: ${fmtDate(c.createdAt)}</span><span>🔄 Status: ${timeAgo(c.statusChangedAt)}</span>${c.addedByName?`<span>👤 By: ${esc(c.addedByName)}</span>`:""}</div>
-      ${c.note?`<p class="note">📝 ${esc(c.note)}</p>`:""}
-      <div class="card-actions">
-        <select class="status-select" data-act="status">${opts}</select>
-        <button class="btn-mini info" data-act="detail" type="button">📂 Details / Docs</button>
-        <button class="btn-mini" data-act="edit" type="button">✏ Edit</button>
-        ${delBtnHtml}
-      </div>
-    </article>`;
+    const payStrip = (showPay && (pay.tot>0||pay.rec>0)) ? `<div class="pay-strip"><span>Total: <b>${fmtRs(pay.tot)}</b></span><span class="p-paid">Received: <b>${fmtRs(pay.rec)}</b></span><span class="${pay.bal>0?'p-due':'p-paid'}">Balance: <b>${fmtRs(pay.bal)}</b></span></div>` : "";
+    const delBtn = (!isAdminUser() && hasPendingDel(mod.col, c.id)) ? `<button class="btn-mini wait" type="button" disabled>⏳ Sent to Admin</button>` : `<button class="btn-mini danger" data-act="del" type="button">🗑 Delete</button>`;
+    const opts = Array.from(new Set([...mod.statuses, c.status].filter(Boolean))).map(s=>`<option value="${esc(s)}" ${s===c.status?"selected":""}>${esc(s)}</option>`).join("") + `<option value="${OTHER_VAL}">✏ Other (custom)</option>`;
+    return `<article class="card ${isDone?"complete":""}" data-id="${esc(c.id)}"><div class="card-top"><div><h3><button type="button" class="name-btn" data-act="detail">${esc(c.name||"Unnamed")}</button><span class="type-tag">${esc(mod.hasType?(c.type||mod.short):mod.short)}</span>${c.floor?`<span class="floor-chip">${esc(c.floor)}</span>`:""}<button type="button" class="doc-count-tag" data-act="detail">📂 ${directDocs.length+linkedDocs.length} Docs</button></h3><div class="meta">${meta}</div>${payStrip}</div><span class="status-badge ${statusClass(c.status)}">${esc(c.status)}</span></div><div class="time-row"><span>🗓 ${fmtDate(c.createdAt)}</span><span>🔄 ${timeAgo(c.statusChangedAt)}</span>${c.addedByName?`<span>👤 ${esc(c.addedByName)}</span>`:""}</div>${c.note?`<p class="note">📝 ${esc(c.note)}</p>`:""}<div class="card-actions"><select class="status-select" data-act="status">${opts}</select><button class="btn-mini info" data-act="detail" type="button">📂 Details / Docs</button><button class="btn-mini" data-act="edit" type="button">✏ Edit</button>${delBtn}</div></article>`;
   }
 
   function renderWorkspace() {
     if (!activeModule || activeModule === "vault") return;
-    const mod = MODULES[activeModule], items = dataStore[activeModule] || [];
-    const total = items.length, done = items.filter(c => c.status === "Complete").length;
+    const mod = MODULES[activeModule], items = dataStore[activeModule] || [], total = items.length, done = items.filter(c => c.status === "Complete").length;
     $("#stTotal").textContent = total; $("#stPending").textContent = total - done; $("#stDone").textContent = done;
     $("#stToday").textContent = items.filter(c => new Date(c.createdAt).toDateString() === new Date().toDateString()).length;
     $("#cntPending").textContent = total - done; $("#cntComplete").textContent = done;
-
-    const showPay = canViewPay();
-    $("#paySummaryBar").classList.toggle("hidden", !showPay);
-    if (showPay) {
-      $("#sumTotalAmt").textContent = fmtRs(items.reduce((a,c) => a + getPay(c).tot, 0));
-      $("#sumRecAmt").textContent   = fmtRs(items.reduce((a,c) => a + getPay(c).rec, 0));
-      $("#sumBalAmt").textContent   = fmtRs(items.reduce((a,c) => a + getPay(c).bal, 0));
-    }
-    $("#csvData").textContent = canDLPay() ? "⬇ Download Data (Excel + Pay)" : "⬇ Download Data (Excel)";
-
+    const showPay = canViewPay(); $("#paySummaryBar").classList.toggle("hidden", !showPay);
+    if (showPay) { $("#sumTotalAmt").textContent = fmtRs(items.reduce((a,c)=>a+getPay(c).tot,0)); $("#sumRecAmt").textContent = fmtRs(items.reduce((a,c)=>a+getPay(c).rec,0)); $("#sumBalAmt").textContent = fmtRs(items.reduce((a,c)=>a+getPay(c).bal,0)); }
+    $("#csvData").textContent = canDLPay() ? "⬇ Excel + Pay" : "⬇ Excel";
     const q = ($("#search").value || "").trim().toLowerCase();
-    const list = items.filter(c => {
-      const isDone = c.status === "Complete";
-      if (activeTab === "pending" ? isDone : !isDone) return false;
-      if (!q) return true;
-      return [c.name,c.mobile,c.altMobile,c.floor,c.address,c.type,c.status,c.note,c.addedByName,c.ca,c.caseId,c.gic,c.survey,c.bpNo,c.arnNo,c.nraNo].some(v => String(v||"").toLowerCase().includes(q));
-    }).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
-    $("#list").innerHTML = list.length ? list.map(c => cardHTML(c,mod)).join("") : `<div class="empty"><div class="empty-ico">📭</div><h4>${q?"Kuch nahi mila":`Koi ${esc(mod.short)} record nahi hai`}</h4><p>${q?"Dusra naam ya number try karo.":`Upar "${esc(mod.addBtnLabel)}" dabao.`}</p></div>`;
+    const list = items.filter(c => (activeTab==="pending"?c.status!=="Complete":c.status==="Complete") && (!q || [c.name,c.mobile,c.altMobile,c.floor,c.address,c.type,c.status,c.note,c.ca,c.caseId,c.gic,c.survey,c.bpNo,c.arnNo,c.nraNo].some(v=>String(v||"").toLowerCase().includes(q)))).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    $("#list").innerHTML = list.length ? list.map(c => cardHTML(c,mod)).join("") : `<div class="empty"><div class="empty-ico">📭</div><h4>No records found</h4></div>`;
   }
-
   function setTab(t) { activeTab = t; $$("#moduleWorkspace .tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t)); renderWorkspace(); }
 
   /* =========================================================================
-     ADD / EDIT CUSTOMER MODAL
+     SHARED MODALS & HELPERS
   ========================================================================= */
   function updateModalBalance() { $("#fBalAmt").value = Math.max(0, num($("#fTotalAmt").value) - num($("#fRecAmt").value)); }
 
-  function openModal(id) {
-    if (!activeModule || activeModule === "vault") return;
-    const mod = MODULES[activeModule], c = id ? (dataStore[activeModule]||[]).find(x => x.id === id) : null;
-    editingId = id || null;
-    $("#modalTitle").textContent = c ? `${mod.short} Record Edit Karo` : `Naya ${mod.short} Record Add Karo`;
+  function renderDynFields(mod, c) {
+    const p = mod.primaryField, pVal = c ? (c[p.key] || (p.altKey ? c[p.altKey] : "") || "") : "";
+    let dyn = `<div class="row2"><div class="field"><label>${esc(p.label)} (optional)</label><input id="fField1" type="text" value="${esc(pVal)}" placeholder="${esc(p.placeholder)}" autocomplete="off"></div>`;
+    if (mod.secondaryField) dyn += `<div class="field"><label>${esc(mod.secondaryField.label)} (optional)</label><input id="fField2" type="text" value="${esc(c?(c[mod.secondaryField.key]||""):"")}" placeholder="${esc(mod.secondaryField.placeholder)}" autocomplete="off"></div>`;
+    else if (mod.hasType) { const tv = c?(c.type||mod.types[0]):mod.types[0]; dyn += `<div class="field"><label>Service Type</label><select id="fType">${mod.types.map(t=>`<option value="${esc(t)}" ${t===tv?"selected":""}>${esc(t)}</option>`).join("")}</select></div>`; }
+    $("#dynamicFields").innerHTML = dyn + `</div>`;
+    const isStd = !c || mod.statuses.includes(c.status), sel = isStd ? (c ? c.status : "Pending") : OTHER_VAL;
+    $("#fStatus").innerHTML = mod.statuses.map(s=>`<option value="${esc(s)}" ${s===sel?"selected":""}>${esc(s)}</option>`).join("") + `<option value="${OTHER_VAL}" ${sel===OTHER_VAL?"selected":""}>✏ Other (custom)</option>`;
+    $("#customStatusWrap").classList.toggle("show", !isStd); $("#fCustomStatus").value = !isStd ? c.status : "";
+  }
+
+  function openModal(id, modOverride) {
+    const isNewFromBeta = !id && !modOverride && uiMode === "beta";
+    const mId = modOverride || (isNewFromBeta ? $("#fNewDept").value : activeModule);
+    if (!mId || !MODULES[mId]) return;
+    editingId = id || null; editingModId = mId;
+    $("#newDeptPickWrap").style.display = isNewFromBeta ? "" : "none";
+    const mod = MODULES[mId], c = id ? (dataStore[mId]||[]).find(x => x.id === id) : null;
+    $("#modalTitle").textContent = c ? `Edit ${mod.short} Record` : `New ${mod.short} Customer`;
     $("#fName").value = c ? (c.name||"") : ""; $("#fFloor").value = c ? (c.floor||"") : "";
     $("#fMobile").value = c ? (c.mobile||"") : ""; $("#fAltMobile").value = c ? (c.altMobile||"") : "";
     $("#fAddress").value = c ? (c.address||"") : ""; $("#fNote").value = c ? (c.note||"") : "";
     $("#fDate").value = toDateInput(c ? new Date(c.createdAt) : new Date());
-
     $("#payFormBox").classList.toggle("hidden", !(canViewPay() || canEditPay()));
     const pay = c ? getPay(c) : { tot:0, rec:0, bal:0 };
-    $("#fTotalAmt").value = c && pay.tot > 0 ? pay.tot : ""; $("#fRecAmt").value = c && pay.rec > 0 ? pay.rec : "";
-    updateModalBalance();
+    $("#fTotalAmt").value = c && pay.tot > 0 ? pay.tot : ""; $("#fRecAmt").value = c && pay.rec > 0 ? pay.rec : ""; updateModalBalance();
     $("#fTotalAmt").readOnly = !canEditPay(); $("#fRecAmt").readOnly = !canEditPay();
-    $("#payEditNote").textContent = canEditPay() ? "(Editable)" : "(Sirf View — Admin se permission lein)";
-
-    const p = mod.primaryField, pVal = c ? (c[p.key] || (p.altKey ? c[p.altKey] : "") || "") : "";
-    let dyn = `<div class="row2"><div class="field"><label>${esc(p.label)} (optional)</label><input id="fField1" type="text" value="${esc(pVal)}" placeholder="${esc(p.placeholder)}" autocomplete="off"></div>`;
-    if (mod.secondaryField) dyn += `<div class="field"><label>${esc(mod.secondaryField.label)} (optional)</label><input id="fField2" type="text" value="${esc(c?(c[mod.secondaryField.key]||""):"")}" placeholder="${esc(mod.secondaryField.placeholder)}" autocomplete="off"></div>`;
-    else if (mod.hasType) { const tv = c?(c.type||mod.types[0]):mod.types[0]; dyn += `<div class="field"><label>Connection / Service Type</label><select id="fType">${mod.types.map(t=>`<option value="${esc(t)}" ${t===tv?"selected":""}>${esc(t)}</option>`).join("")}</select></div>`; }
-    $("#dynamicFields").innerHTML = dyn + `</div>`;
-
-    const isStd = !c || mod.statuses.includes(c.status), sel = isStd ? (c ? c.status : "Pending") : OTHER_VAL;
-    $("#fStatus").innerHTML = mod.statuses.map(s=>`<option value="${esc(s)}" ${s===sel?"selected":""}>${esc(s)}</option>`).join("") + `<option value="${OTHER_VAL}" ${sel===OTHER_VAL?"selected":""}>✏ Other (manual)</option>`;
-    $("#customStatusWrap").classList.toggle("show", !isStd); $("#fCustomStatus").value = !isStd ? c.status : "";
+    $("#payEditNote").textContent = canEditPay() ? "(Editable)" : "(View Only)";
+    renderDynFields(mod, c);
     $("#overlay").classList.add("show");
   }
-  function closeModal() { $("#overlay").classList.remove("show"); editingId = null; }
+  function closeModal() { $("#overlay").classList.remove("show"); editingId = null; editingModId = null; }
 
-  /* =========================================================================
-     CUSTOMER DETAIL & 2-WAY SYNCED DOCUMENTS MODAL
-  ========================================================================= */
-  let detailModId = null;
   function openDetailModal(id, modOverride) {
-    const mId = modOverride || activeModule;
-    if (!mId || !MODULES[mId]) return;
-    const mod = MODULES[mId], c = (dataStore[mId] || []).find(x => x.id === id);
-    if (!c) return;
-    detailId = id; detailModId = mId;
-    const pay = getPay(c);
-    $("#detailName").textContent = c.name || "Unnamed Customer";
-    $("#detailSub").textContent = `${mod.title}${c.floor ? " • " + c.floor : ""} • Added ${fmtDate(c.createdAt)}`;
+    const mId = modOverride || activeModule; if (!mId || !MODULES[mId]) return;
+    const mod = MODULES[mId], c = (dataStore[mId]||[]).find(x => x.id === id); if (!c) return;
+    detailId = id; detailModId = mId; const pay = getPay(c);
+    $("#detailName").textContent = c.name || "Unnamed"; $("#detailSub").textContent = `${mod.title}${c.floor?" • "+c.floor:""} • ${fmtDate(c.createdAt)}`;
     $("#docFloorInput").value = c.floor && ["Ground Floor","1st Floor","2nd Floor","3rd Floor","4th Floor"].includes(c.floor) ? c.floor : "Common";
-
-    let infoHtml = `
-      <div class="detail-item"><small>Customer Name</small><b>${esc(c.name || "Unnamed")}</b></div>
-      <div class="detail-item"><small>Status</small><b>${esc(c.status || "Pending")}</b></div>
-      <div class="detail-item"><small>Mobile(s)</small><b>${esc(c.mobile || "—")}${c.altMobile ? " / " + esc(c.altMobile) : ""}</b></div>
-      <div class="detail-item"><small>${esc(mod.primaryField.label)}</small><b>${esc(getPrimaryVal(c, mod))}</b></div>
-      ${c.floor ? `<div class="detail-item"><small>Floor / Unit</small><b>${esc(c.floor)}</b></div>` : ""}
-      ${mod.secondaryField ? `<div class="detail-item"><small>${esc(mod.secondaryField.label)}</small><b>${esc(c[mod.secondaryField.key] || "—")}</b></div>` : (mod.hasType ? `<div class="detail-item"><small>Service Type</small><b>${esc(c.type || "—")}</b></div>` : "")}
-      <div class="detail-item"><small>Added By</small><b>${esc(c.addedByName || "—")}</b></div>
-    `;
-    if (canViewPay()) {
-      infoHtml += `<div class="detail-item detail-full" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;padding:10px;border-radius:10px;border:1px solid var(--line);"><div><small>Baat Hui</small><b>${fmtRs(pay.tot)}</b></div><div><small>Received</small><b style="color:#0f9d58;">${fmtRs(pay.rec)}</b></div><div><small>Bacha Hai</small><b style="color:${pay.bal>0?'#c62828':'#0f9d58'};">${fmtRs(pay.bal)}</b></div></div>`;
-    }
-    infoHtml += `<div class="detail-item detail-full"><small>Address</small><b>${esc(c.address || "—")}</b></div>${c.note ? `<div class="detail-item detail-full"><small>Note</small><b>${esc(c.note)}</b></div>` : ""}`;
-    $("#detailInfoGrid").innerHTML = infoHtml;
-    renderDetailDocs(c);
-    $("#detailOverlay").classList.add("show");
+    let info = `<div class="detail-item"><small>Name</small><b>${esc(c.name||"Unnamed")}</b></div><div class="detail-item"><small>Status</small><b>${esc(c.status||"Pending")}</b></div><div class="detail-item"><small>Mobile</small><b>${esc(c.mobile||"—")}${c.altMobile?" / "+esc(c.altMobile):""}</b></div><div class="detail-item"><small>${esc(mod.primaryField.label)}</small><b>${esc(getPrimaryVal(c,mod))}</b></div>${c.floor?`<div class="detail-item"><small>Floor</small><b>${esc(c.floor)}</b></div>`:""}${mod.secondaryField?`<div class="detail-item"><small>${esc(mod.secondaryField.label)}</small><b>${esc(c[mod.secondaryField.key]||"—")}</b></div>`:(mod.hasType?`<div class="detail-item"><small>Type</small><b>${esc(c.type||"—")}</b></div>`:"")}<div class="detail-item"><small>Added By</small><b>${esc(c.addedByName||"—")}</b></div>`;
+    if (canViewPay()) info += `<div class="detail-item detail-full" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;padding:10px;border-radius:10px;border:1px solid var(--line);"><div><small>Total Deal</small><b>${fmtRs(pay.tot)}</b></div><div><small>Received</small><b style="color:#0f9d58;">${fmtRs(pay.rec)}</b></div><div><small>Balance</small><b style="color:${pay.bal>0?'#c62828':'#0f9d58'};">${fmtRs(pay.bal)}</b></div></div>`;
+    info += `<div class="detail-item detail-full"><small>Address</small><b>${esc(c.address||"—")}</b></div>${c.note?`<div class="detail-item detail-full"><small>Note</small><b>${esc(c.note)}</b></div>`:""}`;
+    $("#detailInfoGrid").innerHTML = info; renderDetailDocs(c); $("#detailOverlay").classList.add("show");
   }
   function closeDetailModal() { $("#detailOverlay").classList.remove("show"); detailId = null; detailModId = null; }
 
   function docIcon(d) {
-    if ((d.mimeType || "").startsWith("image/") || ["jpg","jpeg","png","webp"].includes(d.ext)) {
-      if (d.dataUrl) return `<img class="doc-thumb" src="${d.dataUrl}" data-preview-doc="${esc(d.id)}" alt="doc"/>`;
-      return `<div class="doc-thumb" data-preview-doc="${esc(d.id)}">🖼️</div>`;
-    }
-    if (d.ext === "pdf" || (d.mimeType || "").includes("pdf")) return `<div class="doc-thumb">📕</div>`;
-    if (["doc","docx"].includes(d.ext) || (d.mimeType || "").includes("word")) return `<div class="doc-thumb">📘</div>`;
+    if (((d.mimeType||"").startsWith("image/") || ["jpg","jpeg","png","webp"].includes(d.ext)) && d.dataUrl) return `<img class="doc-thumb" src="${d.dataUrl}" data-preview-doc="${esc(d.id)}" alt="doc"/>`;
+    if (d.ext === "pdf" || (d.mimeType||"").includes("pdf")) return `<div class="doc-thumb">📕</div>`;
+    if (["doc","docx"].includes(d.ext) || (d.mimeType||"").includes("word")) return `<div class="doc-thumb">📘</div>`;
     return `<div class="doc-thumb">📄</div>`;
   }
-
   function docRowHtml(d, fallbackName) {
-    const dlName = buildDocFilename(d.clientName || fallbackName, d.docName, d.floor, d.ext);
-    const fl = d.floor && d.floor !== "Common" ? `<span class="floor-chip">${esc(d.floor)}</span>` : `<span class="floor-chip" style="background:#dcfce7;color:#059669;border-color:#a7f3d0;">Common</span>`;
-    const pendingDel = !isAdminUser() && hasPendingDel("customer_documents", d.id);
-    const delHtml = pendingDel
+    const dlName = buildDocFilename(d.clientName||fallbackName, d.docName, d.floor, d.ext);
+    const fl = d.floor && d.floor!=="Common" ? `<span class="floor-chip">${esc(d.floor)}</span>` : `<span class="floor-chip" style="background:#dcfce7;color:#059669;border-color:#a7f3d0;">Common</span>`;
+    const delHtml = (!isAdminUser() && hasPendingDel("customer_documents", d.id))
       ? `<button type="button" class="btn-mini wait" style="min-height:34px;padding:4px 9px;font-size:11px;" disabled>⏳ Waiting</button>`
       : `<button type="button" class="btn-mini danger" data-del-doc="${esc(d.id)}" style="min-height:34px;padding:5px 9px;font-size:11.5px;">🗑</button>`;
     return `<div class="doc-item"><div class="doc-left">${docIcon(d)}<div class="doc-meta"><strong>${esc(d.docName)} ${fl}</strong><small>${esc(dlName)} • ${(d.moduleId||"general").toUpperCase()} • ${fmtSize(d.sizeBytes)}</small></div></div><div class="doc-actions"><button type="button" class="btn-mini info" data-dl-doc="${esc(d.id)}" style="min-height:34px;padding:5px 10px;font-size:11.5px;">⬇ Download</button>${delHtml}</div></div>`;
   }
-
   function renderDetailDocs(c) {
     const { directDocs, linkedDocs } = getLinkedDocsForCustomer(c);
-    directDocs.sort((a,b) => new Date(b.uploadedAt||0) - new Date(a.uploadedAt||0));
-    linkedDocs.sort((a,b) => new Date(b.uploadedAt||0) - new Date(a.uploadedAt||0));
     $("#docCountBadge").textContent = `${directDocs.length} direct • ${linkedDocs.length} linked`;
-    $("#detailDocsList").innerHTML = directDocs.length
-      ? directDocs.map(d => docRowHtml(d, c.name)).join("")
-      : `<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:14px;background:#fff;border:1px dashed var(--line);border-radius:10px;">Is case mein abhi direct document nahi hai.</div>`;
-    $("#linkedDocsWrap").classList.toggle("hidden", linkedDocs.length === 0);
+    $("#detailDocsList").innerHTML = directDocs.length ? directDocs.map(d => docRowHtml(d, c.name)).join("") : `<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:12px;background:#fff;border:1px dashed var(--line);border-radius:10px;">No documents yet.</div>`;
+    $("#linkedDocsWrap").classList.toggle("hidden", !linkedDocs.length);
     $("#linkedCountBadge").textContent = `${linkedDocs.length} synced`;
     $("#linkedDocsList").innerHTML = linkedDocs.map(d => docRowHtml(d, c.name)).join("");
   }
 
   /* =========================================================================
-     FILE CHUNKING (MAX 10 MB), COMPRESSION & DOWNLOAD
+     UPLOAD / DOWNLOAD / DELETE / MERGE
   ========================================================================= */
   const readAsDataURL = f => new Promise((res,rej) => { const r = new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(new Error("Read failed")); r.readAsDataURL(f); });
-  function compressImage(file) {
-    return new Promise((res,rej) => {
-      const img = new Image(), url = URL.createObjectURL(file);
-      img.onload = () => {
-        URL.revokeObjectURL(url); const MAX = 1500; let w = img.width, h = img.height;
-        if (w>MAX||h>MAX) { if (w>h){h=Math.round(h*(MAX/w));w=MAX;} else {w=Math.round(w*(MAX/h));h=MAX;} }
-        const c = document.createElement("canvas"); c.width=w; c.height=h;
-        const ctx = c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
-        res(c.toDataURL("image/jpeg", 0.80));
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Image error")); };
-      img.src = url;
-    });
-  }
-  function detectExt(file) {
-    const raw = (file.name.split(".").pop() || "").toLowerCase();
-    if (["pdf","doc","docx","jpg","jpeg","png","webp"].includes(raw)) return raw;
-    const t = file.type || "";
-    if (t.includes("pdf")) return "pdf"; if (t.includes("wordprocessingml")) return "docx"; if (t.includes("msword")) return "doc";
-    if (t.includes("png")) return "png"; if (t.includes("webp")) return "webp"; if (t.startsWith("image/")) return "jpg";
-    return raw || "bin";
-  }
-  function dataUrlToBlob(dataUrl, fallbackMime) {
-    const parts = dataUrl.split(","), m = parts[0].match(/:(.*?);/), mime = (m && m[1]) || fallbackMime || "application/octet-stream";
-    const bstr = atob(parts[1]); let n = bstr.length; const u8 = new Uint8Array(n);
-    while (n--) u8[n] = bstr.charCodeAt(n);
-    return new Blob([u8], { type: mime });
-  }
-  async function reconstructDataUrl(docItem) {
-    if (docItem.dataUrl) return docItem.dataUrl;
-    const snap = await getDocs(query(collection(db, "customer_document_chunks"), where("parentId", "==", docItem.id)));
-    const chunks = snap.docs.map(d => d.data()).sort((a,b) => a.index - b.index);
-    if (!chunks.length) throw new Error("File chunks missing");
-    return chunks.map(c => c.data).join("");
-  }
-  async function uploadDocToFirestore({ customerId, moduleId, docName, floor, mobile, clientName, clientGroupId, file, btn }) {
-    if (file.size > MAX_FILE_BYTES) { toast(`File ${fmtSize(file.size)} ki hai — max 10 MB allowed!`); return false; }
+  const compressImage = file => new Promise((res,rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { URL.revokeObjectURL(url); const MAX=1500; let w=img.width, h=img.height; if(w>MAX||h>MAX){if(w>h){h=Math.round(h*(MAX/w));w=MAX;}else{w=Math.round(w*(MAX/h));h=MAX;}} const c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h); res(c.toDataURL("image/jpeg",0.80)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Image error")); }; img.src = url;
+  });
+  const detectExt = file => { const r=(file.name.split(".").pop()||"").toLowerCase(); if(["pdf","doc","docx","jpg","jpeg","png","webp"].includes(r)) return r; const t=file.type||""; if(t.includes("pdf")) return "pdf"; if(t.includes("wordprocessingml")) return "docx"; if(t.includes("msword")) return "doc"; if(t.startsWith("image/")) return "jpg"; return r||"bin"; };
+  const dataUrlToBlob = (u, fb) => { const p=u.split(","), m=p[0].match(/:(.*?);/), mime=(m&&m[1])||fb||"application/octet-stream", b=atob(p[1]), u8=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u8[i]=b.charCodeAt(i); return new Blob([u8],{type:mime}); };
+  async function reconstructDataUrl(d) { if (d.dataUrl) return d.dataUrl; const s = await getDocs(query(collection(db,"customer_document_chunks"), where("parentId","==",d.id))); const ch = s.docs.map(x=>x.data()).sort((a,b)=>a.index-b.index); if(!ch.length) throw new Error("Chunks missing"); return ch.map(c=>c.data).join(""); }
+
+  async function uploadDocToFirestore({ customerId, moduleId, docName, floor, mobile, clientName, clientGroupId, file, onProgress }) {
+    if (file.size > MAX_FILE_BYTES) { toast(`File ${fmtSize(file.size)} — max 10 MB allowed!`); return false; }
     let ext = detectExt(file), mimeType = file.type || "", dataUrl = null, sizeBytes = file.size;
-    if (mimeType.startsWith("image/") && file.size > 450 * 1024) {
-      btn.textContent = "Compressing..."; dataUrl = await compressImage(file); ext = "jpg"; mimeType = "image/jpeg"; sizeBytes = Math.round((dataUrl.length*3)/4);
-    } else dataUrl = await readAsDataURL(file);
-
-    const meta = {
-      customerId: customerId || "", moduleId: moduleId || "general", docName, floor: floor || "Common",
-      mobile: normMob(mobile), clientName: clientName || "", clientGroupId: clientGroupId || "",
-      fileName: file.name, ext, mimeType, sizeBytes,
-      uploadedByUid: currentUser.uid, uploadedByName: currentProfile.name,
-      uploadedAt: new Date().toISOString(), serverAt: serverTimestamp()
-    };
-
-    if (dataUrl.length <= 750000) {
-      btn.textContent = "Uploading...";
-      await addDoc(collection(db, "customer_documents"), { ...meta, chunked: false, dataUrl });
-    } else {
+    if (mimeType.startsWith("image/") && file.size > 450 * 1024) { if(onProgress) onProgress("Compressing..."); dataUrl = await compressImage(file); ext="jpg"; mimeType="image/jpeg"; sizeBytes=Math.round((dataUrl.length*3)/4); }
+    else dataUrl = await readAsDataURL(file);
+    const meta = { customerId:customerId||"", moduleId:moduleId||"general", docName, floor:floor||"Common", mobile:normMob(mobile), clientName:clientName||"", clientGroupId:clientGroupId||"", fileName:file.name, ext, mimeType, sizeBytes, uploadedByUid:currentUser.uid, uploadedByName:currentProfile.name, uploadedAt:new Date().toISOString(), serverAt:serverTimestamp() };
+    if (dataUrl.length <= 750000) { if(onProgress) onProgress("Uploading..."); await addDoc(collection(db,"customer_documents"), { ...meta, chunked:false, dataUrl }); }
+    else {
       const totalChunks = Math.ceil(dataUrl.length / CHUNK_CHARS);
-      const docRef = await addDoc(collection(db, "customer_documents"), { ...meta, chunked: true, totalChunks });
-      for (let i = 0; i < totalChunks; i += 4) {
-        const batch = [];
-        for (let j = i; j < Math.min(i + 4, totalChunks); j++) {
-          batch.push(addDoc(collection(db, "customer_document_chunks"), { parentId: docRef.id, index: j, data: dataUrl.slice(j*CHUNK_CHARS, (j+1)*CHUNK_CHARS) }));
-        }
-        await Promise.all(batch);
-        btn.textContent = `Uploading... ${Math.min(100, Math.round(((i+batch.length)/totalChunks)*100))}%`;
+      const ref = await addDoc(collection(db,"customer_documents"), { ...meta, chunked:true, totalChunks });
+      for (let i=0; i<totalChunks; i+=4) {
+        const batch = []; for (let j=i; j<Math.min(i+4,totalChunks); j++) batch.push(addDoc(collection(db,"customer_document_chunks"), { parentId:ref.id, index:j, data:dataUrl.slice(j*CHUNK_CHARS,(j+1)*CHUNK_CHARS) }));
+        await Promise.all(batch); if(onProgress) onProgress(`Uploading ${Math.min(100,Math.round(((i+batch.length)/totalChunks)*100))}%...`);
       }
     }
     return true;
   }
 
-  async function downloadCustomerDoc(docItem, btnEl) {
-    const filename = buildDocFilename(docItem.clientName || "customer", docItem.docName, docItem.floor, docItem.ext);
-    const oldTxt = btnEl ? btnEl.textContent : "";
-    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "Loading..."; }
-    try {
-      const dataUrl = await reconstructDataUrl(docItem), blob = dataUrlToBlob(dataUrl, docItem.mimeType), url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-      toast(`Downloading ${filename} ✅`);
-    } catch (err) { toast("Download error: " + err.message); }
-    finally { if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldTxt; } }
+  async function downloadCustomerDoc(d, btnEl) {
+    const filename = buildDocFilename(d.clientName||"customer", d.docName, d.floor, d.ext), old = btnEl?btnEl.textContent:"";
+    if (btnEl) { btnEl.disabled=true; btnEl.textContent="..."; }
+    try { const url = URL.createObjectURL(dataUrlToBlob(await reconstructDataUrl(d), d.mimeType)); const a=document.createElement("a"); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); toast(`Downloading ${filename}`); }
+    catch (err) { toast("Error: " + err.message); }
+    finally { if (btnEl) { btnEl.disabled=false; btnEl.textContent=old; } }
   }
 
   async function deleteDocAndChunks(docId) {
-    const snap = await getDocs(query(collection(db, "customer_document_chunks"), where("parentId", "==", docId)));
-    await Promise.all(snap.docs.map(d => deleteDoc(doc(db, "customer_document_chunks", d.id)).catch(() => {})));
-    await deleteDoc(doc(db, "customer_documents", docId));
+    const s = await getDocs(query(collection(db,"customer_document_chunks"), where("parentId","==",docId)));
+    await Promise.all(s.docs.map(d => deleteDoc(doc(db,"customer_document_chunks",d.id)).catch(()=>{})));
+    await deleteDoc(doc(db,"customer_documents",docId));
   }
 
   async function handleDocDelete(dId, btnEl) {
     const d = allDocs.find(x => x.id === dId); if (!d) return;
     if (isAdminUser()) {
-      if (!confirm(`"${d.docName}" pakka delete karna hai?`)) return;
-      btnEl.disabled = true;
-      try { await deleteDocAndChunks(dId); toast("Document delete ho gaya"); }
-      catch (err) { toast("Delete error: " + err.message); btnEl.disabled = false; }
+      if (!confirm(`Delete "${d.docName}"?`)) return; btnEl.disabled = true;
+      try { await deleteDocAndChunks(dId); toast("Document deleted"); } catch (err) { toast("Error: "+err.message); btnEl.disabled=false; }
     } else {
-      if (hasPendingDel("customer_documents", dId)) return toast("Delete request pehle se Admin ke paas pending hai.");
-      if (!confirm(`"${d.docName}" delete karne ki request Admin ko bhejein?`)) return;
-      btnEl.disabled = true;
+      if (hasPendingDel("customer_documents", dId)) return toast("Already waiting for Admin approval.");
+      if (!confirm(`Send delete request for "${d.docName}" to Admin?`)) return; btnEl.disabled = true;
       try {
-        await addDoc(collection(db, "delete_requests"), {
-          status: "pending", targetType: "v7_document", targetCol: "customer_documents", targetId: dId, moduleId: d.moduleId || "general",
-          itemTitle: `Doc: ${d.docName}${d.floor && d.floor !== "Common" ? " ("+d.floor+")" : ""}`,
-          itemDetails: `Client: ${d.clientName || "Unknown"} | Mobile: ${d.mobile || "—"}`,
-          requestedByUid: currentUser.uid, requestedByName: currentProfile.name, requestedByEmail: currentProfile.email,
-          requestedAt: new Date().toISOString(), serverAt: serverTimestamp()
-        });
-        toast("Sent to Admin • Waiting for approval ⏳");
-      } catch (err) { toast("Error: " + err.message); btnEl.disabled = false; }
+        await addDoc(collection(db,"delete_requests"), { status:"pending", targetType:"v7_document", targetCol:"customer_documents", targetId:dId, moduleId:d.moduleId||"general", itemTitle:`Doc: ${d.docName}`, itemDetails:`Client: ${d.clientName||"Unknown"} | Mobile: ${d.mobile||"—"}`, requestedByUid:currentUser.uid, requestedByName:currentProfile.name, requestedByEmail:currentProfile.email, requestedAt:new Date().toISOString(), serverAt:serverTimestamp() });
+        toast("Sent to Admin • Waiting for Approval");
+      } catch (err) { toast("Error: "+err.message); btnEl.disabled=false; }
     }
   }
 
-  /* =========================================================================
-     MERGE 2 SEPARATE CLIENTS
-  ========================================================================= */
-  function openMergeModal(preselectKey) {
-    const groups = buildVaultGroups("client");
-    if (groups.length < 2) return toast("Merge ke liye kam se kam 2 clients hone chahiye.");
+  function openMergeModal(preKey) {
+    const groups = buildVaultGroups("client"); if (groups.length < 2) return toast("Need at least 2 clients to merge.");
     const opts = groups.map(g => `<option value="${esc(g.key)}">${esc(g.label)}</option>`).join("");
-    $("#mergeSource").innerHTML = opts;
-    $("#mergeTarget").innerHTML = opts;
-    if (preselectKey) $("#mergeSource").value = preselectKey;
-    const targetIdx = $("#mergeSource").selectedIndex === 0 ? 1 : 0;
-    $("#mergeTarget").selectedIndex = targetIdx;
+    $("#mergeSource").innerHTML = opts; $("#mergeTarget").innerHTML = opts;
+    if (preKey) $("#mergeSource").value = preKey;
+    $("#mergeTarget").selectedIndex = $("#mergeSource").selectedIndex === 0 ? 1 : 0;
     $("#mergeOverlay").classList.add("show");
   }
 
   async function performMerge(srcKey, tgtKey) {
-    if (srcKey === tgtKey) return toast("Do alag-alag clients select karein!");
-    const groups = buildVaultGroups("client");
-    const g1 = groups.find(g => g.key === srcKey), g2 = groups.find(g => g.key === tgtKey);
-    if (!g1 || !g2) return toast("Client group nahi mila.");
-
-    const targetGroupId = [...g2.groupIds][0] || [...g1.groupIds][0] || ("grp_" + Date.now().toString(36));
-    const allCasesToUpdate = [...g1.cases, ...g2.cases];
-    const allDocsToUpdate  = [...g1.docs, ...g2.docs];
-
-    const btn = $("#mergeSubmitBtn"); btn.disabled = true; btn.textContent = "Merging...";
+    if (srcKey === tgtKey) return toast("Select two different clients.");
+    const groups = buildVaultGroups("client"), g1 = groups.find(g=>g.key===srcKey), g2 = groups.find(g=>g.key===tgtKey);
+    if (!g1 || !g2) return;
+    const gid = [...g2.groupIds][0] || [...g1.groupIds][0] || ("grp_"+Date.now().toString(36));
+    const btn = $("#mergeSubmitBtn"); btn.disabled=true; btn.textContent="Merging...";
     try {
       await Promise.all([
-        ...allCasesToUpdate.map(c => updateDoc(doc(db, MODULES[c._modId].col, c.id), { clientGroupId: targetGroupId })),
-        ...allDocsToUpdate.map(d => updateDoc(doc(db, "customer_documents", d.id), { clientGroupId: targetGroupId }))
+        ...[...g1.cases,...g2.cases].map(c => updateDoc(doc(db, MODULES[c._modId].col, c.id), { clientGroupId: gid })),
+        ...[...g1.docs,...g2.docs].map(d => updateDoc(doc(db,"customer_documents",d.id), { clientGroupId: gid }))
       ]);
-      $("#mergeOverlay").classList.remove("show");
-      vaultMode = "client";
-      $("#vaultModeClient").className = "btn btn-primary"; $("#vaultModeMobile").className = "btn btn-ghost";
-      toast(`Dono clients merge ho gaye ✅ (${allCasesToUpdate.length} cases, ${allDocsToUpdate.length} docs)`);
-      logActivity(`Merged Clients: ${g1.primaryName} + ${g2.primaryName}`, null);
-    } catch (err) {
-      toast("Merge error: " + err.message);
-    } finally {
-      btn.disabled = false; btn.textContent = "🔗 Merge Clients Together";
-    }
+      $("#mergeOverlay").classList.remove("show"); toast("Clients merged successfully!");
+    } catch (err) { toast("Merge error: "+err.message); }
+    finally { btn.disabled=false; btn.textContent="🔗 Merge Clients"; }
   }
 
-  /* =========================================================================
-     CSV & PDF EXPORTS
-  ========================================================================= */
-  function downloadCSVData() {
-    if (!activeModule || !MODULES[activeModule]) return;
-    const mod = MODULES[activeModule], items = (dataStore[activeModule] || []).slice().sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
-    if (!items.length) return toast("Download karne ke liye koi data nahi hai");
-    const includePay = canDLPay(), pLabel = mod.primaryField.label;
-    const header = ["#", "Customer Name", "Floor / Unit", "Mobile", "Alt Mobile", pLabel];
-    if (mod.secondaryField) header.push(mod.secondaryField.label); else if (mod.hasType) header.push("Service Type");
-    header.push("Status");
-    if (includePay) header.push("Total Baat Hui (Rs)", "Received (Rs)", "Bacha Hua (Rs)");
-    header.push("Address", "Added Date", "Note", "Added By");
-
-    let sT=0, sR=0, sB=0; const rows = [header];
-    items.forEach((c, i) => {
-      const p = getPay(c); sT+=p.tot; sR+=p.rec; sB+=p.bal;
-      const r = [i+1, c.name||"Unnamed", c.floor||"", c.mobile||"", c.altMobile||"", getPrimaryVal(c,mod)];
-      if (mod.secondaryField) r.push(c[mod.secondaryField.key]||""); else if (mod.hasType) r.push(c.type||"");
-      r.push(c.status||"Pending");
-      if (includePay) r.push(p.tot, p.rec, p.bal);
-      r.push(c.address||"", fmtDate(c.createdAt), c.note||"", c.addedByName||""); rows.push(r);
+  function exportAllCsv(modFilter) {
+    const list = modFilter && MODULES[modFilter]
+      ? (dataStore[modFilter]||[]).map(c => ({ ...c, _modId: modFilter }))
+      : getAllCases();
+    if (!list.length) return toast("No data to export.");
+    const incPay = canDLPay();
+    const header = ["Dept","Name","Floor","Mobile","Alt Mobile","ID / CA / CaseID / ARN","Status"];
+    if (incPay) header.push("Total Deal (Rs)","Received (Rs)","Balance (Rs)");
+    header.push("Address","Added Date","Note");
+    const rows = [header];
+    let sT=0, sR=0, sB=0;
+    list.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)).forEach(c => {
+      const m = MODULES[c._modId], p = getPay(c); sT+=p.tot; sR+=p.rec; sB+=p.bal;
+      const r = [m.short, c.name||"", c.floor||"", c.mobile||"", c.altMobile||"", getPrimaryVal(c,m), c.status||"Pending"];
+      if (incPay) r.push(p.tot, p.rec, p.bal);
+      r.push(c.address||"", fmtDate(c.createdAt), c.note||""); rows.push(r);
     });
-    if (includePay) {
-      const tr = new Array(header.length).fill(""); tr[1]="TOTAL";
-      const idx = header.indexOf("Total Baat Hui (Rs)"); tr[idx]=sT; tr[idx+1]=sR; tr[idx+2]=sB; rows.push(tr);
-    }
+    if (incPay) { const tr=new Array(header.length).fill(""); tr[1]="TOTAL"; const i=header.indexOf("Total Deal (Rs)"); tr[i]=sT; tr[i+1]=sR; tr[i+2]=sB; rows.push(tr); }
     const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv;charset=utf-8;" }));
-    a.download = `${mod.pdfFilePrefix}${includePay?"Payment-Data-":"Customer-Data-"}${new Date().toISOString().slice(0,10)}.csv`; a.click();
-    toast("Excel CSV download ho gaya ✅");
+    const a = document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"})); a.download=`${modFilter||"all-customers"}-${new Date().toISOString().slice(0,10)}.csv`; a.click();
+    toast("Excel CSV downloaded!");
   }
 
   function downloadPDF(mode) {
     if (!activeModule || !MODULES[activeModule]) return;
     const mod = MODULES[activeModule], items = dataStore[activeModule] || [];
-    const list = (mode === "pending" ? items.filter(c => c.status !== "Complete") : items.slice()).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
-    if (!list.length) return toast("Is section me koi data nahi hai");
-    if (!window.jspdf || !window.jspdf.jsPDF) return toast("PDF library load nahi hui");
-
-    const includePay = canDLPay(), { jsPDF } = window.jspdf;
-    const docPdf = new jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
+    const list = (mode === "pending" ? items.filter(c => c.status !== "Complete") : items.slice()).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    if (!list.length) return toast("No records to export.");
+    if (!window.jspdf || !window.jspdf.jsPDF) return toast("PDF library unavailable.");
+    const includePay = canDLPay(), { jsPDF } = window.jspdf, docPdf = new jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
     const PW = docPdf.internal.pageSize.getWidth(), PH = docPdf.internal.pageSize.getHeight(), M = 12, TW = PW - M*2, pLabel = mod.primaryField.label;
     const cols = includePay
-      ? (mod.secondaryField
-          ? [{k:"#",w:7,l:"#"},{k:"name",w:34,l:"Name / Floor"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:27,l:pLabel},{k:"f2",w:25,l:mod.secondaryField.label},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:22,l:"Added"},{k:"note",w:59,l:"Address / Note"}]
-          : [{k:"#",w:7,l:"#"},{k:"name",w:35,l:"Name / Floor"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:28,l:pLabel},{k:"type",w:21,l:"Type"},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (Tot/Rec/Bal)"},{k:"added",w:22,l:"Added"},{k:"note",w:61,l:"Address / Note"}])
-      : (mod.secondaryField
-          ? [{k:"#",w:7,l:"#"},{k:"name",w:38,l:"Name / Floor"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:32,l:pLabel},{k:"f2",w:28,l:mod.secondaryField.label},{k:"status",w:36,l:"Status"},{k:"added",w:24,l:"Added"},{k:"note",w:84,l:"Address / Note"}]
-          : [{k:"#",w:7,l:"#"},{k:"name",w:40,l:"Name / Floor"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:32,l:pLabel},{k:"type",w:24,l:"Type"},{k:"status",w:36,l:"Status"},{k:"added",w:24,l:"Added"},{k:"note",w:86,l:"Address / Note"}]);
-
+      ? (mod.secondaryField ? [{k:"#",w:7,l:"#"},{k:"name",w:34,l:"Name / Floor"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:27,l:pLabel},{k:"f2",w:25,l:mod.secondaryField.label},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (T/R/B)"},{k:"added",w:22,l:"Added"},{k:"note",w:59,l:"Address / Note"}] : [{k:"#",w:7,l:"#"},{k:"name",w:35,l:"Name / Floor"},{k:"mobile",w:23,l:"Mobile"},{k:"f1",w:28,l:pLabel},{k:"type",w:21,l:"Type"},{k:"status",w:34,l:"Status"},{k:"pay",w:42,l:"Payment (T/R/B)"},{k:"added",w:22,l:"Added"},{k:"note",w:61,l:"Address / Note"}])
+      : (mod.secondaryField ? [{k:"#",w:7,l:"#"},{k:"name",w:38,l:"Name / Floor"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:32,l:pLabel},{k:"f2",w:28,l:mod.secondaryField.label},{k:"status",w:36,l:"Status"},{k:"added",w:24,l:"Added"},{k:"note",w:84,l:"Address / Note"}] : [{k:"#",w:7,l:"#"},{k:"name",w:40,l:"Name / Floor"},{k:"mobile",w:24,l:"Mobile"},{k:"f1",w:32,l:pLabel},{k:"type",w:24,l:"Type"},{k:"status",w:36,l:"Status"},{k:"added",w:24,l:"Added"},{k:"note",w:86,l:"Address / Note"}]);
     docPdf.setFillColor(11,78,162); docPdf.rect(0,0,PW,26,"F"); docPdf.setTextColor(255,255,255); docPdf.setFont("helvetica","bold"); docPdf.setFontSize(16); docPdf.text(mod.pdfTitle, M, 12);
     docPdf.setFont("helvetica","normal"); docPdf.setFontSize(10); docPdf.text(mode==="pending"?"Pending Report":"All Records Report", M, 19.5);
     docPdf.setFontSize(9); docPdf.text("Total: "+list.length, PW-M, 12, {align:"right"}); docPdf.text(new Date().toLocaleString("en-IN"), PW-M, 19.5, {align:"right"});
     let y = 34;
     const head = () => { docPdf.setFillColor(11,78,162); docPdf.rect(M,y,TW,8,"F"); docPdf.setTextColor(255,255,255); docPdf.setFont("helvetica","bold"); docPdf.setFontSize(8); let x=M; cols.forEach(c=>{docPdf.text(c.l,x+1.5,y+5.2);x+=c.w;}); y+=8; docPdf.setFont("helvetica","normal"); docPdf.setTextColor(30,40,60); docPdf.setFontSize(7.8); };
     head();
-
     list.forEach((c,i) => {
-      const p = getPay(c), payStr = (p.tot>0||p.rec>0) ? `T:${p.tot} R:${p.rec} B:${p.bal}` : "-";
-      const nameFloor = c.floor ? `${c.name||"-"} (${c.floor})` : (c.name||"-");
-      const addrNote = [c.address?"Addr: "+c.address:"", c.note||""].filter(Boolean).join(" | ") || "-";
-      const row = { "#":String(i+1), name:nameFloor, mobile:c.mobile||"-", f1:getPrimaryVal(c,mod), f2:mod.secondaryField?(c[mod.secondaryField.key]||"-"):"-", type:c.type||"-", status:c.status||"-", pay:payStr, added:fmtDate(c.createdAt), note:addrNote };
-      const lines = cols.map(col => { const w = docPdf.splitTextToSize(String(row[col.k]||"-"), col.w-3); return (col.k==="#"||col.k==="added") ? [w[0]] : w; });
+      const p=getPay(c), row={ "#":String(i+1), name:c.floor?`${c.name||"-"} (${c.floor})`:(c.name||"-"), mobile:c.mobile||"-", f1:getPrimaryVal(c,mod), f2:mod.secondaryField?(c[mod.secondaryField.key]||"-"):"-", type:c.type||"-", status:c.status||"-", pay:(p.tot>0||p.rec>0)?`T:${p.tot} R:${p.rec} B:${p.bal}`:"-", added:fmtDate(c.createdAt), note:[c.address?"Addr: "+c.address:"",c.note||""].filter(Boolean).join(" | ")||"-" };
+      const lines = cols.map(col => { const w=docPdf.splitTextToSize(String(row[col.k]||"-"), col.w-3); return (col.k==="#"||col.k==="added")?[w[0]]:w; });
       const rowH = Math.max(7, Math.max(...lines.map(l=>l.length),1)*3.8+3.5);
       if (y+rowH > PH-14) { docPdf.addPage(); y=18; head(); }
       if (i%2===1) { docPdf.setFillColor(244,247,252); docPdf.rect(M,y,TW,rowH,"F"); }
@@ -1275,177 +1187,176 @@ main{max-width:1160px;margin:0 auto;padding:14px}
       docPdf.setDrawColor(226,232,242); docPdf.line(M,y+rowH,M+TW,y+rowH); y+=rowH;
     });
     docPdf.save(`${mod.pdfFilePrefix}${mode==="pending"?"Pending-":"All-"}${new Date().toISOString().slice(0,10)}.pdf`);
-    toast("PDF download ho gaya ✅");
+    toast("PDF downloaded!");
   }
 
   /* =========================================================================
-     BIND ALL EVENTS
+     EVENTS BINDING
   ========================================================================= */
   function bindUI() {
     if (uiBound) return; uiBound = true;
-    $("#todayChip").textContent = "📅 " + new Date().toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+    $("#viewModeMain").addEventListener("click", () => setUiMode("main"));
+    $("#viewModeBeta").addEventListener("click", () => setUiMode("beta"));
     $("#workshopBackLink").addEventListener("click", goBackToWorkshop);
     $("#guardBackBtn").addEventListener("click", goBackToWorkshop);
     $("#backToCardsBtn").addEventListener("click", () => openModule(null));
 
-    const openModHandler = e => { const b = e.target.closest("[data-open-mod]"); if (b) openModule(b.dataset.openMod); };
-    $("#cardsPicker").addEventListener("click", openModHandler);
-    $("#modSwitchBar").addEventListener("click", openModHandler);
-    $("#vaultSwitchBar").addEventListener("click", openModHandler);
+    const openModH = e => { const b = e.target.closest("[data-open-mod]"); if (b) openModule(b.dataset.openMod); };
+    $("#cardsPicker").addEventListener("click", openModH);
+    $("#modSwitchBar").addEventListener("click", openModH);
+    $("#vaultSwitchBar").addEventListener("click", openModH);
 
-    // Vault controls
+    // Beta View Events
+    $("#betaSearch").addEventListener("input", renderBetaHome);
+    $("#betaAddBtn").addEventListener("click", () => openModal(null, null));
+    $("#betaMoreBtn").addEventListener("click", () => $("#betaMoreOverlay").classList.add("show"));
+    $("#closeBetaMore").addEventListener("click", () => $("#betaMoreOverlay").classList.remove("show"));
+    $("#betaMoreOverlay").addEventListener("click", e => { if (e.target === $("#betaMoreOverlay")) $("#betaMoreOverlay").classList.remove("show"); });
+    $("#betaFilters").addEventListener("click", e => {
+      const b = e.target.closest("[data-bf]"); if (!b) return;
+      betaFilter = b.dataset.bf;
+      $$("#betaFilters .b-fpill").forEach(x => x.classList.toggle("active", x.dataset.bf === betaFilter));
+      renderBetaHome();
+    });
+    $("#betaCustomerList").addEventListener("click", e => {
+      const od = e.target.closest("[data-b-open-docs]"); if (od) return renderBetaDocs(od.dataset.bOpenDocs);
+      const ou = e.target.closest("[data-b-open-upload]"); if (ou) return openBetaUploadSheet(ou.dataset.bOpenUpload);
+      const st = e.target.closest("[data-b-status]"); if (st) { const [m,id] = st.dataset.bStatus.split(":"); return openBetaStatusSheet(m, id); }
+      const ed = e.target.closest("[data-b-edit]"); if (ed) { const [m,id] = ed.dataset.bEdit.split(":"); return openModal(id, m); }
+    });
+    $("#betaDocsBackBtn").addEventListener("click", () => { betaActiveKey = null; $("#betaDocsScreen").classList.add("hidden"); $("#betaHome").classList.remove("hidden"); renderBetaHome(); });
+    $("#betaDocsUploadBtn").addEventListener("click", () => { if (betaActiveKey) openBetaUploadSheet(betaActiveKey); });
+
+    const bDocClick = async e => {
+      const dl = e.target.closest("[data-dl-doc]"); if (dl) { const d = allDocs.find(x => x.id === dl.dataset.dlDoc); if (d) downloadCustomerDoc(d, dl); return; }
+      const del = e.target.closest("[data-del-doc]"); if (del) { handleDocDelete(del.dataset.delDoc, del); return; }
+      const pv = e.target.closest("[data-preview-doc]");
+      if (pv) { const d = allDocs.find(x => x.id === pv.dataset.previewDoc); if (!d) return; try { $("#previewTitle").textContent=d.docName; $("#previewImg").src=await reconstructDataUrl(d); $("#previewOverlay").classList.add("show"); } catch(err){ toast("Error: "+err.message); } }
+    };
+    $("#betaDocsList").addEventListener("click", bDocClick);
+    $("#detailDocsList").addEventListener("click", bDocClick);
+    $("#linkedDocsList").addEventListener("click", bDocClick);
+
+    // Beta Direct Upload Sheet
+    $("#closeBetaUpload").addEventListener("click", () => $("#betaUploadOverlay").classList.remove("show"));
+    $("#betaUploadOverlay").addEventListener("click", e => { if (e.target === $("#betaUploadOverlay")) $("#betaUploadOverlay").classList.remove("show"); });
+    $("#bPicGrid").addEventListener("click", e => {
+      const b = e.target.closest("[data-bdoc]"); if (!b) return;
+      bSelDoc = b.dataset.bdoc;
+      $$("#bPicGrid .pic-btn").forEach(x => x.classList.toggle("active", x.dataset.bdoc === bSelDoc));
+      $("#bCustomDocWrap").classList.toggle("hidden", bSelDoc !== "Other");
+    });
+    $("#bFloorPills").addEventListener("click", e => {
+      const b = e.target.closest("[data-bfl]"); if (!b) return;
+      bSelFloor = b.dataset.bfl;
+      $$("#bFloorPills .preset-chip").forEach(x => x.classList.toggle("active", x.dataset.bfl === bSelFloor));
+    });
+    $("#bRealFileInput").addEventListener("change", async e => {
+      const file = e.target.files[0]; if (!file || !betaUploadTarget) return;
+      const docName = bSelDoc === "Other" ? ($("#bCustomDocInput").value.trim() || "Document") : bSelDoc;
+      $("#bUploadStatus").textContent = "Preparing...";
+      try {
+        const ok = await uploadDocToFirestore({
+          ...betaUploadTarget, docName, floor: bSelFloor, file,
+          onProgress: msg => { $("#bUploadStatus").textContent = msg; }
+        });
+        if (ok) { $("#betaUploadOverlay").classList.remove("show"); toast(`${docName} uploaded!`); logActivity(`Uploaded ${docName} (Beta)`, null); }
+      } catch (err) { toast("Upload error: " + err.message); }
+      finally { $("#bUploadStatus").textContent = "Tap to Select Photo / PDF / Word"; }
+    });
+
+    // Beta Status Sheet
+    $("#closeBetaStatus").addEventListener("click", () => $("#betaStatusOverlay").classList.remove("show"));
+    $("#betaStatusOverlay").addEventListener("click", e => { if (e.target === $("#betaStatusOverlay")) $("#betaStatusOverlay").classList.remove("show"); });
+    async function applyBetaStatus(newStatus) {
+      if (!betaStatusTarget || !newStatus) return;
+      const mod = MODULES[betaStatusTarget.modId];
+      try {
+        await updateDoc(doc(db, mod.col, betaStatusTarget.caseId), { status: newStatus, statusChangedAt: new Date().toISOString(), updatedByName: currentProfile.name, updatedAt: serverTimestamp() });
+        $("#betaStatusOverlay").classList.remove("show"); toast(`Status: ${newStatus}`);
+      } catch (err) { toast("Update error: " + err.message); }
+    }
+    $("#bStatusOptions").addEventListener("click", e => { const b = e.target.closest("[data-pick-status]"); if (b) applyBetaStatus(b.dataset.pickStatus); });
+    $("#bCustomStatusSaveBtn").addEventListener("click", () => applyBetaStatus($("#bCustomStatusInput").value.trim()));
+
+    // Beta More Menu Actions
+    $("#bSortCycleBtn").addEventListener("click", () => {
+      const ord = ["newest","name","mobile","caseId"], lbl = { newest:"Newest", name:"Name A–Z", mobile:"Mobile 0–9", caseId:"Case ID" };
+      betaSort = ord[(ord.indexOf(betaSort)+1)%ord.length]; $("#bSortLabel").textContent = lbl[betaSort]; renderBetaHome(); toast(`Sorted by: ${lbl[betaSort]}`);
+    });
+    $("#bDirectDocBtn").addEventListener("click", () => { $("#betaMoreOverlay").classList.remove("show"); $("#ddClientName").value=""; $("#ddMobile").value=""; $("#ddGroupId").value=""; $("#ddDocName").value=""; $("#directDocOverlay").classList.add("show"); });
+    $("#bMergeBtn").addEventListener("click", () => { $("#betaMoreOverlay").classList.remove("show"); openMergeModal(null); });
+    $("#bExportCsvBtn").addEventListener("click", () => { $("#betaMoreOverlay").classList.remove("show"); exportAllCsv(null); });
+
+    // Main View Vault Controls
     $("#vaultSearch").addEventListener("input", renderVault);
     $("#vaultSort").addEventListener("change", renderVault);
-    $("#vaultFilterPills").addEventListener("click", e => {
-      const b = e.target.closest("[data-vf]"); if (!b) return;
-      vaultFilter = b.dataset.vf;
-      $$("#vaultFilterPills .tab").forEach(x => x.classList.toggle("active", x.dataset.vf === vaultFilter));
-      renderVault();
-    });
-    $("#vaultModeClient").addEventListener("click", () => {
-      vaultMode = "client"; $("#vaultModeClient").className = "btn btn-primary"; $("#vaultModeMobile").className = "btn btn-ghost"; renderVault();
-    });
-    $("#vaultModeMobile").addEventListener("click", () => {
-      vaultMode = "mobile"; $("#vaultModeMobile").className = "btn btn-primary"; $("#vaultModeClient").className = "btn btn-ghost"; renderVault();
-    });
-    $("#vaultDirectUploadBtn").addEventListener("click", () => {
-      $("#ddClientName").value = ""; $("#ddMobile").value = ""; $("#ddGroupId").value = ""; $("#ddDocName").value = "";
-      $("#directDocOverlay").classList.add("show");
-    });
+    $("#vaultFilterPills").addEventListener("click", e => { const b = e.target.closest("[data-vf]"); if (!b) return; vaultFilter = b.dataset.vf; $$("#vaultFilterPills .tab").forEach(x => x.classList.toggle("active", x.dataset.vf === vaultFilter)); renderVault(); });
+    $("#vaultModeClient").addEventListener("click", () => { vaultMode="client"; $("#vaultModeClient").className="btn btn-primary"; $("#vaultModeMobile").className="btn btn-ghost"; renderVault(); });
+    $("#vaultModeMobile").addEventListener("click", () => { vaultMode="mobile"; $("#vaultModeMobile").className="btn btn-primary"; $("#vaultModeClient").className="btn btn-ghost"; renderVault(); });
+    $("#vaultDirectUploadBtn").addEventListener("click", () => { $("#ddClientName").value=""; $("#ddMobile").value=""; $("#ddGroupId").value=""; $("#ddDocName").value=""; $("#directDocOverlay").classList.add("show"); });
     $("#vaultMergeBtn").addEventListener("click", () => openMergeModal(null));
-
     $("#vaultList").addEventListener("click", async e => {
-      const oc = e.target.closest("[data-vault-open-case]");
-      if (oc) { openDetailModal(oc.dataset.vaultOpenCase, oc.dataset.vaultMod); return; }
-      const ad = e.target.closest("[data-vault-add-doc]");
-      if (ad) {
-        $("#ddClientName").value = ad.dataset.vname || "";
-        $("#ddMobile").value = ad.dataset.vmob || "";
-        $("#ddGroupId").value = ad.dataset.vgrp || "";
-        $("#ddDocName").value = "";
-        $("#directDocOverlay").classList.add("show"); return;
-      }
-      const qm = e.target.closest("[data-quick-merge]");
-      if (qm) { openMergeModal(qm.dataset.quickMerge); return; }
-      const ul = e.target.closest("[data-unlink-case]");
-      if (ul) {
-        if (!confirm("Is case ko Master Group se unlink karein?")) return;
-        try { await updateDoc(doc(db, ul.dataset.unlinkCol, ul.dataset.unlinkCase), { clientGroupId: "" }); toast("Unlink ho gaya"); }
-        catch (err) { toast("Error: " + err.message); }
-        return;
-      }
-      const dl = e.target.closest("[data-dl-doc]");
-      if (dl) { const d = allDocs.find(x => x.id === dl.dataset.dlDoc); if (d) downloadCustomerDoc(d, dl); return; }
-      const del = e.target.closest("[data-del-doc]");
-      if (del) { handleDocDelete(del.dataset.delDoc, del); return; }
-      const pv = e.target.closest("[data-preview-doc]");
-      if (pv) {
-        const d = allDocs.find(x => x.id === pv.dataset.previewDoc); if (!d) return;
-        try { $("#previewTitle").textContent = d.docName; $("#previewImg").src = await reconstructDataUrl(d); $("#previewOverlay").classList.add("show"); }
-        catch (err) { toast("Preview error: " + err.message); }
-      }
+      const oc = e.target.closest("[data-vault-open-case]"); if (oc) return openDetailModal(oc.dataset.vaultOpenCase, oc.dataset.vaultMod);
+      const ad = e.target.closest("[data-vault-add-doc]"); if (ad) { $("#ddClientName").value=ad.dataset.vname||""; $("#ddMobile").value=ad.dataset.vmob||""; $("#ddGroupId").value=ad.dataset.vgrp||""; $("#ddDocName").value=""; $("#directDocOverlay").classList.add("show"); return; }
+      const qm = e.target.closest("[data-quick-merge]"); if (qm) return openMergeModal(qm.dataset.quickMerge);
+      const ul = e.target.closest("[data-unlink-case]"); if (ul) { if(!confirm("Unlink this case?")) return; try{ await updateDoc(doc(db,ul.dataset.unlinkCol,ul.dataset.unlinkCase),{clientGroupId:""}); toast("Unlinked"); }catch(err){toast(err.message);} return; }
+      bDocClick(e);
     });
 
-    // Direct doc upload modal
+    // Direct Doc Modal
     $("#closeDirectDocModal").addEventListener("click", () => $("#directDocOverlay").classList.remove("show"));
     $("#cancelDirectDocBtn").addEventListener("click", () => $("#directDocOverlay").classList.remove("show"));
     $("#directDocOverlay").addEventListener("click", e => { if (e.target === $("#directDocOverlay")) $("#directDocOverlay").classList.remove("show"); });
-    $("#ddPresetChips").addEventListener("click", e => {
-      const c = e.target.closest("[data-dd-preset]"); if (!c) return;
-      $$("#ddPresetChips .preset-chip").forEach(x => x.classList.remove("active")); c.classList.add("active");
-      $("#ddDocName").value = c.dataset.ddPreset;
-    });
+    $("#ddPresetChips").addEventListener("click", e => { const c = e.target.closest("[data-dd-preset]"); if(!c) return; $$("#ddPresetChips .preset-chip").forEach(x=>x.classList.remove("active")); c.classList.add("active"); $("#ddDocName").value=c.dataset.ddPreset; });
     $("#directDocForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      const docName = $("#ddDocName").value.trim(), file = $("#ddFileInput").files[0];
-      if (!docName || !file) return toast("Document name aur file chuno");
-      const btn = $("#ddUploadBtn"); btn.disabled = true;
+      e.preventDefault(); const docName=$("#ddDocName").value.trim(), file=$("#ddFileInput").files[0]; if(!docName||!file) return toast("Select name & file");
+      const btn = $("#ddUploadBtn"); btn.disabled=true;
       try {
-        const ok = await uploadDocToFirestore({
-          customerId: "", moduleId: $("#ddTag").value, docName, floor: $("#ddFloor").value,
-          mobile: $("#ddMobile").value.trim(), clientName: $("#ddClientName").value.trim() || "Direct Upload",
-          clientGroupId: $("#ddGroupId").value.trim(), file, btn
-        });
-        if (ok) {
-          $("#directDocForm").reset(); $$("#ddPresetChips .preset-chip").forEach(x => x.classList.remove("active"));
-          $("#directDocOverlay").classList.remove("show"); toast(`${docName} Vault mein upload ho gaya ✅`);
-          logActivity(`Direct Vault Upload (${docName})`, null);
-        }
-      } catch (err) { toast("Upload error: " + err.message); }
-      finally { btn.disabled = false; btn.textContent = "⬆ Upload to Vault"; }
+        const ok = await uploadDocToFirestore({ customerId:"", moduleId:$("#ddTag").value, docName, floor:$("#ddFloor").value, mobile:$("#ddMobile").value.trim(), clientName:$("#ddClientName").value.trim()||"Direct Upload", clientGroupId:$("#ddGroupId").value.trim(), file, onProgress:m=>{btn.textContent=m;} });
+        if (ok) { $("#directDocForm").reset(); $("#directDocOverlay").classList.remove("show"); toast(`${docName} uploaded!`); }
+      } catch(err){ toast("Error: "+err.message); } finally { btn.disabled=false; btn.textContent="⬆ Upload to Vault"; }
     });
 
-    // Merge modal
+    // Merge Modal
     $("#closeMergeModal").addEventListener("click", () => $("#mergeOverlay").classList.remove("show"));
     $("#cancelMergeBtn").addEventListener("click", () => $("#mergeOverlay").classList.remove("show"));
     $("#mergeOverlay").addEventListener("click", e => { if (e.target === $("#mergeOverlay")) $("#mergeOverlay").classList.remove("show"); });
     $("#mergeForm").addEventListener("submit", e => { e.preventDefault(); performMerge($("#mergeSource").value, $("#mergeTarget").value); });
 
-    // Dept controls
+    // Dept & Shared Modals
     $$("#moduleWorkspace .tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
     $("#search").addEventListener("input", renderWorkspace);
-    $("#addBtn").addEventListener("click", () => openModal(null));
+    $("#addBtn").addEventListener("click", () => openModal(null, activeModule));
+    $("#fNewDept").addEventListener("change", () => { if (!editingId) { editingModId = $("#fNewDept").value; renderDynFields(MODULES[editingModId], null); } });
     $("#closeModal").addEventListener("click", closeModal); $("#cancelBtn").addEventListener("click", closeModal);
     $("#overlay").addEventListener("click", e => { if (e.target === $("#overlay")) closeModal(); });
     $("#closeDetailModal").addEventListener("click", closeDetailModal);
     $("#detailOverlay").addEventListener("click", e => { if (e.target === $("#detailOverlay")) closeDetailModal(); });
     $("#closePreviewModal").addEventListener("click", () => $("#previewOverlay").classList.remove("show"));
     $("#previewOverlay").addEventListener("click", e => { if (e.target === $("#previewOverlay")) $("#previewOverlay").classList.remove("show"); });
-    $("#detailEditBtn").addEventListener("click", () => {
-      const id = detailId, m = detailModId; closeDetailModal();
-      if (m && activeModule !== m) openModule(m);
-      if (id) openModal(id);
-    });
-    $("#csvData").addEventListener("click", downloadCSVData);
+    $("#detailEditBtn").addEventListener("click", () => { const id=detailId, m=detailModId; closeDetailModal(); if(id&&m) openModal(id,m); });
+    $("#csvData").addEventListener("click", () => exportAllCsv(activeModule));
     $("#pdfAll").addEventListener("click", () => downloadPDF("all")); $("#pdfPending").addEventListener("click", () => downloadPDF("pending"));
-    $("#fTotalAmt").addEventListener("input", updateModalBalance);
-    $("#fRecAmt").addEventListener("input", updateModalBalance);
-    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); closeDetailModal(); $("#directDocOverlay").classList.remove("show"); $("#mergeOverlay").classList.remove("show"); $("#previewOverlay").classList.remove("show"); } });
-    $("#fStatus").addEventListener("change", function () { const o = this.value === OTHER_VAL; $("#customStatusWrap").classList.toggle("show",o); if (o) setTimeout(()=>$("#fCustomStatus").focus(),50); else $("#fCustomStatus").value=""; });
+    $("#fTotalAmt").addEventListener("input", updateModalBalance); $("#fRecAmt").addEventListener("input", updateModalBalance);
+    $("#fStatus").addEventListener("change", function () { const o=this.value===OTHER_VAL; $("#customStatusWrap").classList.toggle("show",o); if(!o) $("#fCustomStatus").value=""; });
 
-    // Customer Detail Doc Upload
-    $("#presetChips").addEventListener("click", e => {
-      const chip = e.target.closest("[data-doc-preset]"); if (!chip) return;
-      $$("#presetChips .preset-chip").forEach(x => x.classList.remove("active")); chip.classList.add("active");
-      $("#docNameInput").value = chip.dataset.docPreset;
-    });
+    $("#presetChips").addEventListener("click", e => { const c = e.target.closest("[data-doc-preset]"); if(!c) return; $$("#presetChips .preset-chip").forEach(x=>x.classList.remove("active")); c.classList.add("active"); $("#docNameInput").value=c.dataset.docPreset; });
     $("#docUploadForm").addEventListener("submit", async e => {
-      e.preventDefault(); if (!detailId || !detailModId) return;
-      const mod = MODULES[detailModId], cust = (dataStore[detailModId]||[]).find(x => x.id === detailId); if (!cust) return;
-      const docName = $("#docNameInput").value.trim(), file = $("#docFileInput").files[0];
-      if (!docName || !file) return toast("Document name aur file chuno");
-      const btn = $("#docUploadBtn"); btn.disabled = true;
+      e.preventDefault(); if(!detailId||!detailModId) return;
+      const mod = MODULES[detailModId], cust = (dataStore[detailModId]||[]).find(x=>x.id===detailId); if(!cust) return;
+      const docName=$("#docNameInput").value.trim(), file=$("#docFileInput").files[0]; if(!docName||!file) return;
+      const btn=$("#docUploadBtn"); btn.disabled=true;
       try {
-        const ok = await uploadDocToFirestore({
-          customerId: detailId, moduleId: detailModId, docName, floor: $("#docFloorInput").value,
-          mobile: cust.mobile || "", clientName: cust.name || "", clientGroupId: cust.clientGroupId || "", file, btn
-        });
-        if (ok) {
-          $("#docUploadForm").reset(); $$("#presetChips .preset-chip").forEach(x => x.classList.remove("active"));
-          toast(`${docName} upload ho gaya ✅ (Synced in Vault & all Depts)`);
-          logActivity(`Uploaded doc (${docName})`, mod);
-        }
-      } catch (err) { toast("Upload error: " + err.message); }
-      finally { btn.disabled = false; btn.textContent = "⬆ Upload Document (Synced Everywhere)"; }
+        const ok = await uploadDocToFirestore({ customerId:detailId, moduleId:detailModId, docName, floor:$("#docFloorInput").value, mobile:cust.mobile||"", clientName:cust.name||"", clientGroupId:cust.clientGroupId||"", file, onProgress:m=>{btn.textContent=m;} });
+        if (ok) { $("#docUploadForm").reset(); toast(`${docName} uploaded!`); logActivity(`Uploaded ${docName}`, mod); }
+      } catch(err){ toast("Error: "+err.message); } finally { btn.disabled=false; btn.textContent="⬆ Upload Document"; }
     });
 
-    const docClickHandler = async e => {
-      const dl = e.target.closest("[data-dl-doc]"); if (dl) { const d = allDocs.find(x => x.id === dl.dataset.dlDoc); if (d) downloadCustomerDoc(d, dl); return; }
-      const del = e.target.closest("[data-del-doc]"); if (del) { handleDocDelete(del.dataset.delDoc, del); return; }
-      const pv = e.target.closest("[data-preview-doc]");
-      if (pv) {
-        const d = allDocs.find(x => x.id === pv.dataset.previewDoc); if (!d) return;
-        try { $("#previewTitle").textContent = d.docName; $("#previewImg").src = await reconstructDataUrl(d); $("#previewOverlay").classList.add("show"); }
-        catch (err) { toast("Preview error: " + err.message); }
-      }
-    };
-    $("#detailDocsList").addEventListener("click", docClickHandler);
-    $("#linkedDocsList").addEventListener("click", docClickHandler);
-
-    // Save Customer (with auto group linking via altMobile!)
-    $("#form").addEventListener("submit", async function (e) {
-      e.preventDefault(); if (!activeModule || !MODULES[activeModule]) return;
-      const mod = MODULES[activeModule], name = $("#fName").value.trim() || "Unnamed Customer";
+    $("#form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const mId = editingModId || activeModule; if (!mId || !MODULES[mId]) return;
+      const mod = MODULES[mId], name = $("#fName").value.trim() || "Unnamed Customer";
       const floor = $("#fFloor").value.trim(), mobile = $("#fMobile").value.trim(), altMobile = $("#fAltMobile").value.trim();
       const address = $("#fAddress").value.trim(), f1 = ($("#fField1")?.value||"").trim(), f2 = ($("#fField2")?.value||"").trim();
       const typeVal = $("#fType")?$("#fType").value:"", note = $("#fNote").value.trim(), dateVal = $("#fDate").value;
@@ -1453,138 +1364,86 @@ main{max-width:1160px;margin:0 auto;padding:14px}
       let created = dateVal ? (dateVal === toDateInput(new Date()) ? new Date() : new Date(dateVal+"T12:00:00")) : new Date();
       if (isNaN(created)) created = new Date();
 
-      const btn = $("#saveBtn"); btn.disabled = true; btn.textContent = "Saving...";
-      const payload = { name, floor, mobile, altMobile, address, note, createdAt: created.toISOString(), updatedByName: currentProfile.name, updatedAt: serverTimestamp() };
-      payload[mod.primaryField.key] = f1; if (mod.secondaryField) payload[mod.secondaryField.key] = f2; if (mod.hasType) payload.type = typeVal;
+      const btn = $("#saveBtn"); btn.disabled=true; btn.textContent="Saving...";
+      const payload = { name, floor, mobile, altMobile, address, note, createdAt:created.toISOString(), updatedByName:currentProfile.name, updatedAt:serverTimestamp() };
+      payload[mod.primaryField.key] = f1; if(mod.secondaryField) payload[mod.secondaryField.key] = f2; if(mod.hasType) payload.type = typeVal;
 
-      // Auto-link if altMobile matches any existing record's mobile/altMobile
-      const existing = editingId ? (dataStore[activeModule]||[]).find(x => x.id === editingId) : null;
+      const existing = editingId ? (dataStore[mId]||[]).find(x=>x.id===editingId) : null;
       let grpId = existing?.clientGroupId || "";
       const nm = normMob(mobile), na = normMob(altMobile);
-      if (!grpId && (nm || na)) {
-        const matchCase = getAllCases().find(x => x.id !== editingId && (
-          (na && (normMob(x.mobile) === na || normMob(x.altMobile) === na)) ||
-          (nm && normMob(x.altMobile) === nm)
-        ));
-        if (matchCase) grpId = matchCase.clientGroupId || ("grp_" + Date.now().toString(36));
-        else if (na) grpId = "grp_" + Date.now().toString(36);
+      if (!grpId && (nm||na)) {
+        const mc = getAllCases().find(x => x.id !== editingId && ((na && (normMob(x.mobile)===na||normMob(x.altMobile)===na)) || (nm && normMob(x.altMobile)===nm)));
+        if (mc) grpId = mc.clientGroupId || ("grp_"+Date.now().toString(36)); else if (na) grpId = "grp_"+Date.now().toString(36);
       }
       if (grpId) payload.clientGroupId = grpId;
-
-      if (canEditPay()) {
-        const tot = num($("#fTotalAmt").value), rec = num($("#fRecAmt").value);
-        payload.totalAmount = tot; payload.receivedAmount = rec; payload.balanceAmount = Math.max(0, tot - rec);
-      } else if (!editingId) {
-        payload.totalAmount = 0; payload.receivedAmount = 0; payload.balanceAmount = 0;
-      }
+      if (canEditPay()) { const tot=num($("#fTotalAmt").value), rec=num($("#fRecAmt").value); payload.totalAmount=tot; payload.receivedAmount=rec; payload.balanceAmount=Math.max(0,tot-rec); }
+      else if (!editingId) { payload.totalAmount=0; payload.receivedAmount=0; payload.balanceAmount=0; }
 
       try {
         if (editingId) {
-          if (!existing || existing.status !== status) { payload.status = status; payload.statusChangedAt = new Date().toISOString(); }
-          await updateDoc(doc(db, mod.col, editingId), payload);
-          closeModal(); toast(`${mod.short} update ho gaya ✅`); logActivity(`Updated ${mod.short}: ${name}`, mod);
+          if (!existing || existing.status !== status) { payload.status=status; payload.statusChangedAt=new Date().toISOString(); }
+          await updateDoc(doc(db, mod.col, editingId), payload); closeModal(); toast("Updated successfully!");
         } else {
-          payload.status = status; payload.statusChangedAt = new Date().toISOString(); payload.addedByUid = currentUser.uid; payload.addedByName = currentProfile.name;
-          await addDoc(collection(db, mod.col), payload);
-          closeModal(); setTab(status === "Complete" ? "complete" : "pending");
-          toast(`${mod.short} Firebase me save ho gaya ✅`); logActivity(`Added ${mod.short}: ${name}`, mod);
+          payload.status=status; payload.statusChangedAt=new Date().toISOString(); payload.addedByUid=currentUser.uid; payload.addedByName=currentProfile.name;
+          await addDoc(collection(db, mod.col), payload); closeModal(); toast("Saved to Firebase!");
         }
-      } catch (err) { toast("Save error: " + err.message); }
-      finally { btn.disabled = false; btn.textContent = "💾 Save to Firebase"; }
+      } catch(err){ toast("Save error: "+err.message); } finally { btn.disabled=false; btn.textContent="💾 Save to Firebase"; }
     });
 
-    $("#list").addEventListener("change", async function (e) {
+    $("#list").addEventListener("change", async e => {
       if (e.target.dataset.act !== "status" || !activeModule || !MODULES[activeModule]) return;
-      const mod = MODULES[activeModule], c = (dataStore[activeModule]||[]).find(x => x.id === e.target.closest(".card")?.dataset.id);
-      if (!c) return;
-      let val = e.target.value;
-      if (val === OTHER_VAL) { const custom = prompt("Custom status likho:",""); if (!custom || !custom.trim()) return renderWorkspace(); val = custom.trim(); }
+      const mod = MODULES[activeModule], c = (dataStore[activeModule]||[]).find(x=>x.id===e.target.closest(".card")?.dataset.id); if(!c) return;
+      let val = e.target.value; if (val === OTHER_VAL) { const cu=prompt("Enter custom status:",""); if(!cu||!cu.trim()) return renderWorkspace(); val=cu.trim(); }
       if (val === c.status) return;
-      try {
-        await updateDoc(doc(db, mod.col, c.id), { status: val, statusChangedAt: new Date().toISOString(), updatedByName: currentProfile.name, updatedAt: serverTimestamp() });
-        toast(val === "Complete" ? "Complete ho gaya ✅" : "Status: " + val); logActivity(`${mod.short} Status -> ${val} (${c.name})`, mod);
-      } catch (err) { toast("Update error: " + err.message); renderWorkspace(); }
+      try { await updateDoc(doc(db, mod.col, c.id), { status:val, statusChangedAt:new Date().toISOString(), updatedByName:currentProfile.name, updatedAt:serverTimestamp() }); toast("Status: "+val); }
+      catch(err){ toast("Error: "+err.message); renderWorkspace(); }
     });
 
-    $("#list").addEventListener("click", async function (e) {
-      const btn = e.target.closest("[data-act]"); if (!btn || btn.dataset.act === "status" || !activeModule || !MODULES[activeModule]) return;
-      const mod = MODULES[activeModule], id = btn.closest(".card")?.dataset.id; if (!id) return;
-      if (btn.dataset.act === "detail") openDetailModal(id, activeModule);
-      if (btn.dataset.act === "edit") openModal(id);
-      if (btn.dataset.act === "del") {
-        const target = (dataStore[activeModule]||[]).find(x => x.id === id); if (!target) return;
+    $("#list").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-act]"); if (!btn || btn.dataset.act==="status" || !activeModule || !MODULES[activeModule]) return;
+      const mod = MODULES[activeModule], id = btn.closest(".card")?.dataset.id; if(!id) return;
+      if (btn.dataset.act==="detail") openDetailModal(id, activeModule);
+      if (btn.dataset.act==="edit") openModal(id, activeModule);
+      if (btn.dataset.act==="del") {
+        const target = (dataStore[activeModule]||[]).find(x=>x.id===id); if(!target) return;
         if (isAdminUser()) {
-          if (!confirm(`Pakka delete karna hai? Ye ${mod.short} record aur iske docs delete ho jayenge.`)) return;
-          try {
-            await deleteDoc(doc(db, mod.col, id));
-            await Promise.all(allDocs.filter(d => d.customerId === id).map(d => deleteDocAndChunks(d.id).catch(()=>{})));
-            toast("Delete ho gaya"); logActivity(`Deleted ${mod.short}: ${target.name||id}`, mod);
-          } catch (err) { toast("Delete error: " + err.message); }
+          if (!confirm(`Delete "${target.name}"?`)) return;
+          try { await deleteDoc(doc(db, mod.col, id)); await Promise.all(allDocs.filter(d=>d.customerId===id).map(d=>deleteDocAndChunks(d.id).catch(()=>{}))); toast("Deleted"); }
+          catch(err){ toast("Error: "+err.message); }
         } else {
-          if (hasPendingDel(mod.col, id)) return toast("Delete request pehle se pending hai.");
-          if (!confirm(`"${target.name || "Customer"}" delete karne ki request Admin ko bhejni hai?`)) return;
+          if (hasPendingDel(mod.col, id)) return toast("Already sent to Admin.");
+          if (!confirm(`Send delete request for "${target.name}" to Admin?`)) return;
           try {
-            await addDoc(collection(db, "delete_requests"), {
-              status: "pending", targetType: "v7_customer", targetCol: mod.col, targetId: id, moduleId: mod.id,
-              itemTitle: `${target.name || "Unnamed"} (${target.mobile || getPrimaryVal(target, mod)})`,
-              itemDetails: `Dept: ${mod.short} | ID: ${getPrimaryVal(target, mod)} | Floor: ${target.floor || "—"}`,
-              requestedByUid: currentUser.uid, requestedByName: currentProfile.name, requestedByEmail: currentProfile.email,
-              requestedAt: new Date().toISOString(), serverAt: serverTimestamp()
-            });
-            toast("Sent to Admin • Waiting for approval ⏳");
-          } catch (err) { toast("Request error: " + err.message); }
+            await addDoc(collection(db,"delete_requests"), { status:"pending", targetType:"v7_customer", targetCol:mod.col, targetId:id, moduleId:mod.id, itemTitle:`${target.name||"Unnamed"} (${target.mobile||getPrimaryVal(target,mod)})`, itemDetails:`Dept: ${mod.short} | ID: ${getPrimaryVal(target,mod)}`, requestedByUid:currentUser.uid, requestedByName:currentProfile.name, requestedByEmail:currentProfile.email, requestedAt:new Date().toISOString(), serverAt:serverTimestamp() });
+            toast("Sent to Admin • Waiting for Approval");
+          } catch(err){ toast("Error: "+err.message); }
         }
       }
     });
-
-    try {
-      const raw = localStorage.getItem(OLD_BSES_LOCAL_KEY), arr = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(arr) && arr.length) {
-        $("#migrateText").textContent = `Purana local BSES data (${arr.length} records) mila hai. Cloud par upload karein.`;
-        $("#migrateBar").classList.remove("hidden");
-        $("#migrateBtn").onclick = async () => {
-          $("#migrateBtn").disabled = true; $("#migrateBtn").textContent = "Uploading...";
-          try {
-            for (const x of arr) {
-              await addDoc(collection(db,"bses_customers"), { name:x.name||"Customer", floor:"", mobile:x.mobile||"", altMobile:"", address:x.address||"", ca:x.ca||"", type:x.type||"New Connection", status:x.status||"Pending", totalAmount:0, receivedAmount:0, balanceAmount:0, note:x.note||"", createdAt:x.createdAt||new Date().toISOString(), statusChangedAt:x.statusChangedAt||x.createdAt||new Date().toISOString(), addedByUid:currentUser.uid, addedByName:currentProfile.name+" (Imported)", updatedByName:currentProfile.name, updatedAt:serverTimestamp() });
-            }
-            localStorage.removeItem(OLD_BSES_LOCAL_KEY); $("#migrateBar").classList.add("hidden"); toast(`${arr.length} records upload ho gaye ✅`);
-          } catch (err) { toast("Upload failed: " + err.message); $("#migrateBtn").disabled = false; }
-        };
-      }
-    } catch {}
   }
 
   function clearDataStreams() { dataUnsubs.forEach(fn => { try{ fn(); }catch{} }); dataUnsubs = []; }
-
   function refreshCurrentScreen() {
-    if (!activeModule) renderPicker();
-    else if (activeModule === "vault") renderVault();
-    else renderWorkspace();
-    if (detailId && detailModId) {
-      const cur = (dataStore[detailModId] || []).find(x => x.id === detailId);
-      if (cur) renderDetailDocs(cur);
+    if (uiMode === "beta") {
+      if (betaActiveKey && !$("#betaDocsScreen").classList.contains("hidden")) renderBetaDocs(betaActiveKey);
+      else renderBetaHome();
+    } else {
+      if (!activeModule) renderPicker();
+      else if (activeModule === "vault") renderVault();
+      else renderWorkspace();
     }
+    if (detailId && detailModId) { const cur=(dataStore[detailModId]||[]).find(x=>x.id===detailId); if(cur) renderDetailDocs(cur); }
   }
 
   function startDataStreams() {
     if (dataUnsubs.length) return;
     MODULE_ORDER.forEach(modId => {
       const mod = MODULES[modId];
-      dataUnsubs.push(onSnapshot(collection(db, mod.col), qSnap => {
-        dataStore[modId] = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        refreshCurrentScreen();
-      }, err => toast(`${mod.short} Rule Error: ${err.code}`)));
+      dataUnsubs.push(onSnapshot(collection(db, mod.col), qSnap => { dataStore[modId] = qSnap.docs.map(d => ({ id:d.id, ...d.data() })); refreshCurrentScreen(); }, err => toast(`${mod.short} Rule Error: ${err.code}`)));
     });
     dataUnsubs.push(
-      onSnapshot(collection(db, "customer_documents"), qSnap => {
-        allDocs = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        refreshCurrentScreen();
-      }),
-      onSnapshot(collection(db, "delete_requests"), qSnap => {
-        deleteReqs = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        refreshCurrentScreen();
-      })
+      onSnapshot(collection(db,"customer_documents"), qSnap => { allDocs = qSnap.docs.map(d => ({ id:d.id, ...d.data() })); refreshCurrentScreen(); }),
+      onSnapshot(collection(db,"delete_requests"), qSnap => { deleteReqs = qSnap.docs.map(d => ({ id:d.id, ...d.data() })); refreshCurrentScreen(); })
     );
   }
 
@@ -1592,14 +1451,13 @@ main{max-width:1160px;margin:0 auto;padding:14px}
     if (accessDenied) return;
     const isAdmin = isAdminUser(), locked = (siteMaint || toolMaint) && !(isAdmin && adminBypassed);
     if (locked) {
-      clearDataStreams(); closeModal(); closeDetailModal(); $("#directDocOverlay").classList.remove("show"); $("#mergeOverlay").classList.remove("show");
+      clearDataStreams(); closeModal(); closeDetailModal();
       $("#appWrap").classList.add("hidden"); $("#guardScreen").classList.remove("hidden");
       $("#guardSpinner").classList.add("hidden"); $("#guardEmoji").classList.remove("hidden");
       $("#guardTitle").style.color = "#d97706";
       $("#guardTitle").textContent = siteMaint ? "Site Under Maintenance" : "Customer Tracker (V7) Under Maintenance";
-      $("#guardMsg").textContent = siteMaint ? (siteMaintMsg || "Poori website abhi maintenance par hai.") : "Admin ne Customer Tracker (V7) ko maintenance par rakha hai.";
-      $("#guardBackBtn").classList.remove("hidden"); $("#guardAdminBypassBtn").classList.toggle("hidden", !isAdmin);
-      return;
+      $("#guardMsg").textContent = siteMaint ? (siteMaintMsg || "Website is currently under maintenance.") : "Admin paused Customer Tracker (V7) for maintenance.";
+      $("#guardBackBtn").classList.remove("hidden"); $("#guardAdminBypassBtn").classList.toggle("hidden", !isAdmin); return;
     }
     $("#guardScreen").classList.add("hidden"); $("#appWrap").classList.remove("hidden");
     startDataStreams();
@@ -1609,15 +1467,11 @@ main{max-width:1160px;margin:0 auto;padding:14px}
     unsubs.forEach(fn => { try{ fn(); }catch{} }); unsubs = []; clearDataStreams();
     if (!fbUser) { goBackToWorkshop(); return; }
     try {
-      const userRef = doc(db, "users", fbUser.uid), snap = await getDoc(userRef);
+      const userRef = doc(db,"users",fbUser.uid), snap = await getDoc(userRef);
       if (!snap.exists() || snap.data().status === "blocked") { goBackToWorkshop(); return; }
       bindUI();
       $("#guardAdminBypassBtn").onclick = () => { adminBypassed = true; evaluateGate(); };
-
-      const [wsSnap, toolSnap] = await Promise.all([
-        getDoc(doc(db, "settings", "workspace")).catch(() => null),
-        getDoc(doc(db, "tools", "v7")).catch(() => null)
-      ]);
+      const [wsSnap, toolSnap] = await Promise.all([getDoc(doc(db,"settings","workspace")).catch(()=>null), getDoc(doc(db,"tools","v7")).catch(()=>null)]);
       if (wsSnap && wsSnap.exists()) { siteMaint = Boolean(wsSnap.data().siteMaintenance); siteMaintMsg = wsSnap.data().siteMaintenanceMsg || ""; }
       if (toolSnap && toolSnap.exists()) { toolMaint = toolSnap.data().status === "maintenance"; }
       currentUser = fbUser;
@@ -1626,34 +1480,22 @@ main{max-width:1160px;margin:0 auto;padding:14px}
         onSnapshot(userRef, uSnap => {
           if (!uSnap.exists() || uSnap.data().status === "blocked") { goBackToWorkshop(); return; }
           currentProfile = uSnap.data();
-          const allowed = currentProfile.role === "admin" ? ["v1","v2","v3","v4","v5","v6","v7"] : (Array.isArray(currentProfile.allowedVersions) ? currentProfile.allowedVersions : ["v4"]);
+          const allowed = currentProfile.role==="admin" ? ["v1","v2","v3","v4","v5","v6","v7"] : (Array.isArray(currentProfile.allowedVersions)?currentProfile.allowedVersions:["v4"]);
           if (!allowed.includes("v7")) {
-            accessDenied = true; clearDataStreams();
+            accessDenied=true; clearDataStreams();
             $("#appWrap").classList.add("hidden"); $("#guardScreen").classList.remove("hidden");
-            $("#guardSpinner").classList.add("hidden"); $("#guardEmoji").classList.remove("hidden"); $("#guardEmoji").textContent = "🔒";
-            $("#guardTitle").textContent = "Access Restricted (V7)"; $("#guardTitle").style.color = "#dc2626";
-            $("#guardMsg").textContent = "Aapke account ko Customer Tracker (V7) ki permission nahi hai.";
+            $("#guardSpinner").classList.add("hidden"); $("#guardEmoji").classList.remove("hidden"); $("#guardEmoji").textContent="🔒";
+            $("#guardTitle").textContent="Access Restricted (V7)"; $("#guardTitle").style.color="#dc2626";
+            $("#guardMsg").textContent="You don't have permission for Customer Tracker (V7).";
             $("#guardBackBtn").classList.remove("hidden"); $("#guardAdminBypassBtn").classList.add("hidden"); return;
           }
-          accessDenied = false;
-          $("#syncUserLine").textContent = `☁ Live Firebase Sync • Logged in: ${currentProfile.name}`;
+          accessDenied=false; $("#syncUserLine").textContent = `☁ Live Sync • ${currentProfile.name}`;
           refreshCurrentScreen(); evaluateGate();
         }),
-        onSnapshot(doc(db, "settings", "workspace"), s => {
-          const d = s.exists() ? s.data() : {};
-          siteMaint = Boolean(d.siteMaintenance); siteMaintMsg = d.siteMaintenanceMsg || "";
-          if (!siteMaint && !toolMaint) adminBypassed = false;
-          evaluateGate();
-        }),
-        onSnapshot(doc(db, "tools", "v7"), s => {
-          toolMaint = s.exists() ? (s.data().status === "maintenance") : false;
-          if (!siteMaint && !toolMaint) adminBypassed = false;
-          evaluateGate();
-        })
+        onSnapshot(doc(db,"settings","workspace"), s => { const d=s.exists()?s.data():{}; siteMaint=Boolean(d.siteMaintenance); siteMaintMsg=d.siteMaintenanceMsg||""; if(!siteMaint&&!toolMaint) adminBypassed=false; evaluateGate(); }),
+        onSnapshot(doc(db,"tools","v7"), s => { toolMaint = s.exists() ? (s.data().status==="maintenance") : false; if(!siteMaint&&!toolMaint) adminBypassed=false; evaluateGate(); })
       );
-    } catch (err) {
-      $("#guardSpinner").classList.add("hidden"); $("#guardTitle").textContent = "Connection Error"; $("#guardMsg").textContent = err.message; $("#guardBackBtn").classList.remove("hidden");
-    }
+    } catch (err) { $("#guardSpinner").classList.add("hidden"); $("#guardTitle").textContent="Connection Error"; $("#guardMsg").textContent=err.message; $("#guardBackBtn").classList.remove("hidden"); }
   });
 </script>
 </body>
